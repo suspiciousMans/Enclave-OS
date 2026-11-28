@@ -20,16 +20,23 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
 
 FROM ${CACHY_IMAGE} AS cachy
 
-# bootc isn't in the official repos, so build a pinned release from source
-# (same recipe as the AUR package).
+# bootc isn't in the official repos, so build a pinned release from source.
+# Some of its crates link libselinux, which Arch doesn't ship, so build that
+# small library too (SELinux stays off at runtime: the kernel uses AppArmor).
 FROM cachy AS bootc
 ARG BOOTC_VERSION=1.17.5
-RUN pacman -Syu --noconfirm --needed make rust go-md2man ostree glib2 openssl zstd pkgconf gcc
+ARG SELINUX_VERSION=3.8.1
+RUN pacman -Syu --noconfirm --needed make rust go-md2man ostree glib2 openssl zstd pkgconf gcc pcre2 clang
 WORKDIR /build
-RUN curl -fsSL "https://github.com/bootc-dev/bootc/releases/download/v${BOOTC_VERSION}/bootc-${BOOTC_VERSION}.tar.zstd" | tar --zstd -x --strip-components=1 \
- && cargo build --locked --release \
- && cargo run --locked --package xtask -- manpages \
- && make install DESTDIR=/output
+RUN for p in libsepol libselinux; do \
+      curl -fsSL "https://github.com/SELinuxProject/selinux/releases/download/${SELINUX_VERSION}/$p-${SELINUX_VERSION}.tar.gz" | tar xz \
+      && make -C "$p-${SELINUX_VERSION}" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib -j"$(nproc)" install \
+      && make -C "$p-${SELINUX_VERSION}" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib DESTDIR=/output install; \
+    done \
+ && rm -rf /output/usr/share/man /output/usr/include /output/usr/sbin /output/usr/lib/*.a
+RUN mkdir bootc && cd bootc \
+ && curl -fsSL "https://github.com/bootc-dev/bootc/releases/download/v${BOOTC_VERSION}/bootc-${BOOTC_VERSION}.tar.zstd" | tar --zstd -x --strip-components=1 \
+ && make bin install DESTDIR=/output DISABLE_DOCS=1
 
 FROM cachy AS system
 ARG SNAPSHOT=latest

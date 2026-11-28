@@ -35,9 +35,12 @@ jobs:
       - name: Build Enclave OS image
         run: |
           set -o pipefail
-          sudo podman build -f base/Containerfile \
+          # BuildKit (docker) builds; podman runs bootc install and stores the image.
+          docker buildx build --progress=plain --load -f base/Containerfile \
             --build-arg GPU_COMPUTE=none --build-arg DEMO=1 \
-            -t "$IMG" . 2>&1 | tee work/build.log | grep -E '^(STEP|COMMIT|Error|error)' || true
+            -t "$IMG" . > work/build.log 2>&1 || true
+          grep -E '^#[0-9]+ (\[|DONE|ERROR)' work/build.log | tail -n 40 || true
+          docker image inspect "$IMG" >/dev/null && docker save "$IMG" | sudo podman load
           tail -n 60 work/build.log > "$OUT/build-tail.log"
           sudo podman image exists "$IMG"
           sudo podman images "$IMG" | tee -a "$OUT/build-tail.log"
