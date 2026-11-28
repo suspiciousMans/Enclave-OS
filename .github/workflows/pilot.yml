@@ -104,14 +104,18 @@ jobs:
           $SSH mkdir -p /var/lib/enclave/models
           $SCP work/model.gguf root@localhost:/var/lib/enclave/models/default.gguf
           $SCP demo/pilot-check.sh root@localhost:/tmp/
-          if [ -n "$HARNESS_TOKEN" ]; then
-            export GH_TOKEN=$HARNESS_TOKEN
-            tag=$(gh release list -R suspiciousMans/Enclave-Harness -L 1 --json tagName -q '.[0].tagName')
+          # Harness CLI: public release, or a read token if the repo is private.
+          H=suspiciousMans/Enclave-Harness; AUTH=()
+          [ -n "$HARNESS_TOKEN" ] && AUTH=(-H "Authorization: Bearer $HARNESS_TOKEN")
+          if rel=$(curl -fsSL "${AUTH[@]}" "https://api.github.com/repos/$H/releases?per_page=1"); then
+            tag=$(jq -r '.[0].tag_name' <<<"$rel")
+            asset=$(jq -r '.[0].assets[] | select(.name=="enclave-cli-x86_64-unknown-linux-gnu") | .url' <<<"$rel")
             echo "Harness release $tag" | tee "$OUT/harness-version.txt"
-            gh release download "$tag" -R suspiciousMans/Enclave-Harness -p enclave-cli-x86_64-unknown-linux-gnu -O work/enclave
-            gh api -H "Accept: application/vnd.github.raw" repos/suspiciousMans/Enclave-Harness/contents/scripts/enclave-os-e2e.sh > work/enclave-os-e2e.sh
+            curl -fsSL "${AUTH[@]}" -H "Accept: application/octet-stream" -o work/enclave "$asset"
+            curl -fsSL "${AUTH[@]}" -H "Accept: application/vnd.github.raw" -o work/enclave-os-e2e.sh \
+              "https://api.github.com/repos/$H/contents/scripts/enclave-os-e2e.sh?ref=$tag"
             chmod +x work/enclave && $SCP work/enclave work/enclave-os-e2e.sh root@localhost:/tmp/
-          fi
+          else echo "Harness repo not reachable (private and no HARNESS_READ_TOKEN); skipping"; fi
           [ -n "$ANTHROPIC_API_KEY" ] && printf %s "$ANTHROPIC_API_KEY" | $SSH 'umask 077; cat > /tmp/key.anthropic'
           [ -n "$OPENAI_API_KEY" ] && printf %s "$OPENAI_API_KEY" | $SSH 'umask 077; cat > /tmp/key.openai'
           true
