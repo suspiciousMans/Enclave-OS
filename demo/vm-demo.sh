@@ -55,6 +55,24 @@ mkdir -p /tmp/agents && cp /tmp/example-agent.json /tmp/agents/
 enclaved -agents /tmp/agents list
 enclaved -agents /tmp/agents -dry-run run example-agent | tr ' ' '\n' | grep -E 'cap-drop|read-only|runsc|MemoryMax|CPUQuota|no-new-priv|OPENAI_BASE_URL' | sed 's/^/  /'
 
+for iso in container gvisor; do
+  step "Running a real sandboxed agent (isolation: $iso)"
+  mkdir -p /tmp/agents-$iso && sed "s/ISOLATION/$iso/" /tmp/hello-agent.json > /tmp/agents-$iso/hello-agent.json
+  timeout 300 enclaved -agents /tmp/agents-$iso run hello-agent 2>&1 | tail -n 5
+  echo "exit code: ${PIPESTATUS[0]}"
+done
+
+step "Agent runs in the audit log"
+tail -n 4 /var/lib/enclave/audit.jsonl | jq -c '{seq,actor,action,agent:.data.agent,isolation:.data.isolation,error:.data.error}'
+enclave-gateway -verify-audit /var/lib/enclave/audit.jsonl
+
+step "Gateway port is closed to the outside network"
+nft list table inet enclave | grep -E 'dport' | sed 's/^ */  /'
+
+step "Post-boot health check"
+systemctl is-active enclave-health.service >/dev/null 2>&1 || systemctl show -p ActiveState,Result enclave-health.service
+journalctl -u enclave-health.service --no-pager -o cat | tail -n 3
+
 step "Failed systemd units"
 systemctl --failed --no-pager --no-legend || true
 echo "(done)"

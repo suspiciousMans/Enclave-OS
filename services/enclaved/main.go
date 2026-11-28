@@ -53,13 +53,19 @@ func main() {
 			log.Fatal(err)
 		}
 		defer a.Close()
-		a.Append("enclaved", "agent.start", map[string]any{"agent": m.Name, "run": runID})
+		if exec.Command("podman", "network", "exists", AgentNetwork).Run() != nil {
+			if b, err := exec.Command("podman", "network", "create", AgentNetwork).CombinedOutput(); err != nil {
+				log.Fatalf("create network: %v: %s", err, b)
+			}
+		}
+		a.Append("enclaved", "agent.start", map[string]any{"agent": m.Name, "run": runID, "isolation": m.Isolation})
 		c := exec.Command(cmd[0], cmd[1:]...)
 		c.Stdout, c.Stderr = os.Stdout, os.Stderr
 		if err := c.Run(); err != nil {
 			a.Append("enclaved", "agent.fail", map[string]any{"agent": m.Name, "run": runID, "error": err.Error()})
 			log.Fatal(err)
 		}
+		a.Append("enclaved", "agent.done", map[string]any{"agent": m.Name, "run": runID})
 	default:
 		flag.Usage()
 		os.Exit(2)

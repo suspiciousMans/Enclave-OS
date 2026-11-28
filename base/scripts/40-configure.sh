@@ -2,10 +2,13 @@
 set -xeuo pipefail
 demo=$1
 systemctl enable systemd-networkd systemd-resolved systemd-timesyncd sshd \
-  apparmor auditd cockpit.socket \
+  apparmor auditd cockpit.socket nftables \
   enclave-hwdetect.service enclave-gateway.service enclave-health.service \
   podman-auto-update.timer
 systemctl mask systemd-firstboot.service
+# Rootful podman --userns=auto takes agent UIDs from this range.
+grep -q '^containers:' /etc/subuid 2>/dev/null || echo 'containers:2147483647:2147483648' >> /etc/subuid
+grep -q '^containers:' /etc/subgid 2>/dev/null || echo 'containers:2147483647:2147483648' >> /etc/subgid
 echo uninitialized > /etc/machine-id
 ln -sf /usr/share/zoneinfo/UTC /etc/localtime
 echo enclave > /etc/hostname

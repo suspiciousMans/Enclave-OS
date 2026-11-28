@@ -11,7 +11,7 @@ import (
 func RunCommand(m *Manifest, runID string) []string {
 	unit := fmt.Sprintf("enclave-agent-%s-%s", m.Name, runID)
 	args := []string{
-		"systemd-run", "--unit=" + unit, "--collect", "--quiet",
+		"systemd-run", "--unit=" + unit, "--collect", "--quiet", "--wait", "--pipe",
 		"--property=RuntimeMaxSec=" + m.Limits.Timeout,
 		"--property=MemoryMax=" + m.Limits.Memory,
 		"--property=CPUQuota=" + cpuQuota(m.Limits.CPU),
@@ -20,7 +20,8 @@ func RunCommand(m *Manifest, runID string) []string {
 		"--read-only", "--cap-drop=all", "--security-opt=no-new-privileges",
 		"--userns=auto", "--pids-limit=256",
 		"--label=enclave.agent=" + m.Name, "--label=enclave.run=" + runID,
-		"--network=enclave-agents",
+		"--network=" + AgentNetwork,
+		"--add-host=gateway.enclave:host-gateway",
 		"--env=OPENAI_BASE_URL=http://gateway.enclave:8088/v1",
 		"--env=ENCLAVE_AGENT=" + m.Name,
 		"--env=ENCLAVE_DATA_CLASS=" + m.DataClass,
@@ -42,6 +43,10 @@ func RunCommand(m *Manifest, runID string) []string {
 	args = append(args, m.Image)
 	return append(args, m.Command...)
 }
+
+// AgentNetwork is the bridge all agent containers share. The gateway port is
+// reachable from it; nftables keeps it closed to the outside network.
+const AgentNetwork = "enclave-agents"
 
 func cpuQuota(cpu string) string {
 	var n float64

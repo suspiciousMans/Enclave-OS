@@ -1,5 +1,5 @@
 {
-  "listen": "127.0.0.1:8088",
+  "listen": "0.0.0.0:8088",
   "audit_log": "/var/lib/enclave-gateway/audit.jsonl",
   "default_data_class": "local-only",
   "cloud_allowed_for": ["public"],

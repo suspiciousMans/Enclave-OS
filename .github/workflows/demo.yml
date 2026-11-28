@@ -74,7 +74,7 @@ jobs:
           SSH="ssh -i work/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@localhost"
           $SSH mkdir -p /var/lib/enclave/models
           $SCP work/model.gguf root@localhost:/var/lib/enclave/models/default.gguf
-          $SCP demo/vm-demo.sh clients/_template/rootfs/etc/enclave/agents/example-agent.json root@localhost:/tmp/
+          $SCP demo/vm-demo.sh demo/hello-agent.json clients/_template/rootfs/etc/enclave/agents/example-agent.json root@localhost:/tmp/
 
       - name: Run demo inside the VM
         run: |

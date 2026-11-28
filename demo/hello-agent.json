@@ -1,0 +1,14 @@
+{
+  "name": "hello-agent",
+  "image": "docker.io/curlimages/curl:8.11.1",
+  "command": ["sh", "-c", "echo \"agent $ENCLAVE_AGENT running as uid $(id -u), root fs: $(touch /x 2>&1 | grep -o 'Read-only file system')\"; curl -sS -H \"X-Enclave-Agent: $ENCLAVE_AGENT\" -H \"X-Enclave-Data-Class: $ENCLAVE_DATA_CLASS\" -H 'Content-Type: application/json' -d '{\"model\":\"local/default\",\"max_tokens\":40,\"messages\":[{\"role\":\"user\",\"content\":\"Reply with one short sentence greeting the team.\"}]}' \"$OPENAI_BASE_URL/chat/completions\" | sed -n 's/.*\"content\":\"\\([^\"]*\\)\".*/model said: \\1/p'"],
+  "model": "local/default",
+  "data_class": "local-only",
+  "isolation": "ISOLATION",
+  "tools": [],
+  "egress": [],
+  "mounts": [],
+  "triggers": [{"type": "manual"}],
+  "approval_required": [],
+  "limits": {"cpu": "1", "memory": "512M", "timeout": "5m"}
+}
