@@ -40,8 +40,8 @@ jobs:
             --build-arg GPU_COMPUTE=none --build-arg DEMO=1 \
             -t "$IMG" . > work/build.log 2>&1 || true
           grep -E '^#[0-9]+ (\[|DONE|ERROR)' work/build.log | tail -n 40 || true
+          grep -vE 'cargo:|= None$' work/build.log | tail -n 80 > "$OUT/build-tail.log"
           docker image inspect "$IMG" >/dev/null && docker save "$IMG" | sudo podman load
-          tail -n 60 work/build.log > "$OUT/build-tail.log"
           sudo podman image exists "$IMG"
           sudo podman images "$IMG" | tee -a "$OUT/build-tail.log"
 
