@@ -1,0 +1,80 @@
+#20 52.37 ( 6/16) Reloading device manager configuration...
+#20 52.37 could not isolate the network (Operation not permitted)
+#20 52.37 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.37 error: command failed to execute correctly
+#20 52.37 ( 7/16) Arming ConditionNeedsUpdate...
+#20 52.38 could not isolate the network (Operation not permitted)
+#20 52.38 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.38 error: command failed to execute correctly
+#20 52.38 ( 8/16) Loading new kernel modules...
+#20 52.38 could not isolate the network (Operation not permitted)
+#20 52.38 refusing to run "/usr/bin/systemctl" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.38 error: command failed to execute correctly
+#20 52.38 ( 9/16) Updating module dependencies...
+#20 52.39 could not isolate the network (Operation not permitted)
+#20 52.39 refusing to run "/usr/share/libalpm/scripts/depmod" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.39 error: command failed to execute correctly
+#20 52.39 (10/16) Updating initramfs with dracut
+#20 52.39 could not isolate the network (Operation not permitted)
+#20 52.39 refusing to run "/usr/share/libalpm/scripts/dracut-install" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.39 error: unable to write to pipe (Broken pipe)
+#20 52.39 error: command failed to execute correctly
+#20 52.39 (11/16) Reloading system bus configuration...
+#20 52.40 could not isolate the network (Operation not permitted)
+#20 52.40 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.40 error: command failed to execute correctly
+#20 52.40 (12/16) Checking for old perl modules...
+#20 52.40 could not isolate the network (Operation not permitted)
+#20 52.40 refusing to run "/usr/share/libalpm/scripts/detect-old-perl-modules.sh" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.40 (13/16) Updating GIO module cache...
+#20 52.40 error: command failed to execute correctly
+#20 52.41 could not isolate the network (Operation not permitted)
+#20 52.41 refusing to run "/usr/bin/gio-querymodules" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.41 (14/16) Compiling GSettings XML schema files...
+#20 52.41 error: command failed to execute correctly
+#20 52.41 could not isolate the network (Operation not permitted)
+#20 52.41 refusing to run "/usr/bin/glib-compile-schemas" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.41 (15/16) Updating the info directory file...
+#20 52.41 error: command failed to execute correctly
+#20 52.41 could not isolate the network (Operation not permitted)
+#20 52.41 refusing to run "/bin/sh" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.42 error: command failed to execute correctly
+#20 52.42 (16/16) Signing EFI binaries...
+#20 52.42 could not isolate the network (Operation not permitted)
+#20 52.42 refusing to run "/usr/bin/sbctl" with network access; set DisableSandboxNetwork in pacman.conf to override
+#20 52.42 error: command failed to execute correctly
+#20 52.50 + pacman -Q linux
+#20 52.59 + true
+#20 52.59 + pacman -S --clean --noconfirm
+#20 52.66 Packages to keep:
+#20 52.66   All locally installed packages
+#20 52.66 
+#20 52.66 Cache directory: /usr/lib/sysimage/cache/pacman/pkg/
+#20 52.66 :: Do you want to remove all other packages from cache? [Y/n] 
+#20 52.71 removing old packages from cache...
+#20 52.71 
+#20 52.71 Database directory: /usr/lib/sysimage/lib/pacman/
+#20 52.71 :: Do you want to remove unused repositories? [Y/n] 
+#20 52.71 removing unused sync repositories...
+#20 DONE 57.8s
+
+#21 [system  4/10] RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/30-extras.sh
+#21 0.124 + base=https://storage.googleapis.com/gvisor/releases/release/latest/x86_64
+#21 0.124 + curl -fsSLo /usr/bin/runsc https://storage.googleapis.com/gvisor/releases/release/latest/x86_64/runsc
+#21 0.214 curl: (22) The requested URL returned error: 404
+#21 ERROR: process "/bin/sh -c /ctx/scripts/30-extras.sh" did not complete successfully: exit code: 22
+------
+ > [system  4/10] RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/30-extras.sh:
+0.124 + base=https://storage.googleapis.com/gvisor/releases/release/latest/x86_64
+0.124 + curl -fsSLo /usr/bin/runsc https://storage.googleapis.com/gvisor/releases/release/latest/x86_64/runsc
+0.214 curl: (22) The requested URL returned error: 404
+------
+Containerfile:50
+--------------------
+  48 |     RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/10-pacman.sh "${SNAPSHOT}"
+  49 |     RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/20-packages.sh "${GPU_COMPUTE}"
+  50 | >>> RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/30-extras.sh
+  51 |     
+  52 |     COPY --from=services /out/ /usr/bin/
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c /ctx/scripts/30-extras.sh" did not complete successfully: exit code: 22
