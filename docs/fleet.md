@@ -20,7 +20,7 @@ Two binaries, both in every image:
 2. Sends a heartbeat: bootc booted/staged image, hardware (accel from enclave-hwdetect), failed units.
 3. Ships new audit lines (gateway + enclaved) by sequence number.
 4. Gets the desired image. If it differs, `bootc switch` stages it, and it reboots only inside the
-   maintenance window (or never, with `reboot_policy: stage-only`). Bad boots roll back via enclave-health.
+   maintenance window (or never, with `reboot_policy: never`). Bad boots roll back via enclave-health.
 
 ## Rollouts
 
