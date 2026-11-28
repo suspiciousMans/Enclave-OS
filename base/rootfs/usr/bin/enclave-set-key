@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Store a provider API key for the gateway, sealed to this machine's TPM when
+# it has one (systemd-creds --with-key=auto). The key is read from stdin and
+# never written in plain text.   echo -n "$KEY" | enclave-set-key anthropic
+set -euo pipefail
+p=${1:?provider (anthropic|openai)}
+[[ $p =~ ^[a-z0-9-]+$ ]] || { echo "bad provider name" >&2; exit 1; }
+install -d -m 0700 /etc/credstore.encrypted
+systemd-creds encrypt --with-key=auto --name="enclave.$p" - "/etc/credstore.encrypted/enclave.$p"
+systemctl try-restart enclave-gateway.service
+echo "stored key for $p ($(systemd-creds has-tpm2 -q && echo TPM-sealed || echo host-key sealed))"

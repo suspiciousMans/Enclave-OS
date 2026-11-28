@@ -165,3 +165,38 @@ func TestWindowAndBucket(t *testing.T) {
 		t.Fatalf("30%% bucket got %d/1000", n)
 	}
 }
+
+func TestPinAndRebootPolicy(t *testing.T) {
+	st, err := OpenStore(filepath.Join(t.TempDir(), "fleet.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tok, _ := st.AddEnrollToken("acme")
+	dev, _, err := st.Enroll(tok, "box")
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := dev.ID
+	if err := st.SetDevice(id, "", "oci-archive:/var/tmp/next.tar", "now"); err != nil {
+		t.Fatal(err)
+	}
+	d, _ := st.DesiredFor(id)
+	if d.Image != "oci-archive:/var/tmp/next.tar" || d.RebootPolicy != "now" {
+		t.Fatalf("desired %+v", d)
+	}
+	if st.SetDevice(id, "", "", "sometimes") == nil {
+		t.Fatal("bad reboot policy accepted")
+	}
+}
+
+func TestImageRefTransport(t *testing.T) {
+	for in, want := range map[imageRef]string{
+		{Image: "ghcr.io/a/b:1", Transport: "registry"}:     "ghcr.io/a/b:1",
+		{Image: "/var/tmp/x.tar", Transport: "oci-archive"}: "oci-archive:/var/tmp/x.tar",
+		{Image: "ghcr.io/a/b:1"}:                            "ghcr.io/a/b:1",
+	} {
+		if got := in.String(); got != want {
+			t.Errorf("%+v: %q", in, got)
+		}
+	}
+}

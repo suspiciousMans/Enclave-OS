@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Runs inside the pilot VM. Phase "boot": client config, local model, Harness,
+# cloud keys if given. Phase "updated": after the fleet update.
+phase=${1:-boot}; fail=0
+step() { echo; echo "== $*"; }
+check() { if eval "$2"; then echo "PASS  $1"; else echo "FAIL  $1"; fail=1; fi; }
+GW=http://127.0.0.1:8088/v1/chat/completions
+ask() { # model class prompt
+  curl -sS -D /tmp/h -o /tmp/b -w '%{http_code}' "$GW" -H 'Content-Type: application/json' \
+    -H "X-Enclave-Agent: pilot-check" -H "X-Enclave-Data-Class: $2" \
+    -d "{\"model\":\"$1\",\"max_tokens\":40,\"messages\":[{\"role\":\"user\",\"content\":\"$3\"}]}"
+}
+if [[ $phase == boot ]]; then
+  step "Client image"
+  jq -c '{client, display_name, fleet}' /usr/share/enclave/client.json
+  cat /etc/enclave/fleet.json
+  check "fleet config generated from client.json" '[[ $(jq -r .control_plane /etc/enclave/fleet.json) == http://fleet.pilot.internal:8443 ]]'
+  step "Local model"
+  systemctl restart enclave-hwdetect.service
+  for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1 && break; sleep 5; done
+  code=$(ask local/default internal "Say hello in five words."); echo "HTTP $code $(jq -r '.choices[0].message.content' /tmp/b 2>/dev/null)"
+  check "local model answers" '[[ $code == 200 ]]'
+  step "Cloud policy: internal data may not leave the box"
+  code=$(ask claude-haiku-5-5 internal "hi"); grep -i '^x-enclave' /tmp/h
+  check "internal request to a cloud model is kept local" 'grep -qi "x-enclave-rerouted: true" /tmp/h && grep -qi "x-enclave-backend: local" /tmp/h'
+  if [[ -x /tmp/enclave ]]; then
+    step "Enclave Harness CLI -> OS gateway"
+    NO_PROXY=127.0.0.1,gateway.enclave ENCLAVE_BIN=/tmp/enclave bash /tmp/enclave-os-e2e.sh; rc=$?
+    check "Harness end to end script" '[[ $rc == 0 ]]'
+    check "gateway audit shows the Harness" 'grep -q "\"actor\":\"agent:enclave-harness\"" /var/lib/enclave-gateway/audit.jsonl'
+  else echo; echo "SKIP  Harness (no binary provided)"; fi
+  for p in anthropic openai; do
+    [[ -s /tmp/key.$p ]] || { echo "SKIP  $p (no key provided)"; continue; }
+    step "Cloud model: $p"
+    enclave-set-key "$p" < /tmp/key.$p; shred -u /tmp/key.$p
+    sleep 3
+    m=$([[ $p == anthropic ]] && echo "${ANTHROPIC_MODEL:-claude-haiku-5-5}" || echo "${OPENAI_MODEL:-gpt-5-mini}")
+    code=$(ask "$m" public "Reply with the word ready."); grep -i '^x-enclave' /tmp/h
+    echo "HTTP $code $(jq -r '.choices[0].message.content // .error.message' /tmp/b 2>/dev/null)"
+    check "$p answers through the gateway" '[[ $code == 200 ]] && grep -qi "x-enclave-backend: $p" /tmp/h'
+  done
+  step "Audit"
+  enclave-gateway -verify-audit /var/lib/enclave-gateway/audit.jsonl
+else
+  step "After fleet update"
+  cat /usr/share/enclave/release 2>/dev/null || echo "no release marker"
+  check "booted the new image" '[[ $(cat /usr/share/enclave/release 2>/dev/null) == next ]]'
+  bootc status 2>&1 | head -n 25
+  check "old image kept for rollback" 'bootc status --json | jq -e ".status.rollback.image" >/dev/null'
+fi
+step "Units"
+systemctl --failed --no-legend
+check "no failed units" '[[ -z $(systemctl --failed --no-legend) ]]'
+echo; [[ $fail == 0 ]] && echo "RESULT: PASS" || echo "RESULT: FAIL"

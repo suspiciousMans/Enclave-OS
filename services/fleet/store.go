@@ -18,7 +18,8 @@ type Device struct {
 	Client     string    `json:"client"`
 	Channel    string    `json:"channel"`
 	TokenHash  string    `json:"token_hash"`
-	Pinned     string    `json:"pinned_image,omitempty"` // overrides the channel
+	Pinned     string    `json:"pinned_image,omitempty"`  // overrides the channel
+	Reboot     string    `json:"reboot_policy,omitempty"` // window (default) | never | now
 	Enrolled   time.Time `json:"enrolled"`
 	LastSeen   time.Time `json:"last_seen"`
 	Last       Heartbeat `json:"last_heartbeat"`
@@ -144,6 +145,9 @@ func (st *Store) DesiredFor(id string) (Desired, error) {
 	if d.Pinned != "" {
 		out.Image = d.Pinned
 	}
+	if d.Reboot != "" {
+		out.RebootPolicy = d.Reboot
+	}
 	return out, nil
 }
 
@@ -163,7 +167,7 @@ func (st *Store) Release(channel, image string, percent int) error {
 	return st.saveLocked()
 }
 
-func (st *Store) SetDevice(id, channel, pinned string) error {
+func (st *Store) SetDevice(id, channel, pinned, reboot string) error {
 	st.mu.Lock()
 	defer st.mu.Unlock()
 	d := st.s.Devices[id]
@@ -176,7 +180,12 @@ func (st *Store) SetDevice(id, channel, pinned string) error {
 		}
 		d.Channel = channel
 	}
-	d.Pinned = pinned
+	switch reboot {
+	case "", "window", "never", "now":
+	default:
+		return errors.New("reboot_policy: window | never | now")
+	}
+	d.Pinned, d.Reboot = pinned, reboot
 	return st.saveLocked()
 }
 

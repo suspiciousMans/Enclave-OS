@@ -180,9 +180,13 @@ func (s *Server) release(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) setDevice(w http.ResponseWriter, r *http.Request) {
-	var req struct{ Channel, Pinned string }
+	var req struct {
+		Channel string `json:"channel"`
+		Pinned  string `json:"pinned_image"`
+		Reboot  string `json:"reboot_policy"`
+	}
 	json.NewDecoder(r.Body).Decode(&req)
-	if err := s.Store.SetDevice(r.PathValue("id"), req.Channel, req.Pinned); err != nil {
+	if err := s.Store.SetDevice(r.PathValue("id"), req.Channel, req.Pinned, req.Reboot); err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}

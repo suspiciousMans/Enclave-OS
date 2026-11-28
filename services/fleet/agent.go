@@ -120,16 +120,30 @@ type bootcStatus struct {
 	Status struct {
 		Booted *struct {
 			Image *struct {
-				Image       struct{ Image string } `json:"image"`
-				ImageDigest string                 `json:"imageDigest"`
+				Image       imageRef `json:"image"`
+				ImageDigest string   `json:"imageDigest"`
 			} `json:"image"`
 		} `json:"booted"`
 		Staged *struct {
 			Image *struct {
-				Image struct{ Image string } `json:"image"`
+				Image imageRef `json:"image"`
 			} `json:"image"`
 		} `json:"staged"`
 	} `json:"status"`
+}
+
+// imageRef is bootc's image reference; non-registry transports are written
+// as "<transport>:<path>", the same form the control plane hands out.
+type imageRef struct {
+	Image     string `json:"image"`
+	Transport string `json:"transport"`
+}
+
+func (r imageRef) String() string {
+	if r.Transport == "" || r.Transport == "registry" {
+		return r.Image
+	}
+	return r.Transport + ":" + r.Image
 }
 
 func (a *Agent) Collect() Heartbeat {
@@ -139,10 +153,10 @@ func (a *Agent) Collect() Heartbeat {
 		var st bootcStatus
 		if json.Unmarshal(out, &st) == nil {
 			if b := st.Status.Booted; b != nil && b.Image != nil {
-				hb.BootedImage, hb.BootedDigest = b.Image.Image.Image, b.Image.ImageDigest
+				hb.BootedImage, hb.BootedDigest = b.Image.Image.String(), b.Image.ImageDigest
 			}
 			if s := st.Status.Staged; s != nil && s.Image != nil {
-				hb.StagedImage = s.Image.Image.Image
+				hb.StagedImage = s.Image.Image.String()
 			}
 		}
 	}

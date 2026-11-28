@@ -1,0 +1,24 @@
+{
+  "client": "pilot",
+  "display_name": "Enclave Pilot",
+  "cpu_level": "v3",
+  "desktop": "none",
+  "_desktop_options": "none | kde | gnome",
+  "update_channel": "stable",
+  "models": [
+    "local/default"
+  ],
+  "providers": {
+    "anthropic": true,
+    "openai": true
+  },
+  "cloud_allowed_for": [
+    "public"
+  ],
+  "harness_bundle": null,
+  "fleet": {
+    "mode": "onprem",
+    "control_plane": "http://fleet.pilot.internal:8443",
+    "_modes": "hosted | onprem | airgapped"
+  }
+}

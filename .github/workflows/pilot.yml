@@ -1,0 +1,161 @@
+name: pilot
+
+# Client pilot, end to end: builds clients/pilot on top of the base image,
+# installs and boots it (with a TPM), runs an on-prem fleet control plane on
+# the runner, enrolls the box, tests the local model, the Harness CLI against
+# the gateway, cloud models when keys are configured, then ships an update
+# through the fleet and checks the box rebooted into it.
+on:
+  workflow_dispatch:
+    inputs:
+      anthropic_model: { description: "Anthropic model id", default: "claude-haiku-5-5" }
+      openai_model: { description: "OpenAI model id", default: "gpt-5-mini" }
+
+concurrency: { group: pilot, cancel-in-progress: true }
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    permissions: { contents: write }
+    env:
+      IMG: localhost/enclave-os:demo
+      PILOT: localhost/enclave-os-pilot:1
+      NEXT: localhost/enclave-os-pilot:2
+      OUT: pilot-output
+      HARNESS_TOKEN: ${{ secrets.HARNESS_READ_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      SSHOPTS: -i work/key -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24", cache: false }
+      - name: Build fleet control plane
+        run: cd services && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/enclave-fleetd" ./fleetd
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost \
+            /usr/share/swift /usr/local/.ghcup /usr/lib/jvm /opt/microsoft /opt/google /usr/local/share/powershell &
+          sudo docker system prune -af >/dev/null || true
+          sudo systemctl stop docker docker.socket
+          sudo mkdir -p /mnt/docker /mnt/containers /mnt/work /var/lib/containers
+          sudo mount --bind /mnt/docker /var/lib/docker
+          sudo mount --bind /mnt/containers /var/lib/containers
+          sudo systemctl start docker
+          sudo chown "$USER" /mnt/work && ln -s /mnt/work work
+          mkdir -p "$OUT"
+          wait; df -h / /mnt
+
+      - name: Install QEMU and a software TPM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf swtpm swtpm-tools >/dev/null
+
+      - name: Build base, pilot client image, and the next pilot release
+        run: |
+          set -o pipefail
+          docker buildx build --progress=plain --load -f base/Containerfile \
+            --build-arg GPU_COMPUTE=none --build-arg DEMO=1 -t "$IMG" . > work/build.log 2>&1 || true
+          grep -vE 'cargo:|= None$' work/build.log | tail -n 40 > "$OUT/build-tail.log"
+          docker buildx build --progress=plain --load -f clients/pilot/Containerfile \
+            --build-arg BASE_IMAGE="$IMG" -t "$PILOT" clients/pilot 2>&1 | tail -n 20 | tee -a "$OUT/build-tail.log"
+          printf 'FROM %s\nRUN echo next > /usr/share/enclave/release\n' "$PILOT" | docker buildx build --load -t "$NEXT" -
+          docker save "$PILOT" "$NEXT" | sudo podman load
+          docker system prune -af >/dev/null; docker buildx prune -af >/dev/null
+          sudo podman save --format oci-archive -o work/next.oci.tar "$NEXT" && sudo chown "$USER" work/next.oci.tar
+          sudo podman rmi "$NEXT"; df -h /mnt
+
+      - name: Install pilot image to disk
+        run: |
+          ssh-keygen -q -t ed25519 -N '' -f work/key
+          fallocate -l 30G work/pilot.img
+          sudo podman run --rm --privileged --pid=host \
+            -v /var/lib/containers:/var/lib/containers -v /dev:/dev -v "$PWD/work:/data" \
+            --security-opt label=type:unconfined_t "$PILOT" \
+            bootc install to-disk --composefs-backend --via-loopback /data/pilot.img \
+              --filesystem ext4 --wipe --bootloader systemd \
+              --root-ssh-authorized-keys /data/key.pub 2>&1 | tail -n 20 | tee "$OUT/install.log"
+
+      - name: Start fleet control plane (on-prem mode) and boot the pilot box
+        run: |
+          echo "ADMIN=$(openssl rand -hex 24)" >> "$GITHUB_ENV"; source "$GITHUB_ENV"
+          echo "::add-mask::$ADMIN"
+          "$RUNNER_TEMP/enclave-fleetd" -data work/fleet enroll-token pilot > work/enroll-token
+          ENCLAVE_FLEET_ADMIN_TOKEN=$ADMIN nohup "$RUNNER_TEMP/enclave-fleetd" -listen :8443 -data work/fleet > "$OUT/fleetd.log" 2>&1 &
+          mkdir -p work/tpm
+          swtpm socket --tpmstate dir=work/tpm --ctrl type=unixio,path=work/tpm/sock --tpm2 --daemon
+          cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars.fd
+          sudo qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35 \
+            -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+            -drive if=pflash,format=raw,file=work/vars.fd \
+            -drive file=work/pilot.img,format=raw,if=virtio \
+            -chardev socket,id=chrtpm,path=work/tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
+            -netdev user,id=n0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=n0 \
+            -display none -serial file:"$OUT/serial.log" -daemonize
+          for i in $(seq 1 60); do ssh $SSHOPTS -p 2222 root@localhost true 2>/dev/null && { echo "SSH up after $((i*5))s"; break; }; sleep 5; done
+
+      - name: Copy model, Harness CLI and keys into the box
+        run: |
+          SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"
+          curl -fsSL -o work/model.gguf https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
+          $SSH mkdir -p /var/lib/enclave/models
+          $SCP work/model.gguf root@localhost:/var/lib/enclave/models/default.gguf
+          $SCP demo/pilot-check.sh root@localhost:/tmp/
+          if [ -n "$HARNESS_TOKEN" ]; then
+            export GH_TOKEN=$HARNESS_TOKEN
+            tag=$(gh release list -R suspiciousMans/Enclave-Harness -L 1 --json tagName -q '.[0].tagName')
+            echo "Harness release $tag" | tee "$OUT/harness-version.txt"
+            gh release download "$tag" -R suspiciousMans/Enclave-Harness -p enclave-cli-x86_64-unknown-linux-gnu -O work/enclave
+            gh api -H "Accept: application/vnd.github.raw" repos/suspiciousMans/Enclave-Harness/contents/scripts/enclave-os-e2e.sh > work/enclave-os-e2e.sh
+            chmod +x work/enclave && $SCP work/enclave work/enclave-os-e2e.sh root@localhost:/tmp/
+          fi
+          [ -n "$ANTHROPIC_API_KEY" ] && printf %s "$ANTHROPIC_API_KEY" | $SSH 'umask 077; cat > /tmp/key.anthropic'
+          [ -n "$OPENAI_API_KEY" ] && printf %s "$OPENAI_API_KEY" | $SSH 'umask 077; cat > /tmp/key.openai'
+          true
+
+      - name: Pilot checks (client config, local model, policy, Harness, cloud)
+        run: |
+          ssh $SSHOPTS -p 2222 root@localhost \
+            "ANTHROPIC_MODEL='${{ inputs.anthropic_model }}' OPENAI_MODEL='${{ inputs.openai_model }}' bash /tmp/pilot-check.sh boot" 2>&1 | tee "$OUT/transcript.txt"
+          grep -q '^RESULT: PASS' "$OUT/transcript.txt"
+
+      - name: Fleet - enroll, heartbeat, audit shipping
+        run: |
+          SSH="ssh $SSHOPTS -p 2222 root@localhost"
+          $SSH "echo '10.0.2.2 fleet.pilot.internal' >> /etc/hosts; install -d /var/lib/enclave-fleet; cat > /var/lib/enclave-fleet/enroll-token; systemctl restart enclave-fleet-agent" < work/enroll-token
+          sleep 20
+          $SSH journalctl -u enclave-fleet-agent --no-pager -n 20 | tee "$OUT/fleet-agent.log"
+          curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | tee work/devices.json | jq '.devices[0] | {id, client, channel, audit_entries, booted: .last_heartbeat.booted_image, hw: .last_heartbeat.hardware, failed: .last_heartbeat.failed_units}' | tee "$OUT/fleet-device.json"
+          jq -e '(.devices | length) == 1 and .devices[0].client == "pilot" and .devices[0].audit_entries > 0' work/devices.json
+          echo "DEVICE=$(jq -r '.devices[0].id' work/devices.json)" >> "$GITHUB_ENV"
+
+      - name: Fleet - ship an update to the box and watch it reboot into it
+        run: |
+          SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"
+          $SCP work/next.oci.tar root@localhost:/var/tmp/next.oci.tar
+          curl -fsS -H "Authorization: Bearer $ADMIN" -d '{"pinned_image":"oci-archive:/var/tmp/next.oci.tar","reboot_policy":"now"}' \
+            "localhost:8443/admin/devices/$DEVICE"
+          $SSH systemctl restart enclave-fleet-agent
+          for i in $(seq 1 120); do $SSH true 2>/dev/null || { echo "box went down for reboot after $((i*5))s"; break; }; sleep 5; done
+          for i in $(seq 1 60); do sleep 5; $SSH true 2>/dev/null && { echo "back up"; break; }; done
+          $SSH bash /tmp/pilot-check.sh updated 2>&1 | tee -a "$OUT/transcript.txt"
+          $SSH systemctl restart enclave-fleet-agent; sleep 15
+          curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq '.devices[0] | {booted: .last_heartbeat.booted_image, failed: .last_heartbeat.failed_units}' | tee -a "$OUT/fleet-device.json"
+          tail -n 3 "$OUT/transcript.txt" | grep -q '^RESULT: PASS'
+          curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq -e '.devices[0].last_heartbeat.booted_image == "oci-archive:/var/tmp/next.oci.tar"'
+
+      - name: Commit output
+        if: always()
+        run: |
+          sudo chown -R "$USER" "$OUT"
+          git config user.name "enclave-demo-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f "$OUT"
+          git commit -m "Pilot output from run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: pilot-output, path: pilot-output }
