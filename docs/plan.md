@@ -89,7 +89,7 @@ Design goals, in order:
 - Channels: `stable`, `candidate`, `edge`, with each client pinned to a channel or a specific version.
 - `bootc upgrade` pulls a signed image, stages it, and reboots in a maintenance window. greenboot rolls back on failure.
 - **Fleet agent:** enrollment (a one-time token plus TPM attestation), health and inventory reports, remote config, audit log shipping, and a remote shell gated by client approval.
-- **Control plane:** the client chooses per box (`fleet.mode` in client.json): `hosted` (ours), `onprem` (runs at the client's site), or `airgapped` (no link, signed offline bundles). Decided 2026-11-28. It covers the: fleet view, rollouts in waves, alerts, licensing.
+- **Control plane:** the client chooses per box (`fleet.mode` in client.json): `hosted` (ours), `onprem` (runs at the client's site), or `airgapped` (no link, signed offline bundles). Decided 2026-11-28. It covers the fleet view, rollouts in waves, alerts, licensing.
 - **Air-gapped mode:** updates and models arrive on signed USB or offline bundles.
 
 ## 4. Hardware targets
