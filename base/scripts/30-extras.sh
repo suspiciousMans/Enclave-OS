@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# gVisor (runsc) for sandboxed agent code: official static release.
+# gVisor (runsc) for sandboxed agent code: official release bundle, checksum-verified.
 set -xeuo pipefail
 base=https://storage.googleapis.com/gvisor/releases/release/latest/x86_64
-curl -fsSLo /usr/bin/runsc "$base/runsc"
-curl -fsSL "$base/runsc.sha512" | sed 's#  .*#  /usr/bin/runsc#' | sha512sum -c -
-chmod 0755 /usr/bin/runsc
+cd /tmp
+curl -fsSLO "$base/gvisor.tar.bz2"
+curl -fsSL "$base/gvisor.tar.bz2.sha512" | sha512sum -c -
+tar -xjf gvisor.tar.bz2 runsc
+install -m 0755 runsc /usr/bin/runsc
+rm -f gvisor.tar.bz2 runsc
+runsc --version
