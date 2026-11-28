@@ -113,7 +113,7 @@ jobs:
             echo "Harness release $tag" | tee "$OUT/harness-version.txt"
             curl -fsSL "${AUTH[@]}" -H "Accept: application/octet-stream" -o work/enclave "$asset"
             curl -fsSL "${AUTH[@]}" -H "Accept: application/vnd.github.raw" -o work/enclave-os-e2e.sh \
-              "https://api.github.com/repos/$H/contents/scripts/enclave-os-e2e.sh?ref=$tag"
+              "https://api.github.com/repos/$H/contents/scripts/enclave-os-e2e.sh?ref=main"
             chmod +x work/enclave && $SCP work/enclave work/enclave-os-e2e.sh root@localhost:/tmp/
           else echo "Harness repo not reachable (private and no HARNESS_READ_TOKEN); skipping"; fi
           [ -n "$ANTHROPIC_API_KEY" ] && printf %s "$ANTHROPIC_API_KEY" | $SSH 'umask 077; cat > /tmp/key.anthropic'
