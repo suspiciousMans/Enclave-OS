@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Enclave OS USB installer. Runs only when booted from an installer USB, which
+# carries a partition labelled ENCLAVE-PAYLOAD with:
+#   image.oci.tar      the (sealed) OS image to install
+#   install.json       {"target":"auto"|"/dev/…","target_imgref":"…","after":"poweroff"|"reboot"}
+#   authorized_keys    optional root SSH keys
+set -euo pipefail
+say() { echo "enclave-installer: $*" | tee /dev/console; }
+payload=/run/enclave-payload
+mkdir -p "$payload"
+mountpoint -q "$payload" || mount -o ro /dev/disk/by-partlabel/ENCLAVE-PAYLOAD "$payload"
+cfg=$payload/install.json
+target=$(jq -r '.target // "auto"' "$cfg")
+imgref=$(jq -r '.target_imgref // empty' "$cfg")
+after=$(jq -r '.after // "poweroff"' "$cfg")
+
+# The disk we booted from (never a target).
+bootdisk=/dev/$(lsblk -no PKNAME "$(readlink -f /dev/disk/by-partlabel/ENCLAVE-PAYLOAD)")
+if [[ $target == auto ]]; then
+  # Largest fixed disk of 16 GiB or more that isn't the USB.
+  target=$(lsblk -dbnpo NAME,TYPE,RM,RO,SIZE | awk -v boot="$bootdisk" \
+    '$2=="disk" && $1!=boot && $4==0 && $5>=17179869184 && $1!~/zram|loop/ {print $3, $5, $1}' \
+    | sort -k1,1n -k2,2nr | head -1 | cut -d' ' -f3)
+fi
+[[ -b ${target:-} ]] || { say "no target disk found"; exit 1; }
+[[ $target != "$bootdisk" ]] || { say "refusing to install onto the installer USB"; exit 1; }
+
+say "installing Enclave OS to $target (all data on it will be erased)"
+say "power off within 15 seconds to cancel"
+sleep 15
+
+args=(--composefs-backend --filesystem ext4 --wipe --bootloader systemd)
+[[ -n $imgref ]] && args+=(--target-imgref "$imgref")
+[[ -s $payload/authorized_keys ]] && args+=(--root-ssh-authorized-keys /payload/authorized_keys)
+podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t \
+  -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$payload:/payload:ro" \
+  "oci-archive:$payload/image.oci.tar" bootc install to-disk "${args[@]}" "$target" 2>&1 | tee /dev/console
+say "done; ${after}ing"
+sync
+systemctl "$after"

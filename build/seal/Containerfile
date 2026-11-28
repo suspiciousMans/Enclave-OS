@@ -1,0 +1,42 @@
+# Seal any finished Enclave OS image (base, desktop or client overlay):
+# signed systemd-boot + a signed UKI that pins the composefs digest of the
+# whole root filesystem, plus Secure Boot keys for first-boot enrollment.
+#
+#   docker buildx build -f build/seal/Containerfile --build-arg IMAGE=<image> \
+#     --build-context keys=<dir from secureboot-keys.sh, public files only> \
+#     --secret id=sb_key,src=db.key --secret id=sb_cert,src=db.crt -t <image>-sealed .
+ARG IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
+
+FROM ${IMAGE} AS tools
+RUN mkdir -p /usr/lib/sysimage/cache/pacman/pkg /var/cache/pacman \
+ && pacman -Sy --noconfirm --needed systemd-ukify sbsigntools
+RUN --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert \
+    mkdir -p /out/sdboot \
+ && sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert \
+      --output /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
+
+# Everything that changes the rootfs happens here, before the digest is taken.
+FROM ${IMAGE} AS rootfs
+COPY --from=tools /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/
+COPY --from=keys PK.auth /usr/lib/bootc/install/secureboot-keys/enclave/PK.auth
+COPY --from=keys KEK.auth /usr/lib/bootc/install/secureboot-keys/enclave/KEK.auth
+COPY --from=keys db.auth /usr/lib/bootc/install/secureboot-keys/enclave/db.auth
+COPY --from=keys db.crt /usr/share/enclave/secureboot/db.crt
+COPY build/seal/loader.conf /usr/lib/bootc/install/systemd-boot/loader.conf
+
+FROM rootfs AS split
+RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel
+
+FROM tools AS uki
+RUN --mount=type=bind,from=split,target=/target \
+    --mount=type=bind,from=split,source=/kernel,target=/kernel \
+    --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert \
+    kver=$(ls /kernel) && mkdir -p /out/uki \
+ && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" -- \
+      --output "/out/uki/$kver.efi" --signtool sbsign \
+      --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert \
+ && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
+
+FROM split
+COPY --from=uki /out/uki/ /boot/EFI/Linux/
+LABEL org.opencontainers.image.title="Enclave OS (sealed)"

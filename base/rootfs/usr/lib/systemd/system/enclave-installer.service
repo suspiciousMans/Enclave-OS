@@ -1,0 +1,14 @@
+[Unit]
+Description=Enclave OS installer (only on an installer USB)
+ConditionPathExists=/dev/disk/by-partlabel/ENCLAVE-PAYLOAD
+After=local-fs.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/enclave/installer
+StandardOutput=journal+console
+TimeoutStartSec=2h
+
+[Install]
+WantedBy=multi-user.target
