@@ -63,6 +63,9 @@ func cpuQuota(cpu string) string {
 // hasSubIDs reports whether user has subordinate UID and GID ranges, which
 // rootful podman --userns=auto needs.
 func hasSubIDs(user string) bool {
+	if pw, err := os.ReadFile("/etc/passwd"); err != nil || !strings.Contains("\n"+string(pw), "\n"+user+":") {
+		return false
+	}
 	for _, f := range []string{"/etc/subuid", "/etc/subgid"} {
 		b, err := os.ReadFile(f)
 		if err != nil || !strings.Contains("\n"+string(b), "\n"+user+":") {
