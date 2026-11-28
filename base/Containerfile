@@ -20,13 +20,16 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
 
 FROM ${CACHY_IMAGE} AS cachy
 
-# bootc isn't packaged for Arch, so build it from source (as bootcrew does).
+# bootc isn't in the official repos, so build a pinned release from source
+# (same recipe as the AUR package).
 FROM cachy AS bootc
-ARG BOOTC_REF=main
-RUN pacman -Syu --noconfirm --needed make git rust go-md2man ostree glibc pkgconf
+ARG BOOTC_VERSION=1.17.5
+RUN pacman -Syu --noconfirm --needed make rust go-md2man ostree glib2 openssl zstd pkgconf gcc
 WORKDIR /build
-RUN git clone --depth 1 --branch "${BOOTC_REF}" https://github.com/bootc-dev/bootc.git . \
- && make bin install-all DESTDIR=/output
+RUN curl -fsSL "https://github.com/bootc-dev/bootc/releases/download/v${BOOTC_VERSION}/bootc-${BOOTC_VERSION}.tar.zstd" | tar --zstd -x --strip-components=1 \
+ && cargo build --locked --release \
+ && cargo run --locked --package xtask -- manpages \
+ && make install DESTDIR=/output
 
 FROM cachy AS system
 ARG SNAPSHOT=latest
