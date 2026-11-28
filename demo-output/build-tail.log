@@ -1,0 +1,82 @@
+#24 0.139 + nvidia-ctk cdi generate --output=/usr/share/containers/cdi/nvidia.yaml
+#24 0.214 + true
+#24 0.214 + [[ 1 == 1 ]]
+#24 0.214 + useradd -m -G wheel -s /bin/bash enclave
+#24 0.241 + echo enclave:enclave-demo
+#24 0.241 + chpasswd
+#24 0.268 + echo '%wheel ALL=(ALL:ALL) ALL'
+#24 0.268 + echo 'DEMO BUILD: login enclave / enclave-demo'
+#24 DONE 0.3s
+
+#25 [system  8/10] RUN --mount=type=tmpfs,dst=/tmp --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/50-initramfs.sh
+#25 0.107 + mkdir -p /usr/lib/dracut/dracut.conf.d/
+#25 0.109 + printf 'systemdsystemconfdir=/etc/systemd/system\nsystemdsystemunitdir=/usr/lib/systemd/system\n'
+#25 0.109 + printf 'reproducible=yes\nhostonly=no\ncompress=zstd\nadd_dracutmodules+=" bootc "\n'
+#25 0.109 ++ ls /usr/lib/modules
+#25 0.110 ++ sort -V
+#25 0.110 ++ tail -1
+#25 0.112 + kver=7.3.6-3-cachyos
+#25 0.112 + depmod -a 7.3.6-3-cachyos
+#25 1.227 + test -f /usr/lib/modules/7.3.6-3-cachyos/vmlinuz
+#25 1.227 + dracut --force /usr/lib/modules/7.3.6-3-cachyos/initramfs.img 7.3.6-3-cachyos
+#25 DONE 20.9s
+
+#26 [system  9/10] RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/60-bootc-rootfs.sh
+#26 0.110 + sed -i 's|^HOME=.*|HOME=/var/home|' /etc/default/useradd
+#26 0.111 + [[ -d /home/enclave ]]
+#26 0.112 + mkdir -p /usr/share/enclave/skel-home
+#26 0.112 + cp -a /home/enclave /usr/share/enclave/skel-home/
+#26 0.114 + rm -rf /boot /home /root /usr/local /srv /opt /mnt /var /usr/lib/sysimage/log /usr/lib/sysimage/cache/pacman/pkg
+#26 0.126 + mkdir -p /sysroot /boot /usr/lib/ostree /var
+#26 0.127 + ln -sT sysroot/ostree /ostree
+#26 0.128 + ln -sT var/roothome /root
+#26 0.128 + ln -sT var/srv /srv
+#26 0.129 + ln -sT var/opt /opt
+#26 0.130 + ln -sT var/mnt /mnt
+#26 0.130 + ln -sT var/home /home
+#26 0.131 + ln -sT ../var/usrlocal /usr/local
+#26 0.132 + for d in opt home srv mnt usrlocal
+#26 0.132 + echo 'd /var/opt 0755 root root -'
+#26 0.132 + for d in opt home srv mnt usrlocal
+#26 0.132 + echo 'd /var/home 0755 root root -'
+#26 0.132 + for d in opt home srv mnt usrlocal
+#26 0.132 + echo 'd /var/srv 0755 root root -'
+#26 0.132 + for d in opt home srv mnt usrlocal
+#26 0.132 + echo 'd /var/mnt 0755 root root -'
+#26 0.132 + for d in opt home srv mnt usrlocal
+#26 0.132 + echo 'd /var/usrlocal 0755 root root -'
+#26 0.132 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
+#26 0.132 + [[ -d /usr/share/enclave/skel-home/enclave ]]
+#26 0.132 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
+#26 0.132 + echo 'Z /var/home/enclave - enclave enclave -'
+#26 0.132 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
+#26 DONE 0.2s
+
+#27 [system 10/10] RUN bootc container lint
+#27 0.302 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
+#27 0.302   /run/cryptsetup
+#27 0.302   /run/faillock
+#27 0.302   /run/lock
+#27 0.302   /run/log
+#27 0.302   /run/sudo
+#27 0.302   ...and 26 more
+#27 0.302 
+#27 0.302 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#27 0.302 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#27 0.302   enclave
+#27 0.302 Found /etc/group entry without corresponding systemd sysusers.d:
+#27 0.302   enclave
+#27 0.302 
+#27 0.302 Checks passed: 11
+#27 0.302 Checks skipped: 1
+#27 0.302 Warnings: 3
+#27 DONE 0.4s
+
+#28 exporting to image
+#28 exporting layers
+#28 exporting layers 37.3s done
+#28 writing image sha256:2e158b67d9a5feab3274836fae789038f20c45a8330d145debd81622c5c21c7d done
+#28 naming to localhost/enclave-os:demo done
+#28 DONE 37.3s
+REPOSITORY            TAG         IMAGE ID      CREATED        SIZE
+localhost/enclave-os  demo        2e158b67d9a5  9 minutes ago  6.57 GB

@@ -1,0 +1,112 @@
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+
+━━━ Enclave OS ━━━
+NAME="CachyOS Linux"
+ID=cachyos
+BUILD_ID=rolling
+kernel: 7.3.6-3-cachyos
+
+━━━ Image-based, atomic OS (bootc) ━━━
+apiVersion: org.containers.bootc/v1
+kind: BootcHost
+metadata:
+  name: host
+spec:
+  image:
+    image: localhost/enclave-os:demo
+    transport: registry
+  bootOrder: default
+status:
+  staged: null
+  booted:
+    image:
+      image:
+        image: localhost/enclave-os:demo
+
+━━━ System files are read-only ━━━
+  touch: cannot touch '/usr/bin/tamper': Read-only file system
+
+━━━ Hardware auto-detect ━━━
+accel=cpu gpus=0 npu=false
+ENCLAVE_ACCEL=cpu
+ENCLAVE_GPUS=
+ENCLAVE_NPU=false
+
+━━━ Starting the local model engine picked for this hardware ━━━
+● enclave-gateway.service - Enclave model gateway (local/provider routing, audit)
+     Active: active (running) since Sat 2026-11-28 21:45:48 UTC; 36s ago
+● enclave-llama-cpu.service - Local inference engine (llama.cpp, CPU). Started by enclave-hwdetect.
+     Active: active (running) since Sat 2026-11-28 21:46:16 UTC; 8s ago
+
+━━━ 1. Local model, confidential data (never leaves the box) ━━━
+HTTP 200   backend=local
+Businesses often choose AI models on their own hardware because they can reduce costs and improve efficiency, especially in industries like healthcare, finance, and manufacturing where specialized hardware is required.
+
+━━━ 2. Agent asks for a cloud model but the data is confidential ━━━
+HTTP 200   backend=local   (rerouted to local)
+Q3 revenue fell by 4% compared to the same period in the previous year, and new hires are set to start Monday.
+
+━━━ 3. Public data may use a provider API (no key on this demo box) ━━━
+HTTP 401   backend=anthropic
+Invalid Anthropic API Key
+
+━━━ 4. Unknown model is refused by policy ━━━
+HTTP 403   backend=
+no route for model "mystery-model"
+
+━━━ Tamper-evident audit log (last 4 entries) ━━━
+{"seq":1,"actor":"agent:demo-agent","action":"model.route","model":"local/default","class":"local-only","backend":"local","denied":null,"hash":"b09e8468f58c…"}
+{"seq":2,"actor":"agent:demo-agent","action":"model.route","model":"claude-sonnet-4-5","class":"local-only","backend":"local","denied":null,"hash":"b13306640495…"}
+{"seq":3,"actor":"agent:demo-agent","action":"model.route","model":"claude-sonnet-4-5","class":"public","backend":"anthropic","denied":null,"hash":"a752a4c67610…"}
+{"seq":4,"actor":"agent:demo-agent","action":"model.deny","model":"mystery-model","class":"public","backend":"","denied":"no route for model \"mystery-model\"","hash":"6b7969abe4a7…"}
+audit log OK: 4 entries, hash chain intact
+
+━━━ Someone edits the log… ━━━
+FAILED: audit chain broken at entry 2
+
+━━━ Sandboxed agent: what enclaved launches for a manifest ━━━
+example-agent            model=local/default class=local-only isolation=gvisor
+  --property=MemoryMax=4G
+  --property=CPUQuota=200%
+  --read-only
+  --cap-drop=all
+  --security-opt=no-new-privileges
+  --env=OPENAI_BASE_URL=http://gateway.enclave:8088/v1
+  --runtime=runsc
+
+━━━ Running a real sandboxed agent (isolation: container) ━━━
+Copying config sha256:7551dbeefe0d9a88a7134dd903f97727315e9fd150b4aefa6da5dcf3a4757f2a
+Writing manifest to image destination
+time="2026-11-28T21:48:00Z" level=error msg="Cannot find mappings for user \"containers\": no subuid ranges found for user \"containers\" in /etc/subuid"
+Error: creating container storage: not enough unused IDs in user namespace
+2026/11/28 21:48:00 exit status 125
+exit code: 1
+
+━━━ Running a real sandboxed agent (isolation: gvisor) ━━━
+time="2026-11-28T21:48:00Z" level=error msg="Cannot find mappings for user \"containers\": no subuid ranges found for user \"containers\" in /etc/subuid"
+Error: creating container storage: not enough unused IDs in user namespace
+2026/11/28 21:48:00 exit status 125
+exit code: 1
+
+━━━ Agent runs in the audit log ━━━
+{"seq":1,"actor":"enclaved","action":"agent.start","agent":"hello-agent","isolation":"container","error":null}
+{"seq":2,"actor":"enclaved","action":"agent.fail","agent":"hello-agent","isolation":null,"error":"exit status 125"}
+{"seq":3,"actor":"enclaved","action":"agent.start","agent":"hello-agent","isolation":"gvisor","error":null}
+{"seq":4,"actor":"enclaved","action":"agent.fail","agent":"hello-agent","isolation":null,"error":"exit status 125"}
+audit log OK: 4 entries, hash chain intact
+
+━━━ Gateway port is closed to the outside network ━━━
+  		iifname "podman*" tcp dport 8088 accept
+  		tcp dport { 8081, 8088 } drop
+
+━━━ Post-boot health check ━━━
+ActiveState=inactive
+Result=success
+Starting Post-update health check; rolls back to the previous image on failure...
+enclave-health.service: Deactivated successfully.
+Finished Post-update health check; rolls back to the previous image on failure.
+
+━━━ Failed systemd units ━━━
+● nvidia-cdi-refresh.path    loaded failed failed Trigger CDI refresh on NVIDIA driver or toolkit install / upgrade events
+● nvidia-cdi-refresh.service loaded failed failed Refresh NVIDIA CDI specification file
+(done)
