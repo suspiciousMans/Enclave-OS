@@ -1,0 +1,19 @@
+[Unit]
+Description=Enclave fleet agent (enroll, report health, ship audit, apply updates)
+Documentation=https://github.com/suspiciousMans/enclave-os/blob/main/docs/fleet.md
+Wants=network-online.target
+After=network-online.target enclave-health.service
+# Only client images carry a fleet config; the bare base image stays standalone.
+ConditionPathExists=/etc/enclave/fleet.json
+
+[Service]
+ExecStart=/usr/bin/enclave-fleet-agent -config /etc/enclave/fleet.json -interval 5m
+Restart=on-failure
+RestartSec=60
+StateDirectory=enclave-fleet
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=no
+
+[Install]
+WantedBy=multi-user.target

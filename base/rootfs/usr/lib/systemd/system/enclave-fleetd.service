@@ -1,0 +1,16 @@
+[Unit]
+Description=Enclave fleet control plane (on-prem mode; off by default)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/enclave-fleetd -listen :8443 -data /var/lib/enclave-fleetd
+DynamicUser=yes
+StateDirectory=enclave-fleetd
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

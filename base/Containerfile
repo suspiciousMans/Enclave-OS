@@ -16,7 +16,9 @@ WORKDIR /src
 COPY services/ .
 RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclaved ./enclaved \
- && CGO_ENABLED=0 go build -trimpath -o /out/enclave-hwdetect ./hwdetect
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-hwdetect ./hwdetect \
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-fleet-agent ./fleet-agent \
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-fleetd ./fleetd
 
 FROM ${CACHY_IMAGE} AS cachy
 

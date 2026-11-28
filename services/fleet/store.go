@@ -1,0 +1,206 @@
+package fleet
+
+import (
+	"crypto/rand"
+	"crypto/sha256"
+	"crypto/subtle"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"os"
+	"sort"
+	"sync"
+	"time"
+)
+
+type Device struct {
+	ID         string    `json:"id"`
+	Client     string    `json:"client"`
+	Channel    string    `json:"channel"`
+	TokenHash  string    `json:"token_hash"`
+	Pinned     string    `json:"pinned_image,omitempty"` // overrides the channel
+	Enrolled   time.Time `json:"enrolled"`
+	LastSeen   time.Time `json:"last_seen"`
+	Last       Heartbeat `json:"last_heartbeat"`
+	AuditCount uint64    `json:"audit_entries"`
+}
+
+type state struct {
+	EnrollTokens map[string]string   `json:"enroll_tokens"` // hash -> client name
+	Devices      map[string]*Device  `json:"devices"`
+	Channels     map[string]*Channel `json:"channels"`
+	Window       [2]string           `json:"window"`
+}
+
+// Store is a small JSON-file database; a fleet is hundreds of boxes, not millions.
+type Store struct {
+	mu   sync.Mutex
+	path string
+	s    state
+}
+
+func OpenStore(path string) (*Store, error) {
+	st := &Store{path: path, s: state{EnrollTokens: map[string]string{}, Devices: map[string]*Device{}, Channels: map[string]*Channel{}}}
+	b, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		for _, c := range []string{"stable", "candidate", "edge"} {
+			st.s.Channels[c] = &Channel{Name: c, Percent: 100}
+		}
+		return st, st.saveLocked()
+	}
+	if err != nil {
+		return nil, err
+	}
+	return st, json.Unmarshal(b, &st.s)
+}
+
+func (st *Store) saveLocked() error {
+	b, _ := json.MarshalIndent(st.s, "", "  ")
+	tmp := st.path + ".tmp"
+	if err := os.WriteFile(tmp, b, 0o600); err != nil {
+		return err
+	}
+	return os.Rename(tmp, st.path)
+}
+
+func hashToken(t string) string { s := sha256.Sum256([]byte(t)); return hex.EncodeToString(s[:]) }
+
+func NewToken() string {
+	b := make([]byte, 24)
+	rand.Read(b)
+	return hex.EncodeToString(b)
+}
+
+// AddEnrollToken creates a one-time token that enrolls one box for client.
+func (st *Store) AddEnrollToken(client string) (string, error) {
+	t := NewToken()
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	st.s.EnrollTokens[hashToken(t)] = client
+	return t, st.saveLocked()
+}
+
+// Enroll trades a one-time enroll token for a device identity and secret.
+func (st *Store) Enroll(enrollToken, hostname string) (*Device, string, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	h := hashToken(enrollToken)
+	client, ok := st.s.EnrollTokens[h]
+	if !ok {
+		return nil, "", errors.New("invalid or used enroll token")
+	}
+	delete(st.s.EnrollTokens, h)
+	secret := NewToken()
+	d := &Device{ID: "dev-" + NewToken()[:12], Client: client, Channel: "stable", TokenHash: hashToken(secret), Enrolled: time.Now().UTC()}
+	d.Last.Hostname = hostname
+	st.s.Devices[d.ID] = d
+	return d, secret, st.saveLocked()
+}
+
+// Auth returns the device whose secret matches, or nil.
+func (st *Store) Auth(id, secret string) *Device {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	d := st.s.Devices[id]
+	if d == nil || subtle.ConstantTimeCompare([]byte(d.TokenHash), []byte(hashToken(secret))) != 1 {
+		return nil
+	}
+	return d
+}
+
+func (st *Store) RecordHeartbeat(id string, hb Heartbeat) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	d := st.s.Devices[id]
+	if d == nil {
+		return errors.New("unknown device")
+	}
+	hb.DeviceID = id
+	d.Last, d.LastSeen = hb, time.Now().UTC()
+	return st.saveLocked()
+}
+
+func (st *Store) AddAudit(id string, n int) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	if d := st.s.Devices[id]; d != nil {
+		d.AuditCount += uint64(n)
+	}
+	return st.saveLocked()
+}
+
+func (st *Store) DesiredFor(id string) (Desired, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	d := st.s.Devices[id]
+	if d == nil {
+		return Desired{}, errors.New("unknown device")
+	}
+	ch := st.s.Channels[d.Channel]
+	out := Desired{Channel: d.Channel, WindowStart: st.s.Window[0], WindowEnd: st.s.Window[1], RebootPolicy: "window"}
+	if ch != nil {
+		out.Image = ch.ImageFor(d.ID)
+	}
+	if d.Pinned != "" {
+		out.Image = d.Pinned
+	}
+	return out, nil
+}
+
+// Release puts image on a channel for percent of its devices; the old image
+// stays as the fallback for the rest until percent reaches 100.
+func (st *Store) Release(channel, image string, percent int) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	ch := st.s.Channels[channel]
+	if ch == nil {
+		return errors.New("unknown channel")
+	}
+	if ch.Image != image {
+		ch.PreviousImage, ch.Image = ch.Image, image
+	}
+	ch.Percent = max(0, min(100, percent))
+	return st.saveLocked()
+}
+
+func (st *Store) SetDevice(id, channel, pinned string) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	d := st.s.Devices[id]
+	if d == nil {
+		return errors.New("unknown device")
+	}
+	if channel != "" {
+		if st.s.Channels[channel] == nil {
+			return errors.New("unknown channel")
+		}
+		d.Channel = channel
+	}
+	d.Pinned = pinned
+	return st.saveLocked()
+}
+
+func (st *Store) SetWindow(start, end string) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	st.s.Window = [2]string{start, end}
+	return st.saveLocked()
+}
+
+func (st *Store) Snapshot() ([]Device, []Channel) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	var ds []Device
+	for _, d := range st.s.Devices {
+		c := *d
+		c.TokenHash = ""
+		ds = append(ds, c)
+	}
+	sort.Slice(ds, func(i, j int) bool { return ds[i].Client+ds[i].ID < ds[j].Client+ds[j].ID })
+	var cs []Channel
+	for _, c := range st.s.Channels {
+		cs = append(cs, *c)
+	}
+	sort.Slice(cs, func(i, j int) bool { return cs[i].Name < cs[j].Name })
+	return ds, cs
+}
