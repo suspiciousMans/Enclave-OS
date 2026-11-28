@@ -1,0 +1,60 @@
+  CC_x86_64-unknown-linux-gnu = None
+  cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+  CC_x86_64_unknown_linux_gnu = None
+  cargo:rerun-if-env-changed=HOST_CC
+  HOST_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=HOST_CFLAGS
+  HOST_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+  CFLAGS_x86_64_unknown_linux_gnu = None
+  cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+  CFLAGS_x86_64-unknown-linux-gnu = None
+  cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+  CC_x86_64-unknown-linux-gnu = None
+  cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+  CC_x86_64_unknown_linux_gnu = None
+  cargo:rerun-if-env-changed=HOST_CC
+  HOST_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=HOST_CFLAGS
+  HOST_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+  CFLAGS_x86_64_unknown_linux_gnu = None
+  cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+  CFLAGS_x86_64-unknown-linux-gnu = None
+
+  --- stderr
+
+  thread 'main' (4248) panicked at /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/selinux-sys-0.7.0/build.rs:253:10:
+  selinux-sys: Failed to find 'selinux/selinux.h'. Please make sure the C header files of libselinux are installed and accessible: Kind(NotFound)
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x638 pc=0x11e46b9]
+
+goroutine 4762 [running]:
+github.com/containers/buildah/imagebuildah.(*StageExecutor).Copy(0xc0005970e0, {0x0?, 0xc000167808?, 0xc000853e00?}, {0xc000404000?, 0x2?, 0x726f74732f737265?})
+	github.com/containers/buildah/imagebuildah/stage_executor.go:350 +0x39
+github.com/openshift/imagebuilder.(*Builder).Run(0xc000167808, 0xc0000fb200, {0x1bccf68, 0xc0005970e0}, 0x0)
+	github.com/openshift/imagebuilder/builder.go:417 +0x2d4
+github.com/containers/buildah/imagebuildah.(*StageExecutor).Execute(0xc0005970e0, {0x1bc75c8, 0xc0004f9b90}, {0xc001603380, 0x5})
+	github.com/containers/buildah/imagebuildah/stage_executor.go:1332 +0x32bc
+github.com/containers/buildah/imagebuildah.(*Executor).buildStage(0xc00018b188, {0x1bc75c8, 0xc0004f9b90}, 0xc000475470, {0xc000483400, 0x5, 0x8}, 0x4)
+	github.com/containers/buildah/imagebuildah/executor.go:579 +0x592
+github.com/containers/buildah/imagebuildah.(*Executor).Build.func3.1()
+	github.com/containers/buildah/imagebuildah/executor.go:949 +0x2b1
+created by github.com/containers/buildah/imagebuildah.(*Executor).Build.func3 in goroutine 34
+	github.com/containers/buildah/imagebuildah/executor.go:920 +0x2db
