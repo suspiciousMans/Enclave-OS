@@ -1,0 +1,54 @@
+#26 0.174 + echo 'd /var/home 0755 root root -'
+#26 0.174 + for d in opt home srv mnt usrlocal
+#26 0.174 + echo 'd /var/srv 0755 root root -'
+#26 0.174 + for d in opt home srv mnt usrlocal
+#26 0.174 + echo 'd /var/mnt 0755 root root -'
+#26 0.174 + for d in opt home srv mnt usrlocal
+#26 0.174 + echo 'd /var/usrlocal 0755 root root -'
+#26 0.175 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
+#26 0.175 + [[ -d /usr/share/enclave/skel-home/enclave ]]
+#26 0.175 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
+#26 0.175 + echo 'Z /var/home/enclave - enclave enclave -'
+#26 0.175 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
+#26 DONE 0.2s
+
+#27 [system 10/10] RUN bootc container lint
+#27 0.370 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
+#27 0.370   /run/cryptsetup
+#27 0.370   /run/faillock
+#27 0.370   /run/lock
+#27 0.370   /run/log
+#27 0.370   /run/sudo
+#27 0.370   ...and 26 more
+#27 0.370 
+#27 0.370 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#27 0.370 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#27 0.370   enclave
+#27 0.370 Found /etc/group entry without corresponding systemd sysusers.d:
+#27 0.370   enclave
+#27 0.370 
+#27 0.370 Checks passed: 11
+#27 0.370 Checks skipped: 1
+#27 0.370 Warnings: 3
+#27 DONE 0.4s
+
+#28 exporting to image
+#28 exporting layers
+#28 exporting layers 51.1s done
+#28 writing image sha256:ba72c597fa2e959e9abde3ee3c61e4993b63012fe5a1fbd743a02cbdf8b472a4 done
+#28 naming to localhost/enclave-os:demo done
+#28 DONE 51.2s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 941B done
+#1 DONE 0.0s
+Containerfile:9
+--------------------
+   7 |     # Fleet agent config comes from the client.json fleet block.
+   8 |     RUN jq '{mode: .fleet.mode, control_plane: .fleet.control_plane, client: .client,
+   9 | >>>          enroll_token_file: "/var/lib/enclave-fleet/enroll-token",
+  10 |              state_dir: "/var/lib/enclave-fleet", offline_dir: "/var/lib/enclave-fleet/offline",
+  11 |              audit_logs: ["/var/lib/enclave-gateway/audit.jsonl", "/var/lib/enclave/audit.jsonl"]}' \
+--------------------
+ERROR: failed to build: failed to solve: dockerfile parse error on line 9: unknown instruction: enroll_token_file:
