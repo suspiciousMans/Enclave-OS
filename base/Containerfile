@@ -1,0 +1,26 @@
+# Enclave OS base: shared by every edition and client.
+FROM docker.io/library/golang:1.24 AS services
+WORKDIR /src
+COPY services/ .
+RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclaved ./enclaved
+
+FROM quay.io/fedora/fedora-bootc:42
+
+# Core platform: containers, sandboxing, admin console, health-checked updates,
+# TPM/disk crypto, runtime security.
+RUN dnf -y install \
+      podman crun gvisor-runsc \
+      cockpit cockpit-podman cockpit-system \
+      greenboot greenboot-default-health-checks \
+      tpm2-tools clevis-luks clevis-pin-tpm2 \
+      usbguard audit nftables wireguard-tools \
+      firewalld policycoreutils-python-utils \
+ && dnf clean all
+
+COPY --from=services /out/ /usr/bin/
+COPY base/rootfs/ /
+
+RUN systemctl enable enclave-gateway.service podman-auto-update.timer \
+      cockpit.socket usbguard.service auditd.service \
+ && bootc container lint

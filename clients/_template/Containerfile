@@ -1,0 +1,10 @@
+# Client overlay. Everything specific to one client lives in this folder.
+ARG EDITION_IMAGE=ghcr.io/suspiciousmans/enclave-os-nvidia:latest
+FROM ${EDITION_IMAGE}
+
+COPY client.json /usr/share/enclave/client.json
+COPY rootfs/ /
+# Client models are pulled at first boot by enclave-models (signed OCI artifacts),
+# not baked in, so images stay small. List them in client.json.
+
+RUN enclaved -agents /etc/enclave/agents validate && bootc container lint

@@ -1,0 +1,15 @@
+# NVIDIA edition. Signed open kernel modules come prebuilt from Universal Blue's
+# akmods images, so Secure Boot keeps working on an immutable root.
+ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os-base:latest
+ARG FEDORA_VERSION=42
+FROM ghcr.io/ublue-os/akmods-nvidia-open:main-${FEDORA_VERSION} AS akmods
+
+FROM ${BASE_IMAGE}
+COPY --from=akmods /rpms /tmp/akmods-rpms
+RUN dnf -y install /tmp/akmods-rpms/ublue-os/ublue-os-nvidia-addons-*.rpm \
+ && dnf -y install /tmp/akmods-rpms/kmods/kmod-nvidia-*.rpm \
+      nvidia-driver nvidia-driver-cuda nvidia-container-toolkit \
+ && nvidia-ctk cdi generate --output=/usr/share/containers/cdi/nvidia.yaml || true \
+ && rm -rf /tmp/akmods-rpms && dnf clean all
+COPY editions/nvidia/rootfs/ /
+RUN bootc container lint

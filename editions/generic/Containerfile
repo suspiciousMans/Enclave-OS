@@ -1,0 +1,5 @@
+# Generic edition: CPU inference. For VMs, demos, CI.
+ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os-base:latest
+FROM ${BASE_IMAGE}
+COPY editions/generic/rootfs/ /
+RUN bootc container lint

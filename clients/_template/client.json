@@ -1,0 +1,13 @@
+{
+  "client": "CHANGE-ME",
+  "display_name": "Change Me Inc.",
+  "edition": "nvidia",
+  "update_channel": "stable",
+  "models": ["local/default"],
+  "providers": {
+    "anthropic": false,
+    "openai": false
+  },
+  "cloud_allowed_for": ["public"],
+  "harness_bundle": null
+}

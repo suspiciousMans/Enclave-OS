@@ -1,0 +1,31 @@
+[Unit]
+Description=Enclave model gateway (local/provider routing, audit)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/enclave-gateway -config /etc/enclave/gateway.json
+DynamicUser=yes
+StateDirectory=enclave
+# Provider keys: TPM-sealed creds placed by the installer.
+LoadCredentialEncrypted=anthropic:/etc/credstore.encrypted/enclave-anthropic
+LoadCredentialEncrypted=openai:/etc/credstore.encrypted/enclave-openai
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

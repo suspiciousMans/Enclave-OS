@@ -1,0 +1,17 @@
+{
+  "listen": "127.0.0.1:8088",
+  "audit_log": "/var/lib/enclave/audit.jsonl",
+  "default_data_class": "local-only",
+  "cloud_allowed_for": ["public"],
+  "fallback_model": "local/default",
+  "backends": {
+    "local": { "base_url": "http://127.0.0.1:8081/v1", "local": true, "strip_prefix": "local/" },
+    "anthropic": { "base_url": "https://api.anthropic.com/v1", "api_key_file": "/run/credentials/enclave-gateway.service/anthropic" },
+    "openai": { "base_url": "https://api.openai.com/v1", "api_key_file": "/run/credentials/enclave-gateway.service/openai" }
+  },
+  "routes": [
+    { "model": "local/*", "backend": "local" },
+    { "model": "claude-*", "backend": "anthropic" },
+    { "model": "gpt-*", "backend": "openai" }
+  ]
+}

@@ -1,0 +1,52 @@
+package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+// RunCommand turns a manifest into a transient systemd unit wrapping a
+// locked-down Podman container. The agent reaches models only through the
+// gateway socket and gets no provider keys.
+func RunCommand(m *Manifest, runID string) []string {
+	unit := fmt.Sprintf("enclave-agent-%s-%s", m.Name, runID)
+	args := []string{
+		"systemd-run", "--unit=" + unit, "--collect", "--quiet",
+		"--property=RuntimeMaxSec=" + m.Limits.Timeout,
+		"--property=MemoryMax=" + m.Limits.Memory,
+		"--property=CPUQuota=" + cpuQuota(m.Limits.CPU),
+		"--",
+		"podman", "run", "--rm", "--name=" + unit,
+		"--read-only", "--cap-drop=all", "--security-opt=no-new-privileges",
+		"--userns=auto", "--pids-limit=256",
+		"--label=enclave.agent=" + m.Name, "--label=enclave.run=" + runID,
+		"--network=enclave-agents",
+		"--env=OPENAI_BASE_URL=http://gateway.enclave:8088/v1",
+		"--env=ENCLAVE_AGENT=" + m.Name,
+		"--env=ENCLAVE_DATA_CLASS=" + m.DataClass,
+		"--env=ENCLAVE_MODEL=" + m.Model,
+	}
+	if m.Isolation == "gvisor" {
+		args = append(args, "--runtime=runsc")
+	}
+	if len(m.Egress) > 0 {
+		args = append(args, "--label=enclave.egress="+strings.Join(m.Egress, ","))
+	}
+	for _, mt := range m.Mounts {
+		opt := "rw"
+		if mt.ReadOnly {
+			opt = "ro"
+		}
+		args = append(args, fmt.Sprintf("--volume=%s:%s:%s,Z", mt.Host, mt.Path, opt))
+	}
+	args = append(args, m.Image)
+	return append(args, m.Command...)
+}
+
+func cpuQuota(cpu string) string {
+	var n float64
+	if _, err := fmt.Sscanf(cpu, "%g", &n); err != nil || n <= 0 {
+		n = 1
+	}
+	return fmt.Sprintf("%d%%", int(n*100))
+}

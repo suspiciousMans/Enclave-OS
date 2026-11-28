@@ -1,0 +1,14 @@
+{
+  "name": "example-agent",
+  "image": "ghcr.io/suspiciousmans/enclave-agent-base:latest",
+  "command": ["enclave-agent", "--task", "/var/lib/enclave/tasks/example.md"],
+  "model": "local/default",
+  "data_class": "local-only",
+  "isolation": "gvisor",
+  "tools": ["filesystem"],
+  "egress": [],
+  "mounts": [{"host": "/var/lib/enclave/work/example-agent", "path": "/work", "read_only": false}],
+  "triggers": [{"type": "schedule", "schedule": "Mon..Fri 08:00"}],
+  "approval_required": ["email.send", "file.delete"],
+  "limits": {"cpu": "2", "memory": "4G", "timeout": "20m"}
+}
