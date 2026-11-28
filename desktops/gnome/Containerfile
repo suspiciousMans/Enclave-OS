@@ -1,10 +1,7 @@
-# Desktop layer: adds GNOME on top of any hardware edition (workstation boxes).
-# Headless boxes skip this layer and use the Cockpit web panel.
-ARG EDITION_IMAGE=ghcr.io/suspiciousmans/enclave-os-nvidia:latest
-FROM ${EDITION_IMAGE}
-RUN dnf -y install @gnome-desktop gnome-initial-setup flatpak \
- && dnf clean all \
- && systemctl set-default graphical.target \
- && systemctl enable gdm.service
+# Optional desktop layer: GNOME. Headless boxes skip this and use Cockpit.
+ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
+FROM ${BASE_IMAGE}
+RUN pacman -S --noconfirm --needed gnome gdm flatpak && pacman -Scc --noconfirm \
+ && systemctl set-default graphical.target && systemctl enable gdm.service
 COPY desktops/gnome/rootfs/ /
 RUN bootc container lint

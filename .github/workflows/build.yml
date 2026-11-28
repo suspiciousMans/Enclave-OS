@@ -2,9 +2,13 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      snapshot:
+        description: Repo snapshot date (YYYY-MM-DD) or "latest"
+        default: latest
 
 jobs:
   test:
@@ -14,29 +18,29 @@ jobs:
       - uses: actions/setup-go@v5
         with: { go-version: "1.24" }
       - run: cd services && go vet ./... && go test ./...
-      - run: bash -n build/*.sh
+      - run: bash -n build/*.sh base/rootfs/usr/libexec/enclave/health-check
 
-  images:
+  image:
     needs: test
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write, id-token: write }
     strategy:
       matrix:
-        edition: [generic, nvidia, amd]
-    env:
-      REG: ghcr.io/${{ github.repository_owner }}
+        cpu: [v3, baseline]
     steps:
       - uses: actions/checkout@v4
+      - name: Free disk (universal image is large)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
-      - name: Build base
-        run: podman build -f base/Containerfile -t "${REG,,}/enclave-os-base:${{ github.sha }}" .
-      - name: Build edition
+      - name: Build
+        env:
+          REGISTRY: ghcr.io/${{ github.repository_owner }}
+          SNAPSHOT: ${{ inputs.snapshot }}
+          TAG: ${{ github.sha }}
         run: |
-          podman build -f editions/${{ matrix.edition }}/Containerfile \
-            --build-arg BASE_IMAGE="${REG,,}/enclave-os-base:${{ github.sha }}" \
-            -t "${REG,,}/enclave-os-${{ matrix.edition }}:${{ github.sha }}" .
-      - name: Push
-        run: podman push "${REG,,}/enclave-os-${{ matrix.edition }}:${{ github.sha }}"
-      # TODO(M0): cosign sign + syft SBOM, then promote tags edge -> candidate -> stable.
+          export REGISTRY="${REGISTRY,,}"
+          source <(sed -n '/^build_base()/,/^}/p' build/build.sh)
+          ENGINE=podman build_base ${{ matrix.cpu }}
+      # TODO(M0): push, cosign sign, syft SBOM, QEMU boot smoke test, promote edge.

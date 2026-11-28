@@ -1,0 +1,2 @@
+# AppArmor + Landlock as the MAC stack (Arch has no maintained SELinux policy).
+kargs = ["lsm=landlock,lockdown,yama,integrity,apparmor,bpf", "lockdown=integrity", "nvidia-drm.modeset=1"]

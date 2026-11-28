@@ -1,0 +1,13 @@
+[Unit]
+Description=Detect GPUs/NPUs and start the matching inference engine
+After=systemd-udev-settle.service local-fs.target
+Before=enclave-gateway.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/enclave/hardware-override.env
+ExecStart=/usr/bin/enclave-hwdetect -start
+
+[Install]
+WantedBy=multi-user.target

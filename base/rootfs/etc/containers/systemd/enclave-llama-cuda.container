@@ -1,5 +1,5 @@
 [Unit]
-Description=Local inference engine (llama.cpp server, CUDA)
+Description=Local inference engine (llama.cpp, CUDA). Started by enclave-hwdetect.
 
 [Container]
 Image=ghcr.io/ggml-org/llama.cpp:server-cuda
@@ -12,6 +12,3 @@ AutoUpdate=registry
 
 [Service]
 Restart=always
-
-[Install]
-WantedBy=multi-user.target

@@ -1,8 +1,9 @@
 {
   "client": "CHANGE-ME",
   "display_name": "Change Me Inc.",
-  "edition": "nvidia",
+  "cpu_level": "v3",
   "desktop": "none",
+  "_desktop_options": "none | kde | gnome",
   "update_channel": "stable",
   "models": [
     "local/default"

@@ -1,6 +1,6 @@
 # Enclave OS — Plan and Feature List
 
-_Draft, 2026-11-28. Planning only; nothing is built yet._
+_Draft, 2026-11-28. Scaffold lives in suspiciousMans/enclave-os._
 
 ## 1. What it is
 
@@ -15,27 +15,29 @@ Design goals, in order:
 
 ## 2. Base and component picks
 
+_Revised 2026-11-28: James chose an Arch base like CachyOS, with all hardware supported out of the box._
+
 | Layer | Pick | Taken from | Why |
 |---|---|---|---|
-| Kernel | Fedora's stable kernel, plus our hardening config | Fedora | It tracks upstream closely, so new GPU and NPU support arrives fast. It's signed for Secure Boot and has sched_ext available. |
-| Base / image model | **bootc** (bootable OCI container images) on a Fedora base, with a CentOS Stream build for long-term clients | Fedora CoreOS / RHEL image mode | The OS is a container image: built with a Containerfile, stored in a registry, signed, and updated atomically. It's the most practical immutable model today, with an enterprise path through RHEL. |
-| Root filesystem | composefs + read-only `/usr`, writable `/etc` and `/var` | Fedora / ostree | Integrity-verified root, A/B deploys, instant rollback. |
-| Health-checked updates | greenboot | Fedora IoT | If a new image fails its health checks after an update, the box rolls back automatically. |
-| Init / system | systemd (systemd-boot, UKI, credentials, sysext, portable services) | Fedora / upstream | Unified kernel images, TPM-sealed credentials, and per-service sandboxing (`ProtectSystem`, `SystemCallFilter`, etc.) for agent units. |
-| Package manager | dnf at image-build time only. At runtime: containers + Flatpak. Nix as an optional dev shell | Fedora / Flathub / NixOS | Nobody installs packages on a live box, so changes ship as new images. Nix gives reproducible toolchains to developers without touching the root. |
-| Driver / image build | Universal Blue's approach: prebuilt NVIDIA akmods signed into the image | Universal Blue (Bluefin/Bazzite) | They've solved shipping NVIDIA drivers on bootc images with Secure Boot. We copy the pattern. |
-| GPU / accel stack | NVIDIA open kernel modules + CUDA, AMD ROCm, Intel Level Zero/oneAPI, NPU drivers (`intel_vpu`, `amdxdna`) | NVIDIA / AMD / Intel upstream | Covers every realistic client box. |
-| Mandatory access control | SELinux enforcing, plus custom policy for agent domains | Fedora / RHEL | Mature, enforcing by default, already confines containers. |
-| Extra hardening | hardened_malloc, kernel lockdown, sysctl/module blacklist hardening, USBGuard | secureblue / Kicksecure / GrapheneOS | Proven hardening sets, cherry-picked to avoid breaking GPU workloads. |
-| Boot trust | Secure Boot + UKI + TPM2 measured boot, LUKS2 unlocked by TPM2 + PIN | systemd / Fedora | Disk is useless off-box, and tampering with the boot chain is detectable. |
-| Containers | Podman (rootless) + Quadlet units | Fedora / RHEL | Daemonless, rootless, integrates with systemd and SELinux. |
-| Strong isolation | gVisor by default for code-executing agents; Firecracker or Kata microVMs for untrusted code | Google / AWS | Agent-run code never touches the host kernel directly. |
-| Runtime security | Tetragon (eBPF) + auditd | Cilium / Linux | Kernel-level visibility into process, file and network actions per agent. |
-| Network | nftables + per-agent egress allowlists, WireGuard for fleet link | Linux | Agents only reach the hosts their manifest allows. |
-| Admin UI | Cockpit, plus our own Enclave panel | RHEL | Web console out of the box. Headless boxes need no desktop. |
-| Desktop (Workstation edition only) | GNOME | Fedora Silverblue | Most stable on an immutable base. |
+| Kernel | `linux-cachyos` (BORE scheduler, sched_ext, performance patches) | CachyOS | It's fast and new: fresh GPU and NPU support lands quickly. CachyOS ships prebuilt NVIDIA modules per kernel. |
+| Packages | CachyOS repos (x86-64-v3 optimised) + Arch `core`/`extra`, with a baseline x86-64 build for old CPUs | CachyOS / Arch | Huge package set, newest drivers, and CPU-optimised builds give a real speed win for inference glue code. |
+| Taming rolling release | **Date-pinned repo snapshots we host**, promoted edge → candidate → stable | Arch Linux Archive idea | Clients get Arch freshness without surprise breakage: only tested snapshots reach boxes. See `build/snapshot.md`. |
+| Image model / updates | **bootc** on Arch (bootc from the AUR, the same approach as bootcrew/arch-bootc), composefs, read-only `/usr` | bootc / ostree | Atomic A/B updates, instant rollback, and the OS is a signed container image. |
+| Health-checked updates | `enclave-health` + `bootc rollback` | Our own (replaces Fedora's greenboot) | Three failed boots of a new image roll it back automatically. |
+| Hardware support | **One universal image with every driver baked in**, plus `enclave-hwdetect` at boot | CachyOS chwd profiles | Any box boots and works without picking an edition. chwd decides which packages we include; hwdetect picks CUDA / ROCm / Vulkan / CPU at runtime. |
+| Init | systemd (credentials, sandboxed units, cryptenroll) | Arch / upstream | Per-service sandboxing for agents, plus TPM-sealed secrets. |
+| Package manager | pacman at image-build time only. At runtime: containers + Flatpak. Nix as an optional dev shell | Arch / Flathub / NixOS | Nobody installs packages on a live box, so changes ship as new images. |
+| GPU / accel stack | NVIDIA open modules + CUDA, AMD ROCm, Intel compute-runtime/Level Zero, Mesa Vulkan for everything else, NPU drivers | CachyOS / Arch | Covers every realistic client box. Vulkan llama.cpp is the universal fallback. |
+| Mandatory access control | **AppArmor + Landlock** (plus Yama and lockdown) | Arch / CachyOS / Ubuntu policy work | Arch has no maintained SELinux policy. AppArmor profiles confine Enclave services and agent containers. |
+| Extra hardening | sysctl hardening, USBGuard, kernel lockdown, hardened_malloc (later) | secureblue / Kicksecure / GrapheneOS | Proven hardening sets, chosen to avoid breaking GPU workloads. |
+| Boot trust | Secure Boot with our own keys via `sbctl`, TPM2 measured boot, LUKS2 unlocked by TPM2 + PIN | Arch | Disk is useless off-box, and tampering with the boot chain is detectable. |
+| Containers | Podman (rootless) + Quadlet | Arch | Daemonless, rootless, integrates with systemd. |
+| Strong isolation | gVisor by default for code-executing agents; Firecracker microVMs later | Google / AWS | Agent code never touches the host kernel directly. |
+| Runtime security | auditd now, Tetragon (eBPF) later | Linux / Cilium | Kernel-level visibility per agent. |
+| Admin UI | Cockpit + Enclave panel | Arch `extra` | Web console out of the box for headless boxes. |
+| Desktop (optional) | KDE Plasma (CachyOS default) or GNOME | CachyOS / Arch | Clients choose `desktop: none / kde / gnome`. |
 
-**Considered and not picked as the base:** NixOS (great reproducibility, but a steep learning curve and a small hiring pool; we borrow its dev shells instead), Ubuntu Core (snap lock-in, weaker MAC story), Talos (Kubernetes-only, no workstation story), Arch/CachyOS (rolling releases are too risky for client appliances; we may borrow scheduler tweaks).
+**Trade-offs we accept with Arch:** we run our own snapshot mirror and Secure Boot keys (Fedora gave us both for free), and we maintain AppArmor profiles instead of using ready-made SELinux policy. In return we get the newest drivers and kernels, broad hardware support and CachyOS performance.
 
 ## 3. Architecture
 
@@ -52,18 +54,18 @@ Design goals, in order:
 ├───────────────────────────┴──────────────────────────────────┴──────────────────────────┤
 │ inference: llama.cpp server · vLLM · embeddings · whisper/TTS   (Podman/Quadlet units)  │
 ├─────────────────────────────────────────────────────────────────────────────────────────┤
-│ Podman · gVisor · Firecracker · SELinux · Tetragon · nftables · systemd                 │
+│ Podman · gVisor · Firecracker · AppArmor · Landlock · nftables · systemd                │
 ├─────────────────────────────────────────────────────────────────────────────────────────┤
-│ bootc image (composefs, read-only /usr) · UKI · Secure Boot · TPM2 · LUKS2              │
+│ bootc image on CachyOS (composefs, read-only /usr) · sbctl Secure Boot · TPM2 · LUKS2  │
 ├─────────────────────────────────────────────────────────────────────────────────────────┤
-│ Linux kernel + NVIDIA / ROCm / Intel / NPU drivers                                      │
+│ linux-cachyos + all drivers (NVIDIA / ROCm / Intel / Vulkan / NPU) · enclave-hwdetect   │
 └─────────────────────────────────────────────────────────────────────────────────────────┘
         ▲ enclave-fleet agent ── WireGuard ── Enclave Control Plane (updates, health, audit)
 ```
 
 ### 3.1 Agent runtime (`enclaved`)
 - **Agent manifest** (YAML): model class, tools (MCP servers), file/network scopes, schedule or triggers, approval rules, resource limits.
-- Each agent run becomes a **transient systemd unit inside a Podman/gVisor sandbox**, with a cgroup budget, its own SELinux label and its own egress allowlist.
+- Each agent run becomes a **transient systemd unit inside a Podman/gVisor sandbox**, with a cgroup budget, its own AppArmor profile and its own egress allowlist.
 - **Triggers:** cron, file watch, webhook, email/queue, a manual run, or another agent (a multi-agent handoff).
 - **Tools:** MCP is the native tool protocol, and a registry signs and pins each tool server's version.
 - **Memory:** per-agent and shared stores. SQLite + sqlite-vec on single boxes, with pgvector as an option for servers. Encrypted at rest.
@@ -87,36 +89,41 @@ Design goals, in order:
 
 ### 3.4 Updates and fleet
 - Channels: `stable`, `candidate`, `edge`, with each client pinned to a channel or a specific version.
-- `bootc upgrade` pulls a signed image, stages it, and reboots in a maintenance window. greenboot rolls back on failure.
+- `bootc upgrade` pulls a signed image, stages it, and reboots in a maintenance window. enclave-health rolls back on failure.
 - **Fleet agent:** enrollment (a one-time token plus TPM attestation), health and inventory reports, remote config, audit log shipping, and a remote shell gated by client approval.
 - **Control plane:** the client chooses per box (`fleet.mode` in client.json): `hosted` (ours), `onprem` (runs at the client's site), or `airgapped` (no link, signed offline bundles). Decided 2026-11-28. It covers the fleet view, rollouts in waves, alerts, licensing.
 - **Air-gapped mode:** updates and models arrive on signed USB or offline bundles.
 
-## 4. Hardware targets
+## 4. Hardware support
 
-| Tier | Box | Use |
+All of it works out of the box from one image. There's no per-hardware edition to pick.
+
+| Hardware | Engine hwdetect picks | Notes |
 |---|---|---|
-| 1 | x86_64 workstation, NVIDIA RTX 5090 / RTX Pro 6000 | Main appliance: fast local 30–70B-class models. |
-| 1 | AMD Strix Halo mini PC (128 GB unified memory) | Cheap, quiet, runs large models slowly. A good small-office box. |
-| 2 | Rack server, 2–8× NVIDIA/AMD GPUs | Bigger clients and multi-user throughput (vLLM). |
-| 3 | ARM64: NVIDIA DGX Spark / Jetson, Ampere | Edge and compact. Needs an aarch64 image build. |
-| — | VM / cloud (qcow2, AMI) | Dev, demos, CI. No GPU required (CPU llama.cpp). |
+| NVIDIA GPUs (Turing / RTX 20 and newer) | CUDA (llama.cpp, vLLM) | Open kernel modules prebuilt for linux-cachyos. Older NVIDIA cards fall back to Vulkan via nouveau. |
+| AMD GPUs (RDNA2+ and Instinct), Strix Halo | ROCm | Unsupported AMD parts fall back to Vulkan. |
+| Intel Arc / integrated graphics | Vulkan (SYCL later) | |
+| Any other GPU | Vulkan | |
+| No GPU | CPU | x86-64-v3 build for modern CPUs, baseline build for older ones. |
+| NPUs (Intel, AMD XDNA) | Flagged for later use | Drivers included. Engine support is P2. |
+| Laptops, hybrid graphics | Same rules | chwd-derived package set covers hybrid setups. |
+| ARM64 (DGX Spark, Jetson, Ampere) | Later | CachyOS has no ARM build, so this needs an Arch Linux ARM variant (P2). |
 
-Apple Silicon (Asahi) is out of scope: there's no GPU compute path for inference.
+Hardware we test every release: one NVIDIA box, one AMD (Strix Halo) box, one Intel-only laptop and a GPU-less VM.
 
 ## 5. Build and ISO pipeline
-1. `Containerfile` FROM the Fedora bootc base: add drivers, hardening, Enclave services and the default models list.
-2. CI (GitHub Actions) builds per edition × arch: `server-nvidia`, `server-amd`, `workstation-nvidia`, `generic`.
+1. `base/Containerfile` FROM the CachyOS image, pinned to a repo snapshot: kernel, all drivers, bootc, hardening and Enclave services.
+2. CI (GitHub Actions) builds the universal image in two CPU levels (`v3`, `baseline`), then any desktop and client layers.
 3. Tests: boot in QEMU, run the smoke suite (gateway up, a local model answers, a sandboxed agent runs, rollback works), then GPU tests on a self-hosted runner.
 4. Sign with cosign, generate an SBOM (syft), push to the registry (GHCR now, our own later).
-5. `bootc-image-builder` produces the installer ISO (Anaconda kickstart, zero-touch), qcow2, raw (for USB/disk imaging) and AMI.
+5. Disk images: `bootc install to-disk` from a small live USB (our zero-touch installer), plus qcow2 and raw images for VMs and imaging. `bootc-image-builder` is Fedora-oriented, so ISO tooling for Arch is an M0 task.
 6. Release notes plus a channel promotion step (edge → candidate → stable) gated by manual sign-off.
 
 ## 6. Prioritized feature list
 
 **P0: needed for the first pilot**
-1. bootc image that boots on Tier 1 NVIDIA hardware, with Secure Boot, TPM2 + LUKS2 and SELinux enforcing
-2. Atomic updates with greenboot auto-rollback
+1. Universal CachyOS bootc image that boots on NVIDIA, AMD, Intel and CPU-only boxes, with Secure Boot (sbctl), TPM2 + LUKS2 and AppArmor
+2. Atomic updates with health-check auto-rollback, fed by date-pinned repo snapshots
 3. Local inference via llama.cpp + vLLM, with a signed model catalog
 4. Gateway with an OpenAI/Anthropic-compatible API, provider keys held by the OS, and local/cloud routing by data class
 5. Agent runtime: manifests, sandboxed runs (Podman + gVisor), MCP tools, triggers
@@ -127,7 +134,7 @@ Apple Silicon (Asahi) is out of scope: there's no GPU compute path for inference
 10. Fleet agent: enrollment, health, pinned updates
 
 **P1: needed for repeatable client rollouts**
-11. AMD (ROCm) and Strix Halo images
+11. Snapshot mirror automation and the hardware test lab
 12. Policy engine (Cedar/OPA) with per-agent rules
 13. PII/secret redaction and spend caps on provider calls
 14. Agent memory store (encrypted, vector search)
@@ -142,10 +149,10 @@ Apple Silicon (Asahi) is out of scope: there's no GPU compute path for inference
 21. Firecracker microVM isolation tier
 22. Air-gapped update and model bundles
 23. ARM64 images (DGX Spark, Jetson)
-24. Workstation edition (GNOME desktop + local agent assistant)
+24. Desktop layers polish (KDE/GNOME + local agent assistant)
 25. Checkpoint/replay for agent runs
 26. Fine-tuning / LoRA jobs on-box
-27. CentOS Stream / RHEL-based LTS track
+27. Long-term snapshot track (slower promotion) for cautious clients
 
 ## 7. Interface with Enclave Harness
 The Harness is the per-client layer (tools, workflows, skills, connectors). The OS is the platform it runs on. The contract between them:
@@ -161,16 +168,18 @@ The Harness should also be able to run on a non-Enclave host (cloud VM) against 
 
 | Milestone | Scope | Target |
 |---|---|---|
-| M0 Bootable base | bootc image, drivers, Secure Boot/TPM/LUKS, CI build + ISO | Weeks 1–4 |
+| M0 Bootable base | Arch bootc image, all drivers, hwdetect, sbctl/TPM/LUKS, snapshot mirror, installer | Weeks 1–5 |
 | M1 Local inference | llama.cpp/vLLM units, model catalog, gateway v0 | Weeks 5–8 |
 | M2 Agents | enclaved, manifests, sandboxing, MCP, triggers, approvals | Weeks 9–14 |
-| M3 Trust | audit log, SELinux agent policy, redaction, policy engine | Weeks 13–18 |
+| M3 Trust | audit log, AppArmor agent profiles, redaction, policy engine | Weeks 13–18 |
 | M4 Fleet | fleet agent, control plane v0, channels, rollback drills | Weeks 17–22 |
 | M5 Pilot | first client box, with the Harness installed on top | Week ~24 |
-| GA | AMD images, SIEM export, docs, support runbooks | Week ~32 |
+| GA | hardware test lab, SIEM export, docs, support runbooks | Week ~32 |
 
 ## 9. Risks
-- **NVIDIA + Secure Boot + immutable root** is the fiddliest piece. Mitigation: follow Universal Blue's signed-akmods pattern from day one.
+- **bootc on Arch is young** (community-led, not distro-backed). Mitigation: pin bootc versions, follow bootcrew/arch-bootc, and keep a fallback plan of btrfs snapshots + snapper.
+- **Rolling-release breakage.** Mitigation: snapshots, staged promotion and the hardware test lab.
+- **Secure Boot with NVIDIA modules** needs our own signing keys enrolled via sbctl, so installs need a one-time key-enrolment step.
 - **Model licensing:** check each open-weight model's license for commercial client use before it goes in the catalog.
 - **Sandbox vs GPU access:** gVisor GPU passthrough is limited, so inference stays in trusted units and only agent *code execution* is sandboxed hard.
 - **Scope creep:** the OS stays general. Sector logic goes in the Harness.

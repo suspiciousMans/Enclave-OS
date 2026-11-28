@@ -1,0 +1,7 @@
+# Optional desktop layer: KDE Plasma (CachyOS's flagship desktop).
+ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
+FROM ${BASE_IMAGE}
+RUN pacman -S --noconfirm --needed plasma-meta sddm konsole dolphin flatpak && pacman -Scc --noconfirm \
+ && systemctl set-default graphical.target && systemctl enable sddm.service
+COPY desktops/kde/rootfs/ /
+RUN bootc container lint

@@ -1,6 +1,6 @@
 # Client overlay. Everything specific to one client lives in this folder.
-ARG EDITION_IMAGE=ghcr.io/suspiciousmans/enclave-os-nvidia:latest
-FROM ${EDITION_IMAGE}
+ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
+FROM ${BASE_IMAGE}
 
 COPY client.json /usr/share/enclave/client.json
 COPY rootfs/ /

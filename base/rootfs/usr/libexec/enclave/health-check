@@ -1,0 +1,21 @@
+#!/bin/bash
+# Replaces Fedora's greenboot. After each boot of a new image, check the core
+# services. If they fail 3 boots in a row, roll back to the previous image.
+set -u
+state=/var/lib/enclave/health
+mkdir -p "$state"
+booted=$(bootc status --json 2>/dev/null | sed -n 's/.*"booted".*"imageDigest": *"\([^"]*\)".*/\1/p' | head -1)
+
+ok=1
+for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8088/healthz >/dev/null && break; sleep 2; [[ $i == 30 ]] && ok=0; done
+systemctl is-active --quiet enclave-hwdetect.service || ok=0
+
+if [[ $ok == 1 ]]; then
+  echo "$booted" > "$state/last-good"; rm -f "$state/failures"; exit 0
+fi
+n=$(( $(cat "$state/failures" 2>/dev/null || echo 0) + 1 )); echo $n > "$state/failures"
+echo "health check failed ($n/3)" >&2
+if (( n >= 3 )) && [[ "$(cat "$state/last-good" 2>/dev/null)" != "$booted" ]]; then
+  rm -f "$state/failures"; bootc rollback && systemctl reboot
+fi
+exit 1

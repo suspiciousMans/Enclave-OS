@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Turn an image into an installer ISO / qcow2 / raw disk with bootc-image-builder.
-#   build/disk.sh <image> [iso|qcow2|raw|ami]
+# Write an Enclave OS image to a disk image (raw/qcow2) for VMs or imaging.
+#   build/disk.sh <image> [raw|qcow2] [size]
+# Real installs boot a live USB and run `bootc install to-disk` on the target.
 set -euo pipefail
-image=${1:?image}; type=${2:-iso}
+image=${1:?image}; fmt=${2:-raw}; size=${3:-64G}
 mkdir -p out
-sudo podman run --rm --privileged --pull=newer \
+truncate -s "$size" out/enclave.raw
+sudo podman run --rm --privileged --pid=host \
+  -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v ./out:/out \
   --security-opt label=type:unconfined_t \
-  -v ./out:/output -v /var/lib/containers/storage:/var/lib/containers/storage \
-  quay.io/centos-bootc/bootc-image-builder:latest \
-  --type "$type" --rootfs xfs "$image"
+  "$image" bootc install to-disk --via-loopback --generic-image --filesystem btrfs /out/enclave.raw
+[[ $fmt == qcow2 ]] && qemu-img convert -O qcow2 out/enclave.raw out/enclave.qcow2 && rm out/enclave.raw
+ls -lh out/

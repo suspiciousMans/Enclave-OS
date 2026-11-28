@@ -1,6 +1,0 @@
-# AMD edition: ROCm via in-kernel amdgpu. Also the Strix Halo target.
-ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os-base:latest
-FROM ${BASE_IMAGE}
-RUN dnf -y install rocm-smi rocminfo && dnf clean all
-COPY editions/amd/rootfs/ /
-RUN bootc container lint

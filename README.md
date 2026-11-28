@@ -1,18 +1,17 @@
 # Enclave OS
 
-An agentic Linux appliance OS. It runs local models, routes to provider APIs under policy, runs agents in sandboxes, and keeps a tamper-evident audit log. Built on Fedora **bootc**: the OS is a signed container image with atomic updates and rollback.
+An agentic Linux appliance OS. It runs local models, routes to provider APIs under policy, runs agents in sandboxes, and keeps a tamper-evident audit log. Built on **CachyOS (Arch Linux)** made image-based with **bootc**: the OS is a signed container image with atomic updates and rollback. One universal image boots on any x86-64 machine: every GPU/NPU driver is included, and `enclave-hwdetect` picks the right inference engine (CUDA, ROCm, Vulkan or CPU) at boot.
 
 See [docs/plan.md](docs/plan.md) for the full plan and feature list.
 
 ## Template structure
 
-Every client build is three or four layers, each a Containerfile `FROM` the one below:
+Every client build is two or three layers, each a Containerfile `FROM` the one below:
 
 ```
-base/                 shared core: hardening, Enclave services, systemd units
-  └─ editions/<hw>/   hardware layer: generic (CPU), nvidia, amd
-       └─ desktops/gnome/   optional desktop layer (workstation boxes)
-            └─ clients/<name>/   per-client overlay: client.json, agents, models, branding
+base/                     universal image: CachyOS kernel, all drivers, Enclave services
+  └─ desktops/<kde|gnome>/   optional desktop layer (workstation boxes)
+       └─ clients/<name>/      per-client overlay: client.json, agents, policy, branding
 ```
 
 Client-specific things live **only** in `clients/<name>/`. Fixes to `base/` reach every client on their next update.
@@ -20,9 +19,9 @@ Client-specific things live **only** in `clients/<name>/`. Fixes to `base/` reac
 ### New client
 
 ```sh
-build/new-client.sh acme nvidia      # copies clients/_template -> clients/acme
-$EDITOR clients/acme/client.json     # desktop ("none" = headless, "gnome"), models, policy, agents
-build/build.sh acme                  # builds base -> edition -> client image
+build/new-client.sh acme kde         # copies clients/_template -> clients/acme
+$EDITOR clients/acme/client.json     # desktop (none|kde|gnome), cpu_level, models, policy, fleet
+build/build.sh acme                  # builds base -> desktop -> client image
 ```
 
 ## Layout
@@ -30,11 +29,12 @@ build/build.sh acme                  # builds base -> edition -> client image
 | Path | What |
 |---|---|
 | `base/` | Base image Containerfile + rootfs overlay (systemd units, default config) |
-| `editions/` | Hardware editions (drivers, inference engines) |
+| `desktops/` | Optional KDE / GNOME layers |
 | `clients/_template/` | Starting point for a client overlay |
 | `services/gateway/` | `enclave-gateway`: OpenAI-compatible model router (local vs provider, by data class) with hash-chained audit log |
+| `services/hwdetect/` | `enclave-hwdetect`: picks the inference engine for the GPUs/NPUs present |
 | `services/enclaved/` | `enclaved`: agent runtime (manifests to sandboxed systemd/Podman runs) |
-| `build/` | Build and scaffolding scripts |
+| `build/` | Build and scaffolding scripts; [snapshot.md](build/snapshot.md) explains how rolling repos are pinned |
 
 ## Develop
 

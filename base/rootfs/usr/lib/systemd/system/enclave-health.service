@@ -1,0 +1,10 @@
+[Unit]
+Description=Post-update health check; rolls back to the previous image on failure
+After=enclave-gateway.service enclave-hwdetect.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/enclave/health-check
+
+[Install]
+WantedBy=multi-user.target
