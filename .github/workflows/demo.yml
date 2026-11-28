@@ -98,7 +98,7 @@ jobs:
       - name: Screenshots
         if: always()
         run: |
-          echo "screendump work/console.ppm" | sudo socat - UNIX-CONNECT:work/mon.sock || true
+          echo "screendump $PWD/work/console.ppm" | sudo socat - UNIX-CONNECT:work/mon.sock || true
           sleep 2; [ -f work/console.ppm ] && convert work/console.ppm "$OUT/vm-console.png" || true
           npm i --silent --no-save playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
           node demo/screenshots.mjs "$OUT" || true
@@ -120,9 +120,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.export.outcome == 'success'
         with:
-          name: enclave-os-demo-vm
-          path: work/export/
+          name: enclave-os-demo-hyperv-vhdx
+          path: work/export/enclave-os-demo.vhdx
           retention-days: 30
+          compression-level: 1
+
+      - uses: actions/upload-artifact@v4
+        if: steps.export.outcome == 'success'
+        with:
+          name: enclave-os-demo-virtualbox-vmdk
+          path: work/export/enclave-os-demo.vmdk
+          retention-days: 30
+          compression-level: 0
 
       - name: Commit demo output
         if: always()
@@ -131,7 +140,7 @@ jobs:
           git config user.name "enclave-demo-bot"; git config user.email "actions@users.noreply.github.com"
           git add -f "$OUT"
           git commit -m "Demo output from run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
 
       - uses: actions/upload-artifact@v4
         if: always()

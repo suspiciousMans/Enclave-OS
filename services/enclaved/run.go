@@ -22,7 +22,7 @@ func RunCommand(m *Manifest, runID string) []string {
 		"--user=65534:65534", "--pids-limit=256",
 		"--label=enclave.agent=" + m.Name, "--label=enclave.run=" + runID,
 		"--network=" + AgentNetwork,
-		"--add-host=gateway.enclave:host-gateway",
+		"--add-host=gateway.enclave:" + AgentGatewayIP,
 		"--env=OPENAI_BASE_URL=http://gateway.enclave:8088/v1",
 		"--env=ENCLAVE_AGENT=" + m.Name,
 		"--env=ENCLAVE_DATA_CLASS=" + m.DataClass,
@@ -50,7 +50,11 @@ func RunCommand(m *Manifest, runID string) []string {
 
 // AgentNetwork is the bridge all agent containers share. The gateway port is
 // reachable from it; nftables keeps it closed to the outside network.
-const AgentNetwork = "enclave-agents"
+const (
+	AgentNetwork   = "enclave-agents"
+	AgentSubnet    = "10.89.7.0/24"
+	AgentGatewayIP = "10.89.7.1" // the host side of the bridge, where the gateway listens
+)
 
 func cpuQuota(cpu string) string {
 	var n float64

@@ -64,6 +64,7 @@ for iso in container gvisor; do
 done
 
 step "Agent runs in the audit log"
+podman network inspect enclave-agents --format '{{range .Subnets}}network {{.Subnet}} gateway {{.Gateway}}{{end}}' 2>/dev/null
 tail -n 4 /var/lib/enclave/audit.jsonl | jq -c '{seq,actor,action,agent:.data.agent,isolation:.data.isolation,error:.data.error}'
 enclave-gateway -verify-audit /var/lib/enclave/audit.jsonl
 

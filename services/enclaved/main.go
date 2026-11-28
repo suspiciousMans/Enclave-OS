@@ -54,7 +54,7 @@ func main() {
 		}
 		defer a.Close()
 		if exec.Command("podman", "network", "exists", AgentNetwork).Run() != nil {
-			if b, err := exec.Command("podman", "network", "create", AgentNetwork).CombinedOutput(); err != nil {
+			if b, err := exec.Command("podman", "network", "create", "--subnet", AgentSubnet, "--gateway", AgentGatewayIP, AgentNetwork).CombinedOutput(); err != nil {
 				log.Fatalf("create network: %v: %s", err, b)
 			}
 		}
