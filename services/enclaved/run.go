@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -18,7 +19,7 @@ func RunCommand(m *Manifest, runID string) []string {
 		"--",
 		"podman", "run", "--rm", "--name=" + unit,
 		"--read-only", "--cap-drop=all", "--security-opt=no-new-privileges",
-		"--userns=auto", "--pids-limit=256",
+		"--user=65534:65534", "--pids-limit=256",
 		"--label=enclave.agent=" + m.Name, "--label=enclave.run=" + runID,
 		"--network=" + AgentNetwork,
 		"--add-host=gateway.enclave:host-gateway",
@@ -26,6 +27,9 @@ func RunCommand(m *Manifest, runID string) []string {
 		"--env=ENCLAVE_AGENT=" + m.Name,
 		"--env=ENCLAVE_DATA_CLASS=" + m.DataClass,
 		"--env=ENCLAVE_MODEL=" + m.Model,
+	}
+	if hasSubIDs("containers") {
+		args = append(args, "--userns=auto") // each agent also gets its own UID range
 	}
 	if m.Isolation == "gvisor" {
 		args = append(args, "--runtime=runsc")
@@ -54,4 +58,16 @@ func cpuQuota(cpu string) string {
 		n = 1
 	}
 	return fmt.Sprintf("%d%%", int(n*100))
+}
+
+// hasSubIDs reports whether user has subordinate UID and GID ranges, which
+// rootful podman --userns=auto needs.
+func hasSubIDs(user string) bool {
+	for _, f := range []string{"/etc/subuid", "/etc/subgid"} {
+		b, err := os.ReadFile(f)
+		if err != nil || !strings.Contains("\n"+string(b), "\n"+user+":") {
+			return false
+		}
+	}
+	return true
 }

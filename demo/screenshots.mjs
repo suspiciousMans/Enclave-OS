@@ -15,6 +15,13 @@ try {
   await page.fill('#login-password-input', 'enclave-demo');
   await page.click('#login-button');
   await page.waitForTimeout(8000);
+  // Turn on administrative access so system services and containers are visible.
+  try {
+    await page.getByRole('button', { name: /administrative access/i }).first().click({ timeout: 10000 });
+    await page.locator('input[type=password]').first().fill('enclave-demo');
+    await page.getByRole('button', { name: /authenticate/i }).click();
+    await page.waitForTimeout(6000);
+  } catch (e) { console.error('admin access:', e.message); }
   await page.screenshot({ path: `${out}/cockpit-overview.png` });
   for (const [name, path] of [['services', '/system/services#/?type=service&name=enclave'], ['podman', '/podman']]) {
     await page.goto(`https://localhost:9090${path}`);

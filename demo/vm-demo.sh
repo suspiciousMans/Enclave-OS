@@ -55,6 +55,7 @@ mkdir -p /tmp/agents && cp /tmp/example-agent.json /tmp/agents/
 enclaved -agents /tmp/agents list
 enclaved -agents /tmp/agents -dry-run run example-agent | tr ' ' '\n' | grep -E 'cap-drop|read-only|runsc|MemoryMax|CPUQuota|no-new-priv|OPENAI_BASE_URL' | sed 's/^/  /'
 
+echo "subordinate IDs for agent user namespaces: $(grep -c '^containers:' /etc/subuid 2>/dev/null || echo 0) range(s)"
 for iso in container gvisor; do
   step "Running a real sandboxed agent (isolation: $iso)"
   mkdir -p /tmp/agents-$iso && sed "s/ISOLATION/$iso/" /tmp/hello-agent.json > /tmp/agents-$iso/hello-agent.json
