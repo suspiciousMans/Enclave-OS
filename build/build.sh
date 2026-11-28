@@ -25,8 +25,16 @@ client=$1
 dir="clients/$client"
 [[ -f $dir/client.json ]] || { echo "no $dir/client.json" >&2; exit 1; }
 edition=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["edition"])' "$dir/client.json")
+desktop=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("desktop","none"))' "$dir/client.json")
 build_edition "$edition"
+parent="$REG/enclave-os-$edition:$TAG"
+if [[ $desktop != none ]]; then
+  [[ -d desktops/$desktop ]] || { echo "unknown desktop $desktop" >&2; exit 1; }
+  $ENGINE build -f "desktops/$desktop/Containerfile" \
+    --build-arg EDITION_IMAGE="$parent" -t "$REG/enclave-os-$edition-$desktop:$TAG" .
+  parent="$REG/enclave-os-$edition-$desktop:$TAG"
+fi
 $ENGINE build -f "$dir/Containerfile" \
-  --build-arg EDITION_IMAGE="$REG/enclave-os-$edition:$TAG" \
+  --build-arg EDITION_IMAGE="$parent" \
   -t "$REG/enclave-os-client-$client:$TAG" "$dir"
 echo "built $REG/enclave-os-client-$client:$TAG"

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Enclave Harness
+Comment=Start the Enclave Harness app on login, if it's installed
+Exec=sh -c 'command -v enclave-harness >/dev/null && exec enclave-harness'
+X-GNOME-Autostart-enabled=true

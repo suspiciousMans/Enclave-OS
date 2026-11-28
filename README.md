@@ -6,12 +6,13 @@ See [docs/plan.md](docs/plan.md) for the full plan and feature list.
 
 ## Template structure
 
-Every client build is three layers, each a Containerfile `FROM` the one below:
+Every client build is three or four layers, each a Containerfile `FROM` the one below:
 
 ```
 base/                 shared core: hardening, Enclave services, systemd units
   └─ editions/<hw>/   hardware layer: generic (CPU), nvidia, amd
-       └─ clients/<name>/   per-client overlay: client.json, agents, models, branding
+       └─ desktops/gnome/   optional desktop layer (workstation boxes)
+            └─ clients/<name>/   per-client overlay: client.json, agents, models, branding
 ```
 
 Client-specific things live **only** in `clients/<name>/`. Fixes to `base/` reach every client on their next update.
@@ -20,7 +21,7 @@ Client-specific things live **only** in `clients/<name>/`. Fixes to `base/` reac
 
 ```sh
 build/new-client.sh acme nvidia      # copies clients/_template -> clients/acme
-$EDITOR clients/acme/client.json     # models, routing policy, providers, agents
+$EDITOR clients/acme/client.json     # desktop ("none" = headless, "gnome"), models, policy, agents
 build/build.sh acme                  # builds base -> edition -> client image
 ```
 
