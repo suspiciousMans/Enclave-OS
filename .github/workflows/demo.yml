@@ -104,6 +104,26 @@ jobs:
           node demo/screenshots.mjs "$OUT" || true
           ls -la "$OUT"
 
+      - name: Export VM disk for Windows (Hyper-V VHDX, VirtualBox/VMware VMDK)
+        id: export
+        if: success()
+        run: |
+          SSH="ssh -i work/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@localhost"
+          $SSH 'rm -f /var/roothome/.ssh/authorized_keys; sync; systemctl poweroff' || true
+          for i in $(seq 1 60); do pgrep -f qemu-system-x86_64 >/dev/null || break; sleep 2; done
+          sudo pkill -f qemu-system-x86_64 || true
+          mkdir -p work/export
+          sudo qemu-img convert -p -O vhdx -o subformat=dynamic work/bootable.img work/export/enclave-os-demo.vhdx
+          sudo qemu-img convert -p -O vmdk -o subformat=streamOptimized work/bootable.img work/export/enclave-os-demo.vmdk
+          sudo chown -R "$USER" work/export && ls -lh work/export
+
+      - uses: actions/upload-artifact@v4
+        if: steps.export.outcome == 'success'
+        with:
+          name: enclave-os-demo-vm
+          path: work/export/
+          retention-days: 30
+
       - name: Commit demo output
         if: always()
         run: |
