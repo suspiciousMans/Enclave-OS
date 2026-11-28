@@ -14,5 +14,10 @@
   "cloud_allowed_for": [
     "public"
   ],
-  "harness_bundle": null
+  "harness_bundle": null,
+  "fleet": {
+    "mode": "hosted",
+    "control_plane": "https://fleet.enclave.example",
+    "_modes": "hosted | onprem | airgapped"
+  }
 }
