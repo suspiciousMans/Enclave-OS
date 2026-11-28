@@ -30,8 +30,8 @@ RUN pacman -Syu --noconfirm --needed make rust go-md2man ostree glib2 openssl zs
 WORKDIR /build
 RUN for p in libsepol libselinux; do \
       curl -fsSL "https://github.com/SELinuxProject/selinux/releases/download/${SELINUX_VERSION}/$p-${SELINUX_VERSION}.tar.gz" | tar xz \
-      && make -C "$p-${SELINUX_VERSION}" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib -j"$(nproc)" install \
-      && make -C "$p-${SELINUX_VERSION}" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib DESTDIR=/output install; \
+      && make -C "$p-${SELINUX_VERSION}" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib CFLAGS="-O2 -fPIC -Wno-error" -j"$(nproc)" install \
+      && make -C "$p-${SELINUX_VERSION}" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib CFLAGS="-O2 -fPIC -Wno-error" DESTDIR=/output install; \
     done \
  && rm -rf /output/usr/share/man /output/usr/include /output/usr/sbin /output/usr/lib/*.a
 RUN mkdir bootc && cd bootc \
