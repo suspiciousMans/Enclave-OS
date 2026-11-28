@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-go@v5
         with: { go-version: "1.24" }
       - run: cd services && go vet ./... && go test ./...
-      - run: bash -n build/*.sh base/rootfs/usr/libexec/enclave/health-check
+      - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check
 
   image:
     needs: test

@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"flag"
+	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -80,6 +81,10 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.audit.Append("agent:"+agent, "model.route", entry)
+	w.Header().Set("X-Enclave-Backend", d.BackendName)
+	if d.Rerouted {
+		w.Header().Set("X-Enclave-Rerouted", "true")
+	}
 
 	if up := d.UpstreamModel(); up != model {
 		req["model"] = up
@@ -116,7 +121,16 @@ func writeErr(w http.ResponseWriter, code int, msg string) {
 
 func main() {
 	cfgPath := flag.String("config", "/etc/enclave/gateway.json", "config file")
+	verify := flag.String("verify-audit", "", "verify an audit log's hash chain and exit")
 	flag.Parse()
+	if *verify != "" {
+		n := 0
+		if err := audit.Verify(*verify, func(audit.Entry) { n++ }); err != nil {
+			log.Fatalf("FAILED: %v", err)
+		}
+		fmt.Printf("audit log OK: %d entries, hash chain intact\n", n)
+		return
+	}
 	cfg, err := LoadConfig(*cfgPath)
 	if err != nil {
 		log.Fatal(err)

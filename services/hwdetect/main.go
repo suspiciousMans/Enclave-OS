@@ -40,6 +40,16 @@ type Result struct {
 	Summary string
 }
 
+// Emulated display adapters in VMs: not usable for inference.
+var virtualVendors = map[string]bool{
+	"0x1234": true, // QEMU/Bochs std VGA
+	"0x1af4": true, // virtio-gpu
+	"0x1b36": true, // Red Hat QXL
+	"0x15ad": true, // VMware SVGA
+	"0x1414": true, // Hyper-V
+	"0x80ee": true, // VirtualBox
+}
+
 func isDisplay(class string) bool { return strings.HasPrefix(class, "0x03") }
 func isAccel(class string) bool   { return strings.HasPrefix(class, "0x12") }
 
@@ -48,6 +58,9 @@ func Detect(devs []Device, rocmSupported func(Device) bool) Result {
 	var r Result
 	var nv, amd, other bool
 	for _, d := range devs {
+		if virtualVendors[d.Vendor] {
+			continue
+		}
 		switch {
 		case isDisplay(d.Class) || (isAccel(d.Class) && d.Vendor != vIntel):
 			r.GPUs = append(r.GPUs, d.Vendor+":"+d.Addr)

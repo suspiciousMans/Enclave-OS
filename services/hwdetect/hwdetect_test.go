@@ -19,6 +19,7 @@ func TestDetect(t *testing.T) {
 		{"intel + nvidia", []Device{igpu, {Vendor: vNVIDIA, Class: "0x030200"}}, AccelCUDA},
 		{"amd", []Device{{Vendor: vAMD, Class: "0x038000"}}, AccelROCm},
 		{"npu only", []Device{npu}, AccelCPU},
+		{"qemu vga", []Device{{Vendor: "0x1234", Class: "0x030000"}}, AccelCPU},
 	}
 	for _, c := range cases {
 		if got := Detect(c.devs, nil).Accel; got != c.want {

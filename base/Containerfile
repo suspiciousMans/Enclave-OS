@@ -1,11 +1,15 @@
 # Enclave OS base: one universal image for every client and every machine.
-# CachyOS (Arch) packages and kernel, made image-based and atomic with bootc
-# (the same approach as bootcrew/arch-bootc).
+# CachyOS (Arch) packages and kernel, made image-based and atomic with bootc,
+# following bootcrew/mono's Arch recipe.
 #
-# CPU_LEVEL: v3 (default, x86-64-v3 optimised CachyOS repos) or baseline
-# (plain x86-64, for CPUs older than ~2015).
-ARG CPU_LEVEL=v3
+#   CACHY_IMAGE   docker.io/cachyos/cachyos-v3 (default) or docker.io/cachyos/cachyos (baseline x86-64)
+#   SNAPSHOT      "latest" uses upstream mirrors; a date uses our pinned snapshot mirror
+#   GPU_COMPUTE   full (CUDA/ROCm/oneAPI userspace) | none (drivers only; small, for VMs/demo)
+#   DEMO          1 adds a demo login (enclave / enclave-demo). Never for client images.
 ARG CACHY_IMAGE=docker.io/cachyos/cachyos-v3:latest
+
+FROM scratch AS ctx
+COPY base/scripts/ /scripts/
 
 FROM docker.io/library/golang:1.24 AS services
 WORKDIR /src
@@ -14,56 +18,33 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclaved ./enclaved \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-hwdetect ./hwdetect
 
-# bootc, gVisor and other AUR packages are built once here as plain packages.
-FROM ${CACHY_IMAGE} AS aur
-RUN pacman -Syu --noconfirm --needed base-devel git rust cargo go \
- && useradd -m build && echo 'build ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/build
-USER build
-WORKDIR /home/build
-RUN for p in bootc gvisor-bin; do \
-      git clone --depth 1 https://aur.archlinux.org/$p.git && (cd $p && makepkg -s --noconfirm) ; \
-    done && mkdir -p /tmp/pkgs && cp */*.pkg.tar.zst /tmp/pkgs/
+FROM ${CACHY_IMAGE} AS cachy
 
-FROM ${CACHY_IMAGE}
-ARG CPU_LEVEL
+# bootc isn't packaged for Arch, so build it from source (as bootcrew does).
+FROM cachy AS bootc
+ARG BOOTC_REF=main
+RUN pacman -Syu --noconfirm --needed make git rust go-md2man ostree glibc pkgconf
+WORKDIR /build
+RUN git clone --depth 1 --branch "${BOOTC_REF}" https://github.com/bootc-dev/bootc.git . \
+ && make bin install-all DESTDIR=/output
+
+FROM cachy AS system
 ARG SNAPSHOT=latest
+ARG GPU_COMPUTE=full
+ARG DEMO=0
 
-# Client boxes never see the rolling repos directly: they only get our tested,
-# date-pinned snapshot of the CachyOS + Arch repos (see build/snapshot.md).
-COPY base/rootfs/etc/pacman.d/ /etc/pacman.d/
-RUN sed -i "s/@SNAPSHOT@/${SNAPSHOT}/g; s/@CPU_LEVEL@/${CPU_LEVEL}/g" /etc/pacman.d/enclave-mirrorlist
+COPY --from=bootc /output /
 
-# Kernel + every driver, so any machine works on first boot. Package set
-# follows CachyOS chwd profiles (NVIDIA open, AMD, Intel, hybrid laptops).
-RUN pacman -Syu --noconfirm --needed \
-      linux-cachyos linux-cachyos-headers linux-cachyos-nvidia-open linux-firmware \
-      amd-ucode intel-ucode sof-firmware alsa-firmware \
-      dracut ostree composefs skopeo \
-      mesa vulkan-icd-loader vulkan-radeon vulkan-intel vulkan-nouveau \
-      nvidia-utils opencl-nvidia nvidia-container-toolkit \
-      rocm-hip-runtime rocm-smi-lib hip-runtime-amd \
-      intel-compute-runtime level-zero-loader intel-media-driver \
-      networkmanager bluez fwupd pciutils usbutils \
-      podman crun netavark aardvark-dns fuse-overlayfs \
-      cockpit cockpit-podman cockpit-storaged \
-      apparmor audit usbguard nftables wireguard-tools \
-      tpm2-tools tpm2-tss sbctl cryptsetup \
-      chwd \
- && pacman -Scc --noconfirm
-
-COPY --from=aur /tmp/pkgs/ /tmp/pkgs/
-RUN pacman -U --noconfirm /tmp/pkgs/*.pkg.tar.zst && rm -rf /tmp/pkgs
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/10-pacman.sh "${SNAPSHOT}"
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/20-packages.sh "${GPU_COMPUTE}"
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/30-extras.sh
 
 COPY --from=services /out/ /usr/bin/
 COPY base/rootfs/ /
 
-# bootc layout: /usr is the image, /etc merges, /var is state. Initramfs via
-# dracut with the ostree module so the image can boot read-only.
-RUN kver=$(ls /usr/lib/modules | head -1) \
- && dracut --force --no-hostonly --add ostree "/usr/lib/modules/$kver/initramfs.img" "$kver" \
- && nvidia-ctk cdi generate --output=/usr/share/containers/cdi/nvidia.yaml || true \
- && systemctl enable NetworkManager apparmor auditd usbguard cockpit.socket \
-      enclave-hwdetect.service enclave-gateway.service enclave-health.service \
-      podman-auto-update.timer \
- && rm -rf /var/cache/* /var/log/* \
- && bootc container lint
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/40-configure.sh "${DEMO}"
+RUN --mount=type=tmpfs,dst=/tmp --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/50-initramfs.sh
+RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/60-bootc-rootfs.sh
+
+LABEL containers.bootc=1 org.opencontainers.image.title="Enclave OS"
+RUN bootc container lint

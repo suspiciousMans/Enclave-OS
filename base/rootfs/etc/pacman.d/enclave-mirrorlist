@@ -1,5 +1,0 @@
-# Enclave snapshot mirror. @SNAPSHOT@ is a date (e.g. 2026-11-28) promoted
-# through edge -> candidate -> stable after testing. Never point clients at the
-# live rolling mirrors.
-Server = https://mirror.enclave.example/@SNAPSHOT@/cachyos-@CPU_LEVEL@/$repo/os/$arch
-Server = https://mirror.enclave.example/@SNAPSHOT@/arch/$repo/os/$arch

@@ -6,9 +6,10 @@ Image=ghcr.io/ggml-org/llama.cpp:server
 ContainerName=enclave-llama
 Network=host
 Volume=/var/lib/enclave/models:/models:ro,Z
-Exec=--host 127.0.0.1 --port 8081 --models-dir /models --alias default 
+Exec=--host 127.0.0.1 --port 8081 -m /models/default.gguf --alias default 
 
 AutoUpdate=registry
 
 [Service]
 Restart=always
+RestartSec=10

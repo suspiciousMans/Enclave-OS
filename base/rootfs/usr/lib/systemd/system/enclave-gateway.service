@@ -6,10 +6,10 @@ Wants=network-online.target
 [Service]
 ExecStart=/usr/bin/enclave-gateway -config /etc/enclave/gateway.json
 DynamicUser=yes
-StateDirectory=enclave
-# Provider keys: TPM-sealed creds placed by the installer.
-LoadCredentialEncrypted=anthropic:/etc/credstore.encrypted/enclave-anthropic
-LoadCredentialEncrypted=openai:/etc/credstore.encrypted/enclave-openai
+StateDirectory=enclave-gateway
+# Provider keys: TPM-sealed creds (enclave.anthropic, enclave.openai) put in
+# /etc/credstore.encrypted by the installer. Missing keys are fine.
+ImportCredential=enclave.*
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes

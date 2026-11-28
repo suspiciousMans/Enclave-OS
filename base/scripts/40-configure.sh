@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -xeuo pipefail
+demo=$1
+systemctl enable systemd-networkd systemd-resolved systemd-timesyncd sshd \
+  apparmor auditd cockpit.socket \
+  enclave-hwdetect.service enclave-gateway.service enclave-health.service \
+  podman-auto-update.timer
+systemctl mask systemd-firstboot.service
+echo uninitialized > /etc/machine-id
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+echo enclave > /etc/hostname
+nvidia-ctk cdi generate --output=/usr/share/containers/cdi/nvidia.yaml 2>/dev/null || true
+if [[ $demo == 1 ]]; then
+  useradd -m -G wheel -s /bin/bash enclave
+  echo 'enclave:enclave-demo' | chpasswd
+  echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/10-wheel
+  echo 'DEMO BUILD: login enclave / enclave-demo' > /etc/issue.d/enclave-demo.issue 2>/dev/null || true
+fi

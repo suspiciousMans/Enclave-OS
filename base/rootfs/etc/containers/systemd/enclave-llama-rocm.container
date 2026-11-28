@@ -6,10 +6,11 @@ Image=ghcr.io/ggml-org/llama.cpp:server-rocm
 ContainerName=enclave-llama
 Network=host
 Volume=/var/lib/enclave/models:/models:ro,Z
-Exec=--host 127.0.0.1 --port 8081 --models-dir /models --alias default --n-gpu-layers 999
+Exec=--host 127.0.0.1 --port 8081 -m /models/default.gguf --alias default --n-gpu-layers 999
 AddDevice=/dev/kfd
 AddDevice=/dev/dri
 AutoUpdate=registry
 
 [Service]
 Restart=always
+RestartSec=10
