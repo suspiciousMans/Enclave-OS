@@ -1,60 +1,60 @@
-#11 1.803 Optional dependencies for python-cffi
-#11 1.803     python-setuptools: "limited api" version checking in cffi.setuptools_ext
-#11 1.803 installing python-cryptography...
-#11 1.873 installing python-pefile...
-#11 1.881 installing systemd-ukify...
-#11 1.883 Optional dependencies for systemd-ukify
-#11 1.883     python-pillow: Show the size of splash image
-#11 1.883     sbsigntools: Sign the embedded kernel [pending]
-#11 1.883 installing sbsigntools...
-#11 1.890 warning: could not isolate the network for "/usr/bin/ldconfig" (Operation not permitted)
-#11 2.137 :: Running post-transaction hooks...
-#11 2.137 (1/1) Arming ConditionNeedsUpdate...
-#11 2.141 could not isolate the network (Operation not permitted)
-#11 2.141 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
-#11 2.144 error: command failed to execute correctly
-#11 DONE 2.3s
+extra/python-pycparser                3.12-1         0.90 MiB       0.14 MiB
+cachyos-extra-v3/sbsigntools          0.9.5-5.1      0.19 MiB       0.05 MiB
+core/systemd-ukify                    262.2-1        0.11 MiB       0.04 MiB
 
-#12 [tools 3/3] RUN --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     mkdir -p /out/sdboot  && sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert       --output /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
-#12 0.163 Signing Unsigned original image
-#12 DONE 0.2s
+Total Download Size:    2.17 MiB
+Total Installed Size:  10.16 MiB
 
-#13 [rootfs 2/7] COPY --from=tools /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/
-#13 DONE 0.0s
-
-#14 [rootfs 3/7] COPY --from=keys PK.auth /usr/lib/bootc/install/secureboot-keys/enclave/PK.auth
-#14 DONE 0.0s
-
-#15 [rootfs 4/7] COPY --from=keys KEK.auth /usr/lib/bootc/install/secureboot-keys/enclave/KEK.auth
-#15 DONE 0.0s
-
-#16 [rootfs 5/7] COPY --from=keys db.auth /usr/lib/bootc/install/secureboot-keys/enclave/db.auth
-#16 DONE 0.0s
-
-#17 [rootfs 6/7] COPY --from=keys db.crt /usr/share/enclave/secureboot/db.crt
-#17 DONE 0.0s
-
-#18 [rootfs 7/7] COPY build/seal/loader.conf /usr/lib/bootc/install/systemd-boot/loader.conf
-#18 DONE 0.0s
-
-#19 [split 1/1] RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel
-#19 DONE 1.0s
-
-#20 [uki 1/1] RUN --mount=type=cache,id=enclave-seal-tmp,sharing=private,target=/var/tmp --mount=type=bind,from=split,target=/target     --mount=type=bind,from=split,source=/kernel,target=/kernel     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
-#20 114.0 + sbverify --list /kernel/7.3.6-3-cachyos/vmlinuz
-#20 114.0 No signature table present
-#20 114.8 + sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert /tmp/ukiey_1ts29 --output /out/uki/7.3.6-3-cachyos.efi
-#20 115.5 Signing Unsigned original image
-#20 115.7 Wrote signed /out/uki/7.3.6-3-cachyos.efi
-#20 115.9 Signature verification OK
-#20 DONE 116.8s
-
-#21 [stage-4 1/1] COPY --from=uki /out/uki/ /boot/EFI/Linux/
-#21 DONE 0.7s
-
-#22 exporting to image
-#22 exporting layers
-#22 exporting layers 20.3s done
-#22 writing image sha256:3fc417255840355630bcdbfa37b98b10b617a6633faaad3934cfd561394e6958 done
-#22 naming to localhost/enclave-os:demo-sealed done
-#22 DONE 20.3s
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ python-cryptography-50.0.2-2.1-x86_64_v3 downloading...
+ python-cffi-2.1.1-1.1-x86_64_v3 downloading...
+ python-pefile-2024.8.26-2-any downloading...
+ python-pycparser-3.12-1-any downloading...
+ sbsigntools-0.9.5-5.1-x86_64_v3 downloading...
+ systemd-ukify-262.2-1-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing python-pycparser...
+installing python-cffi...
+Optional dependencies for python-cffi
+    python-setuptools: "limited api" version checking in cffi.setuptools_ext
+installing python-cryptography...
+installing python-pefile...
+installing systemd-ukify...
+Optional dependencies for systemd-ukify
+    python-pillow: Show the size of splash image
+    sbsigntools: Sign the embedded kernel [pending]
+installing sbsigntools...
+warning: could not isolate the network for "/usr/bin/ldconfig" (Operation not permitted)
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+could not isolate the network (Operation not permitted)
+refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
+error: command failed to execute correctly
+--> 467674732372
+[1/5] STEP 3/3: RUN --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     mkdir -p /out/sdboot  && sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert       --output /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
+Signing Unsigned original image
+--> 8b487b865017
+[2/5] STEP 1/7: FROM localhost/enclave-os:demo AS rootfs
+[2/5] STEP 2/7: COPY --from=tools /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/
+--> 9bca55cc00f4
+[2/5] STEP 3/7: COPY --from=keys PK.auth /usr/lib/bootc/install/secureboot-keys/enclave/PK.auth
+--> 6635c9c1e1c7
+[2/5] STEP 4/7: COPY --from=keys KEK.auth /usr/lib/bootc/install/secureboot-keys/enclave/KEK.auth
+--> 3ddc6d9a2c70
+[2/5] STEP 5/7: COPY --from=keys db.auth /usr/lib/bootc/install/secureboot-keys/enclave/db.auth
+--> 2f87270bfbe9
+[2/5] STEP 6/7: COPY --from=keys db.crt /usr/share/enclave/secureboot/db.crt
+--> f7f755372e1f
+[2/5] STEP 7/7: COPY build/seal/loader.conf /usr/lib/bootc/install/systemd-boot/loader.conf
+--> f70d09e24fce
+[3/5] STEP 1/2: FROM f70d09e24fce465ea7057d0a18bc3cd80e9dcb4bc00b11b138628bf4e04736a8 AS split
+[3/5] STEP 2/2: RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel
+--> 2dfd031ab91a
+[4/5] STEP 1/2: FROM 8b487b8650178d057c22012f41e799ee83d94a0f20f337ee1e24f654b6d33515 AS uki
+[4/5] STEP 2/2: RUN --mount=type=cache,id=enclave-seal-tmp,sharing=private,target=/var/tmp --mount=type=bind,from=split,target=/target     --mount=type=bind,from=split,source=/kernel,target=/kernel     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
+Error: building at STEP "RUN --mount=type=cache,id=enclave-seal-tmp,sharing=private,target=/var/tmp --mount=type=bind,from=split,target=/target --mount=type=bind,from=split,source=/kernel,target=/kernel --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"": resolving mountpoints for container "a68b506cf6d485e3343d605bef78cdbecafa49941118f8a8573052029a35dbf3": unrecognized value "private" for field `sharing`: %!w(<nil>)
