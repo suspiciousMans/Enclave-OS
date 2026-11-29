@@ -79,6 +79,9 @@ jobs:
             bootc install to-disk --composefs-backend --via-loopback /data/pilot.img \
               --filesystem ext4 --wipe --bootloader systemd \
               --root-ssh-authorized-keys /data/key.pub 2>&1 | tail -n 20 | tee "$OUT/install.log"
+          # The box is installed; free the runner disk for the VM to grow into.
+          sudo podman system reset -f >/dev/null 2>&1 || true
+          df -h /mnt
 
       - name: Start fleet control plane (on-prem mode) and boot the pilot box
         run: |
@@ -103,7 +106,7 @@ jobs:
           SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"
           curl -fsSL -o work/model.gguf https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
           $SSH mkdir -p /var/lib/enclave/models
-          $SCP work/model.gguf root@localhost:/var/lib/enclave/models/default.gguf
+          $SCP work/model.gguf root@localhost:/var/lib/enclave/models/default.gguf && rm work/model.gguf
           $SCP demo/pilot-check.sh root@localhost:/tmp/
           # Harness CLI: public release, or a read token if the repo is private.
           H=suspiciousMans/Enclave-Harness; AUTH=()
@@ -142,7 +145,8 @@ jobs:
       - name: Fleet - ship an update to the box and watch it reboot into it
         run: |
           SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"
-          $SSH install -d /var/lib/enclave-fleet/updates; $SCP work/next.oci.tar root@localhost:/var/lib/enclave-fleet/updates/next.oci.tar
+          $SSH install -d /var/lib/enclave-fleet/updates; $SCP work/next.oci.tar root@localhost:/var/lib/enclave-fleet/updates/next.oci.tar && rm work/next.oci.tar
+          df -h /mnt
           curl -fsS -H "Authorization: Bearer $ADMIN" -d '{"pinned_image":"oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar","reboot_policy":"now"}' \
             "localhost:8443/admin/devices/$DEVICE"
           $SSH systemctl restart enclave-fleet-agent
