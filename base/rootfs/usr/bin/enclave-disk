@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# The system disk's encryption (LUKS2, unlocked at boot by the TPM).
+#   enclave-disk status              JSON: encrypted?, TPM unlock?, recovery keys
+#   enclave-disk add-recovery-key    enroll the key given on stdin (replaces earlier ones)
+#   enclave-disk new-recovery-key    make a new recovery key, print it (replaces earlier ones)
+# Recovery keys are what you type at boot if the TPM can't unlock the disk
+# (motherboard swapped, Secure Boot turned off or its keys changed).
+set -euo pipefail
+
+# The LUKS partition under the system filesystem, if any.
+luksdev() {
+  local src
+  src=$(findmnt -nvo SOURCE /sysroot 2>/dev/null || findmnt -nvo SOURCE /var 2>/dev/null) || return 1
+  [[ $(lsblk -ndo TYPE "$src" 2>/dev/null) == crypt ]] || return 1
+  cryptsetup status "$src" | awk '$1=="device:" {print $2}'
+}
+
+case ${1:-status} in
+  status)
+    if ! dev=$(luksdev) || [[ -z $dev ]]; then
+      echo '{"encrypted":false}'; exit 0
+    fi
+    cryptsetup luksDump --dump-json-metadata "$dev" | jq -c --arg dev "$dev" '
+      [.tokens[]? | .keyslots[]] as $tok
+      | ([.keyslots | keys[] | select(. as $k | $tok | index($k) | not)] | length) as $passphrases
+      | ([.tokens[]? | select(.type == "systemd-recovery")] | length) as $recovery
+      | {encrypted: true, device: $dev,
+         tpm2: ([.tokens[]? | select(.type == "systemd-tpm2")] | length > 0),
+         recovery_keys: ($passphrases + $recovery)}' ;;
+  add-recovery-key)
+    dev=$(luksdev) || { echo "the system disk isn't encrypted" >&2; exit 1; }
+    IFS= read -r key; [[ ${#key} -ge 32 ]] || { echo "key too short" >&2; exit 1; }
+    # Unlock with the TPM, add the key, then remove older passphrases and recovery keys.
+    NEWPASSWORD=$key systemd-cryptenroll --unlock-tpm2-device=auto --password --wipe-slot=password,recovery "$dev"
+    echo "recovery key added to $dev" ;;
+  new-recovery-key)
+    dev=$(luksdev) || { echo "the system disk isn't encrypted" >&2; exit 1; }
+    systemd-cryptenroll --unlock-tpm2-device=auto --recovery-key --wipe-slot=password,recovery "$dev" ;;
+  *) echo "usage: enclave-disk status | add-recovery-key (key on stdin) | new-recovery-key" >&2; exit 2 ;;
+esac

@@ -98,6 +98,10 @@ func main() {
 		pw, _ := bufio.NewReader(os.Stdin).ReadString('\n')
 		apply(c, *root) // smb.conf and krb5.conf first; net reads them
 		args := []string{"ads", "join", "-U", user}
+		if len(c.Login.Servers) > 0 {
+			// No AD DNS to register in.
+			args = append(args, "--no-dns-updates")
+		}
 		if c.Login.OU != "" {
 			args = append(args, "createcomputer="+c.Login.OU)
 		}

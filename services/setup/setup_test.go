@@ -17,6 +17,7 @@ import (
 type rec struct {
 	calls []string
 	stdin map[string]string
+	out   map[string]string // canned output by command
 }
 
 func (r *rec) Run(stdin, name string, args ...string) ([]byte, error) {
@@ -26,7 +27,7 @@ func (r *rec) Run(stdin, name string, args ...string) ([]byte, error) {
 		r.stdin = map[string]string{}
 	}
 	r.stdin[c] = stdin
-	return nil, nil
+	return []byte(r.out[c]), nil
 }
 
 func put(t *testing.T, root, p, s string) {
@@ -199,5 +200,38 @@ func TestRemoteNeedsPIN(t *testing.T) {
 	// Baseline allows cloud: the keys step shows.
 	if _, v := s.stepIndex("x"); len(v) != 9 {
 		t.Fatalf("baseline steps: %d", len(v))
+	}
+}
+
+func TestEncryptedDiskRecoveryKey(t *testing.T) {
+	root := t.TempDir()
+	put(t, root, "usr/share/enclave/client.json", `{"client":"c","fleet":{"mode":"onprem"}}`)
+	r := &rec{out: map[string]string{"enclave-disk status": `{"encrypted":true,"device":"/dev/vda3","tpm2":true,"recovery_keys":0}`}}
+	s := &Server{Root: root, Run: r, PIN: "1"}
+	if err := s.Load(); err != nil {
+		t.Fatal(err)
+	}
+	if !s.Mach.Disk.Encrypted || !s.Mach.Disk.TPM2 {
+		t.Fatalf("disk status not read: %+v", s.Mach.Disk)
+	}
+	key := s.disk
+	if len(key) != 71 || strings.Trim(key, "cbdefghijklnrtuv-") != "" {
+		t.Fatalf("bad key %q", key)
+	}
+	for _, st := range s.steps {
+		if st.ID == "backup" {
+			req := httptest.NewRequest("POST", "/", strings.NewReader("dest=off"))
+			req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+			if err := st.Save(req); err == nil {
+				t.Error("backups off with an encrypted disk: key not confirmed but accepted")
+			}
+		}
+	}
+	s.Finish()
+	if got := r.stdin["enclave-disk add-recovery-key"]; got != key+"\n" {
+		t.Errorf("recovery key not enrolled: %q", got)
+	}
+	if s.disk != "" {
+		t.Error("key kept after finishing")
 	}
 }

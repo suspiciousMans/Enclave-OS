@@ -1,0 +1,7 @@
+# A throwaway Samba Active Directory domain controller for tests: realm
+# CORP.EXAMPLE.TEST, a few users and groups. Never use it for anything real.
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+      samba samba-ad-dc samba-ad-provision winbind krb5-user ldb-tools >/dev/null && rm -rf /var/lib/apt/lists/*
+COPY start.sh /start.sh
+ENTRYPOINT ["/bin/bash", "/start.sh"]

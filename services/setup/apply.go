@@ -101,6 +101,9 @@ func (s *Server) Finish() []Result {
 			do("Store the "+map[string]string{"anthropic": "Anthropic", "openai": "OpenAI"}[p]+" key (sealed to this machine)", func() error { return run(k, "enclave-set-key", p) })
 		}
 	}
+	if s.Mach.Disk.Encrypted {
+		do("Add the disk recovery key", func() error { return run(s.disk+"\n", "enclave-disk", "add-recovery-key") })
+	}
 	if a.BackupDest != "off" {
 		do("Turn on encrypted backups", func() error {
 			if err := run(s.key.RecoveryCode(), "systemd-creds", "encrypt", "--with-key=auto", "--name=enclave.backup-key", "-", "/etc/credstore.encrypted/enclave.backup-key"); err != nil {
@@ -135,6 +138,7 @@ func (s *Server) Finish() []Result {
 	})
 	// Forget the secrets.
 	s.ans.Password, s.ans.ADPass, s.ans.AnthropicKey, s.ans.OpenAIKey, s.ans.GoogleKey = "", "", "", "", ""
+	s.disk = ""
 	s.Log = out
 	return out
 }

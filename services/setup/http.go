@@ -69,9 +69,12 @@ var tmpl = template.Must(template.New("s").Funcs(template.FuncMap{"head": ui.Hea
 {{if ne .M.FleetMode "airgapped"}}<label><input type="radio" name="dest" value="fleet" style="width:auto" {{if eq .A.BackupDest "fleet"}}checked{{end}}> To Enclave <span class="mute">(we store it but can't open it)</span></label>{{end}}
 <label><input type="radio" name="dest" value="dir" style="width:auto" {{if eq .A.BackupDest "dir"}}checked{{end}}> To a drive or network folder</label><input name="dir" value="{{.A.BackupDir}}" placeholder="/run/media/backup" aria-label="Folder">
 {{if not .MustBackup}}<label><input type="radio" name="dest" value="off" style="width:auto" {{if eq .A.BackupDest "off"}}checked{{end}}> No backups</label>{{end}}
-<h2>Recovery code</h2><p>To restore onto a new machine you need this code. Write it down and keep it away from this machine, like a spare key. Nobody, including Enclave, can recover it for you.</p>
+<h2>Backup recovery code</h2><p>To restore onto a new machine you need this code. Write it down and keep it away from this machine, like a spare key. Nobody, including Enclave, can recover it for you.</p>
 <p class="card mono" style="font-size:18px;letter-spacing:.04em;text-align:center;word-spacing:6px">{{.Code}}</p>
-<label><input type="checkbox" name="confirmed" value="yes" style="width:auto" {{if .A.CodeConfirmed}}checked{{end}}> I have written down the recovery code</label>
+{{if .M.Disk.Encrypted}}<h2>Disk recovery key</h2><p>This machine's disk is encrypted and opens by itself when it starts. If it ever can't (after a motherboard repair, or if someone changes the security settings), it asks for this key. Keep it with the code above.</p>
+<p class="card mono" style="font-size:16px;letter-spacing:.02em;text-align:center;word-spacing:4px">{{.DiskKey}}</p>
+<label><input type="checkbox" name="confirmed" value="yes" style="width:auto" {{if .A.CodeConfirmed}}checked{{end}}> I have written down both codes</label>
+{{else}}<label><input type="checkbox" name="confirmed" value="yes" style="width:auto" {{if .A.CodeConfirmed}}checked{{end}}> I have written down the recovery code</label>{{end}}
 {{else if eq .Step "model"}}
 <h1>AI model</h1>
 <p>{{index .M.Hardware "ENCLAVE_MODEL_REASON"}}</p>
@@ -195,7 +198,7 @@ func (s *Server) incomplete(id string) string {
 			return "This machine's policy needs it connected"
 		}
 	case "backup":
-		if a.BackupDest == "off" && s.mustBackup() || a.BackupDest != "off" && !a.CodeConfirmed {
+		if a.BackupDest == "off" && s.mustBackup() || (a.BackupDest != "off" || s.Mach.Disk.Encrypted) && !a.CodeConfirmed {
 			return "Finish the backup step"
 		}
 	}
@@ -208,6 +211,6 @@ func (s *Server) page(w http.ResponseWriter, id, errMsg string) {
 	if i > 0 {
 		prev = v[i-1].ID
 	}
-	s.render(w, map[string]any{"Step": v[i].ID, "Steps": v, "Prev": prev, "Err": errMsg, "Code": s.key.RecoveryCode(),
+	s.render(w, map[string]any{"Step": v[i].ID, "Steps": v, "Prev": prev, "Err": errMsg, "Code": s.key.RecoveryCode(), "DiskKey": s.disk,
 		"Summary": s.summary(), "MustBackup": s.mustBackup(), "MustFleet": s.mustFleet()})
 }

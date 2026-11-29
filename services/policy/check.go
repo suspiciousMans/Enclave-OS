@@ -63,13 +63,8 @@ func Check(p *Pack, pr Probe) []Result {
 	}
 	if p.Require.DiskEncryption {
 		ok := false
-		if b, err := pr.Run("lsblk", "-rno", "TYPE,MOUNTPOINTS"); err == nil {
-			for _, l := range strings.Split(string(b), "\n") {
-				f := strings.Fields(l)
-				if len(f) >= 2 && f[0] == "crypt" && (slices.Contains(f[1:], "/sysroot") || slices.Contains(f[1:], "/") || slices.Contains(f[1:], "/var")) {
-					ok = true
-				}
-			}
+		if b, err := pr.Run("lsblk", "-J", "-o", "NAME,TYPE,MOUNTPOINTS"); err == nil {
+			ok = systemOnCrypt(b)
 		}
 		add("disk-encryption", "System disk encrypted", ok, "")
 	}
@@ -145,4 +140,37 @@ func Summarize(pack string, rs []Result) Summary {
 		}
 	}
 	return s
+}
+
+// systemOnCrypt reports whether the system filesystem (/sysroot, / or /var)
+// sits on a dm-crypt device, from `lsblk -J -o NAME,TYPE,MOUNTPOINTS`.
+func systemOnCrypt(lsblkJSON []byte) bool {
+	type dev struct {
+		Type        string    `json:"type"`
+		Mountpoints []*string `json:"mountpoints"`
+		Children    []dev     `json:"children"`
+	}
+	var out struct {
+		Blockdevices []dev `json:"blockdevices"`
+	}
+	if json.Unmarshal(lsblkJSON, &out) != nil {
+		return false
+	}
+	var walk func([]dev) bool
+	walk = func(ds []dev) bool {
+		for _, d := range ds {
+			if d.Type == "crypt" {
+				for _, m := range d.Mountpoints {
+					if m != nil && slices.Contains([]string{"/sysroot", "/", "/var"}, *m) {
+						return true
+					}
+				}
+			}
+			if walk(d.Children) {
+				return true
+			}
+		}
+		return false
+	}
+	return walk(out.Blockdevices)
 }

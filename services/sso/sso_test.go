@@ -47,3 +47,24 @@ func TestRenderGoogle(t *testing.T) {
 		t.Fatal("newline in group accepted")
 	}
 }
+
+func TestRenderADServers(t *testing.T) {
+	l := &Login{Provider: "ad", Domain: "corp.example.test", Servers: []string{"dc1.corp.example.test", "dc2.corp.example.test"}}
+	f, err := l.Render()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ file, want string }{
+		{"/etc/sssd/sssd.conf", "ad_server = dc1.corp.example.test, dc2.corp.example.test\n"},
+		{"/etc/krb5.conf", "dns_lookup_kdc = false"},
+		{"/etc/krb5.conf", "CORP.EXAMPLE.TEST = {\n    kdc = dc1.corp.example.test\n    kdc = dc2.corp.example.test\n"},
+		{"/etc/samba/smb.conf", "password server = dc1.corp.example.test dc2.corp.example.test\n"},
+	} {
+		if !strings.Contains(f[c.file], c.want) {
+			t.Errorf("%s missing %q:\n%s", c.file, c.want, f[c.file])
+		}
+	}
+	if _, err := (&Login{Provider: "ad", Domain: "a.b", Servers: []string{"x y"}}).Render(); err == nil {
+		t.Error("server name with a space accepted")
+	}
+}

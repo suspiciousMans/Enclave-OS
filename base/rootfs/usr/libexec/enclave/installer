@@ -2,7 +2,11 @@
 # Enclave OS USB installer. Runs only when booted from an installer USB, which
 # carries a partition labelled ENCLAVE-PAYLOAD with:
 #   image.oci.tar      the (sealed) OS image to install
-#   install.json       {"target":"auto"|"/dev/…","target_imgref":"…","after":"poweroff"|"reboot"}
+#   install.json       {"target":"auto"|"/dev/…","target_imgref":"…","after":"poweroff"|"reboot",
+#                       "encrypt":"auto"|"tpm"|"none"}
+# encrypt: "tpm" puts the system on LUKS2 unlocked at boot by the TPM (bound to
+# the Secure Boot state, PCR 7); "auto" (default) does that when the machine
+# has a TPM 2.0 and says so loudly when it doesn't; "none" never encrypts.
 #   authorized_keys    optional root SSH keys
 set -euo pipefail
 say() { echo "enclave-installer: $*" | tee /dev/console; }
@@ -13,6 +17,7 @@ cfg=$payload/install.json
 target=$(jq -r '.target // "auto"' "$cfg")
 imgref=$(jq -r '.target_imgref // empty' "$cfg")
 after=$(jq -r '.after // "poweroff"' "$cfg")
+encrypt=$(jq -r '.encrypt // "auto"' "$cfg")
 
 # The disk we booted from (never a target).
 bootdisk=/dev/$(lsblk -no PKNAME "$(readlink -f /dev/disk/by-partlabel/ENCLAVE-PAYLOAD)")
@@ -25,12 +30,29 @@ fi
 [[ -b ${target:-} ]] || { say "no target disk found"; exit 1; }
 [[ $target != "$bootdisk" ]] || { say "refusing to install onto the installer USB"; exit 1; }
 
+tpm2=no
+[[ -e /dev/tpmrm0 && $(cat /sys/class/tpm/tpm0/tpm_version_major 2>/dev/null) == 2 ]] && tpm2=yes
+case $encrypt in
+  tpm)  [[ $tpm2 == yes ]] || { say "install.json asks for disk encryption but this machine has no TPM 2.0 (turn it on in the firmware settings)"; exit 1; } ;;
+  auto) if [[ $tpm2 == yes ]]; then encrypt=tpm; else
+          encrypt=none; say "WARNING: no TPM 2.0 found, so the disk will NOT be encrypted. Turn on the TPM (fTPM/PTT) in the firmware settings and reinstall for encryption."
+        fi ;;
+  none) ;;
+  *) say "install.json: encrypt must be auto, tpm or none"; exit 1 ;;
+esac
+
 say "installing Enclave OS to $target (all data on it will be erased)"
+[[ $encrypt == tpm ]] && say "the disk will be encrypted and unlocked by this machine's TPM"
 say "power off within 15 seconds to cancel"
 sleep 15
 
 args=(--composefs-backend --filesystem ext4 --wipe --bootloader systemd)
 [[ -n $imgref ]] && args+=(--target-imgref "$imgref")
+# LUKS2 on the root partition, with only a TPM2 key slot; the setup wizard adds
+# a recovery key on first boot. At boot, systemd-gpt-auto-generator finds the
+# encrypted root partition and systemd-cryptsetup unlocks it with the TPM token,
+# so the signed UKI's fixed command line needs nothing extra.
+[[ $encrypt == tpm ]] && args+=(--block-setup tpm2-luks)
 [[ -s $payload/authorized_keys ]] && args+=(--root-ssh-authorized-keys "$payload/authorized_keys")
 # Straight from the archive onto the target: nothing is unpacked on the USB.
 bootc install to-disk --source-imgref "oci-archive:$payload/image.oci.tar" "${args[@]}" "$target" 2>&1 | tee /dev/console

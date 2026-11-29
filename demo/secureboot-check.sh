@@ -23,6 +23,22 @@ step "Kernel module signatures (NVIDIA is the one real hardware needs)"
 for m in nvidia nvidia_drm amdgpu; do echo "$m signer: $(modinfo -F signer "$m" 2>/dev/null || echo none)"; done
 modprobe nvidia 2>&1 && echo "nvidia module loaded under lockdown" || echo "nvidia module refused (see dmesg)"
 dmesg | grep -iE 'lockdown|module verification|PKCS#7' | tail -n 5
+step "Disk encryption (LUKS2, unlocked by the TPM)"
+lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS
+st=$(enclave-disk status); echo "$st"
+check "system disk is encrypted" 'jq -e .encrypted <<<"$st" >/dev/null'
+check "the TPM unlocked it at boot (no passphrase typed)" 'jq -e .tpm2 <<<"$st" >/dev/null'
+dev=$(jq -r .device <<<"$st")
+cryptsetup luksDump "$dev" | grep -E "^Version|systemd-tpm2|tpm2-pcrs|Keyslots:|^  [0-9]+: luks2" | head -n 12
+key=$(enclave-disk new-recovery-key 2>/dev/null | grep -oE '([cbdefghijklnrtuv]{8}-){7}[cbdefghijklnrtuv]{8}' | head -1)
+check "a recovery key can be made" '[[ -n $key ]]'
+check "the recovery key opens the disk" 'printf %s "$key" | cryptsetup open --test-passphrase --key-file=- "$dev"'
+check "a wrong key does not" '! printf %s "cccccccc-cccccccc-cccccccc-cccccccc-cccccccc-cccccccc-cccccccc-cccccccc" | cryptsetup open --test-passphrase --key-file=- "$dev"'
+wiz=$(tr -dc a-z </dev/urandom | head -c 40)
+printf '%s\n' "$wiz" | enclave-disk add-recovery-key
+check "the setup wizard's key can be added" 'printf %s "$wiz" | cryptsetup open --test-passphrase --key-file=- "$dev"'
+check "and it replaced the earlier recovery key" '! printf %s "$key" | cryptsetup open --test-passphrase --key-file=- "$dev" 2>/dev/null'
+check "the HIPAA pack's disk check passes" 'enclave-policy -json check hipaa-lockdown | jq -e ".results[] | select(.id==\"disk-encryption\") | .ok" >/dev/null'
 step "Services"
 systemctl is-active enclave-gateway enclave-hwdetect sshd
 systemctl --failed --no-legend
