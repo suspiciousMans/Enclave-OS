@@ -56,11 +56,11 @@ const (
 
 // Desired is what the control plane wants a box to run.
 type Desired struct {
-	Image        string `json:"image"`                   // e.g. ghcr.io/acme/enclave-os-client-acme@sha256:...
-	Channel      string `json:"channel"`                 // stable | candidate | edge
-	WindowStart  string `json:"window_start,omitempty"`  // "02:00" local time; empty = any time
-	WindowEnd    string `json:"window_end,omitempty"`    // "05:00"
-	RebootPolicy string `json:"reboot_policy,omitempty"` // "window" (default) | "never" | "now"
+	Image        string    `json:"image"`                   // e.g. ghcr.io/acme/enclave-os-client-acme@sha256:...
+	Channel      string    `json:"channel"`                 // stable | candidate | edge
+	WindowStart  string    `json:"window_start,omitempty"`  // "02:00" local time; empty = any time
+	WindowEnd    string    `json:"window_end,omitempty"`    // "05:00"
+	RebootPolicy string    `json:"reboot_policy,omitempty"` // "window" (default) | "never" | "now"
 	Commands     []Command `json:"commands,omitempty"`
 }
 

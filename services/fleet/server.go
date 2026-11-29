@@ -1,15 +1,15 @@
 package fleet
 
 import (
-	"context"
-	"net/url"
 	"bufio"
 	"bytes"
+	"context"
 	"crypto/subtle"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -22,6 +22,7 @@ type Server struct {
 	Store      *Store
 	AdminToken string
 	AuditDir   string
+	BackupDir  string
 	SSO        *AdminSSO // optional single sign-on for the dashboard
 	Now        func() time.Time
 }
@@ -50,6 +51,10 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /v1/enroll", s.enroll)
 	m.HandleFunc("POST /v1/heartbeat", s.device(s.heartbeat))
 	m.HandleFunc("POST /v1/audit", s.device(s.audit))
+	m.HandleFunc("POST /v1/backup", s.device(s.putBackup))
+	m.HandleFunc("GET /v1/backup/latest", s.device(s.getBackupDevice))
+	m.HandleFunc("GET /admin/devices/{id}/backups", s.admin(s.listBackups))
+	m.HandleFunc("GET /admin/devices/{id}/backups/{name}", s.admin(s.getBackupAdmin))
 	m.HandleFunc("POST /admin/enroll-tokens", s.admin(s.newEnrollToken))
 	m.HandleFunc("POST /admin/release", s.admin(s.release))
 	m.HandleFunc("POST /admin/devices/{id}", s.admin(s.setDevice))
@@ -247,7 +252,6 @@ func (s *Server) listDevices(w http.ResponseWriter, r *http.Request) {
 	ds, cs := s.Store.Snapshot()
 	writeJSON(w, http.StatusOK, map[string]any{"devices": ds, "channels": cs})
 }
-
 
 func (s *Server) getDevice(w http.ResponseWriter, r *http.Request) {
 	d, ok := s.Store.Get(r.PathValue("id"))

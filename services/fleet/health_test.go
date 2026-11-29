@@ -206,3 +206,44 @@ func httpGet(u, tok string) (int, string) {
 	b, _ := io.ReadAll(resp.Body)
 	return resp.StatusCode, string(b)
 }
+
+func TestFleetBackupStore(t *testing.T) {
+	dir := t.TempDir()
+	st, _ := OpenStore(filepath.Join(dir, "fleet.json"))
+	srv := &Server{Store: st, AdminToken: "adm", BackupDir: filepath.Join(dir, "b")}
+	ts := httptest.NewServer(srv.Handler())
+	defer ts.Close()
+	tok, _ := st.AddEnrollToken("acme")
+	d, secret, _ := st.Enroll(tok, "box")
+	up := func(name, body string) int {
+		req, _ := http.NewRequest("POST", ts.URL+"/v1/backup?name="+name, strings.NewReader(body))
+		req.Header.Set("Authorization", "Device "+d.ID+":"+secret)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return resp.StatusCode
+	}
+	if up("enclave-box-1.ebk", "not a backup") != 400 || up("../x.ebk", "ENCLAVE-BACKUP-1\nx") != 400 {
+		t.Fatal("bad upload accepted")
+	}
+	for i := 0; i < 9; i++ {
+		if c := up("enclave-box-2026112"+string(rune('0'+i))+".ebk", "ENCLAVE-BACKUP-1\nsecret"); c != 200 {
+			t.Fatalf("upload %d: %d", i, c)
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	if n := len(srv.Backups(d.ID)); n != keepBackups {
+		t.Fatalf("kept %d backups", n)
+	}
+	req, _ := http.NewRequest("GET", ts.URL+"/v1/backup/latest", nil)
+	req.Header.Set("Authorization", "Device "+d.ID+":"+secret)
+	resp, _ := http.DefaultClient.Do(req)
+	b, _ := io.ReadAll(resp.Body)
+	if resp.StatusCode != 200 || string(b) != "ENCLAVE-BACKUP-1\nsecret" {
+		t.Fatalf("latest: %d %q", resp.StatusCode, b)
+	}
+	if code, body := httpGet(ts.URL+"/admin/devices/"+d.ID+"/backups", "adm"); code != 200 || !strings.Contains(body, "enclave-box-20261128.ebk") {
+		t.Fatalf("admin list: %d %s", code, body)
+	}
+}

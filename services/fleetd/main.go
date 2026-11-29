@@ -51,7 +51,7 @@ func main() {
 			log.Printf("created admin token in %s", p)
 		}
 	}
-	srv := &fleet.Server{Store: st, AdminToken: admin, AuditDir: filepath.Join(*dataDir, "audit")}
+	srv := &fleet.Server{Store: st, AdminToken: admin, AuditDir: filepath.Join(*dataDir, "audit"), BackupDir: filepath.Join(*dataDir, "backups")}
 	ds, _ := st.Snapshot()
 	b, _ := json.Marshal(map[string]any{"listen": *listen, "devices": len(ds)})
 	log.Printf("enclave-fleetd %s", b)

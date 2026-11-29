@@ -15,16 +15,16 @@ import (
 )
 
 type Device struct {
-	ID         string    `json:"id"`
-	Client     string    `json:"client"`
-	Channel    string    `json:"channel"`
-	TokenHash  string    `json:"token_hash"`
-	Pinned     string    `json:"pinned_image,omitempty"`  // overrides the channel
-	Reboot     string    `json:"reboot_policy,omitempty"` // window (default) | never | now
-	Enrolled   time.Time `json:"enrolled"`
-	LastSeen   time.Time `json:"last_seen"`
-	Last       Heartbeat `json:"last_heartbeat"`
-	AuditCount uint64    `json:"audit_entries"`
+	ID         string          `json:"id"`
+	Client     string          `json:"client"`
+	Channel    string          `json:"channel"`
+	TokenHash  string          `json:"token_hash"`
+	Pinned     string          `json:"pinned_image,omitempty"`  // overrides the channel
+	Reboot     string          `json:"reboot_policy,omitempty"` // window (default) | never | now
+	Enrolled   time.Time       `json:"enrolled"`
+	LastSeen   time.Time       `json:"last_seen"`
+	Last       Heartbeat       `json:"last_heartbeat"`
+	AuditCount uint64          `json:"audit_entries"`
 	History    []HealthSample  `json:"history,omitempty"`
 	Pending    []Command       `json:"pending_commands,omitempty"`
 	CommandLog []CommandResult `json:"command_log,omitempty"`

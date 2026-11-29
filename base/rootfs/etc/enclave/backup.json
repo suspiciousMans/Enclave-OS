@@ -1,0 +1,5 @@
+{
+  "_doc": "enclave-backup settings. destination: off | fleet | dir:/path (e.g. a mounted USB drive). The setup wizard sets this.",
+  "destination": "off",
+  "keep": 7
+}

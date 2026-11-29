@@ -78,7 +78,8 @@ var funcs = template.FuncMap{
 		}
 		return out
 	},
-	"join": strings.Join,
+	"join":    strings.Join,
+	"mb":      func(b int64) float64 { return float64(b) / 1e6 },
 	"loadpct": func(l float64, cpus int) float64 { return 100 * l / float64(max(cpus, 1)) },
 }
 
@@ -157,6 +158,7 @@ var deviceTmpl = template.Must(template.New("d").Funcs(funcs).Parse(`{{head "Enc
 <form method="post" action="/devices/{{.ID}}/command"><input type="hidden" name="action" value="lock"><label for="m">Message on screen <span class="mute">(optional)</span></label><input id="m" name="message" placeholder="This machine is locked. Call IT on 555-0100."><p></p><button class="primary">Lock this machine</button></form>{{end}}</div>
 <div class="card"><h3>Wipe</h3><p class="mute">For a lost or stolen machine. Destroys its keys, data and audit copy on the box, then powers off. Audit already collected here is kept. This cannot be undone.</p>
 <form method="post" action="/devices/{{.ID}}/command"><input type="hidden" name="action" value="wipe"><label for="c">Type the device id <span class="mono">{{.ID}}</span> to confirm</label><input id="c" name="confirm" autocomplete="off"><p></p><button class="danger">Wipe this machine</button></form></div></div>{{end}}
+<h2>Backups held here</h2>{{with $.Backups}}<div class="wrap"><table><tr><th>File</th><th>Size</th><th>Received</th></tr>{{range .}}<tr><td class="data"><a href="/admin/devices/{{$.D.ID}}/backups/{{.Name}}">{{.Name}}</a></td><td class="data">{{printf "%.1f" (mb .Bytes)}} MB</td><td class="data">{{.Created.Format "2006-01-02 15:04"}}</td></tr>{{end}}</table></div><p class="mute">Encrypted on the machine. Restoring needs the recovery code written down at setup.</p>{{else}}<p class="mute">None. The machine backs up to {{if eq $.State "waiting"}}…{{else}}its own destination, or backups are off{{end}}.</p>{{end}}
 {{if or .Pending .CommandLog}}<h2>Commands</h2><div class="wrap"><table><tr><th>When</th><th>Action</th><th>Result</th></tr>
 {{range .Pending}}<tr><td class="data">{{.Issued.Format "2006-01-02 15:04"}}</td><td>{{.Action}} <span class="mute">by {{.By}}</span></td><td class="mute">waiting for the machine</td></tr>{{end}}
 {{range .CommandLog}}<tr><td class="data">{{.Time.Format "2006-01-02 15:04"}}</td><td>{{.Action}}</td><td>{{if .OK}}done{{else}}<b>failed</b>{{end}} <span class="mute">{{.Detail}}</span></td></tr>{{end}}</table></div>{{end}}
@@ -232,7 +234,7 @@ func (s *Server) devicePage(w http.ResponseWriter, r *http.Request) {
 	if a := q.Get("queued"); a != "" {
 		queued = strings.ToUpper(a[:1]) + a[1:]
 	}
-	if err := deviceTmpl.Execute(w, map[string]any{"Who": pc.Who, "SSO": pc.SSO, "D": d, "State": st, "Reasons": why, "Queued": queued, "Error": q.Get("error")}); err != nil {
+	if err := deviceTmpl.Execute(w, map[string]any{"Who": pc.Who, "SSO": pc.SSO, "D": d, "State": st, "Reasons": why, "Queued": queued, "Backups": s.Backups(d.ID), "Error": q.Get("error")}); err != nil {
 		fmt.Fprintln(w, err)
 	}
 }
