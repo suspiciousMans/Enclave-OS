@@ -17,7 +17,7 @@ Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hos
 PASS  fleet config generated from client.json
 
 == Local model
-HTTP 200 Hello! How can I help you today?
+HTTP 200 Hello, how can I assist you today?
 PASS  local model answers
 
 == Cloud policy: internal data may not leave the box
@@ -27,9 +27,9 @@ PASS  internal request to a cloud model is kept local
 
 == Enclave Harness CLI -> OS gateway
 gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
-Hello! How can I assist you today?
+Hello! What can I assist you with today?
 
-── 0 in · 0 out · 0 tools · 16.3s
+── 0 in · 0 out · 0 tools · 37.2s
 PASS
 PASS  Harness end to end script
 PASS  gateway audit shows the Harness
@@ -44,38 +44,4 @@ PASS  no failed units
 
 RESULT: PASS
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
-
-== After fleet update
-no release marker
-FAIL  booted the new image
-apiVersion: org.containers.bootc/v1
-kind: BootcHost
-metadata:
-  name: host
-spec:
-  image:
-    image: localhost/enclave-os-pilot:1
-    transport: registry
-  bootOrder: default
-status:
-  staged: null
-  booted:
-    image:
-      image:
-        image: localhost/enclave-os-pilot:1
-        transport: registry
-      version: null
-      timestamp: 2026-11-29T04:07:03.228554151Z
-      imageDigest: sha256:d423b132f62e017c04cba9b0f1eac4e7483fc1be090cdbe2deff18472e85b877
-      architecture: amd64
-    cachedUpdate: null
-    incompatible: false
-    pinned: false
-    softRebootCapable: false
-    downloadOnly: false
-FAIL  old image kept for rollback
-
-== Units
-PASS  no failed units
-
-RESULT: FAIL
+bash: /tmp/pilot-check.sh: No such file or directory
