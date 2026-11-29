@@ -78,7 +78,7 @@ jobs:
       - name: Boot USB with Secure Boot firmware in Setup Mode (enroll keys, install, power off)
         run: |
           cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars.fd
-          fallocate -l 24G work/target.img
+          truncate -s 24G work/target.img
           sudo timeout 45m qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
             -global driver=cfi.pflash01,property=secure,value=on \
             -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \

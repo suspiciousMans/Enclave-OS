@@ -12,7 +12,7 @@ sudo podman save --format oci-archive -o "$work/image.oci.tar" "$image"
 need=$(( $(stat -c %s "$work/image.oci.tar") / 1048576 + 1024 ))   # MiB
 
 # 1. The live system: the same image, installed to the stick.
-rm -f "$out"; fallocate -l 20G "$out"
+rm -f "$out"; truncate -s 20G "$out"
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t \
   -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$(dirname "$(realpath "$out")"):/data" "$image" \
   bootc install to-disk --composefs-backend --via-loopback --generic-image --filesystem ext4 --wipe \
