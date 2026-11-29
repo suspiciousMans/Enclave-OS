@@ -73,6 +73,7 @@ jobs:
 
       - name: Make installer USB image
         run: |
+          set -o pipefail
           ssh-keygen -q -t ed25519 -N '' -f work/key
           build/usb.sh "$SEALED" work/usb.img ghcr.io/suspiciousmans/enclave-os:stable work/key.pub 2>&1 | tail -n 40 | tee "$OUT/usb.log"
           sudo chown "$USER" work/usb.img
