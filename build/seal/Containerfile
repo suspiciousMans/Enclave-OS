@@ -28,7 +28,7 @@ FROM rootfs AS split
 RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel
 
 FROM tools AS uki
-RUN --mount=type=cache,id=enclave-seal-tmp,sharing=private,target=/var/tmp --mount=type=bind,from=split,target=/target \
+RUN --mount=type=cache,id=enclave-seal-tmp,sharing=locked,target=/var/tmp --mount=type=bind,from=split,target=/target \
     --mount=type=bind,from=split,source=/kernel,target=/kernel \
     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert \
     kver=$(ls /kernel) && mkdir -p /out/uki \
