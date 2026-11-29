@@ -1,0 +1,17 @@
+{
+  "id": "dev-e876d6fd9207",
+  "client": "pilot",
+  "channel": "stable",
+  "audit_entries": 3,
+  "booted": "localhost/enclave-os-pilot:1",
+  "hw": {
+    "ENCLAVE_ACCEL": "cpu",
+    "ENCLAVE_GPUS": "",
+    "ENCLAVE_NPU": "false"
+  },
+  "failed": null
+}
+{
+  "booted": "localhost/enclave-os-pilot:1",
+  "failed": null
+}

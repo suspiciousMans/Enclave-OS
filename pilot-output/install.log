@@ -6,7 +6,7 @@ The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
 Creating root filesystem (ext4) on device /dev/loop0p3 (size=30.1 GB)
-> mkfs.ext4 -U 415fd95d-c598-4e2d-94a7-ea630943e0a6 -L root -O verity /dev/loop0p3
+> mkfs.ext4 -U 828b39b7-8ff8-40be-8350-f17a046c62a9 -L root -O verity /dev/loop0p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
 > mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
@@ -14,7 +14,7 @@ Bootloader: systemd
 Installing bootloader via systemd-boot
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Trimming root
-.: 20.5 GiB (21992366080 bytes) trimmed
+.: 20.5 GiB (22002585600 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
