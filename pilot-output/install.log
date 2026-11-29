@@ -1,0 +1,20 @@
+/dev/loop2p4: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: 1287AD37-73D4-459F-B3F4-73B1950175C0
+
+Device         Start      End  Sectors Size Type
+/dev/loop2p1    2048     4095     2048   1M BIOS boot
+/dev/loop2p2    4096  4198399  4194304   2G EFI System
+/dev/loop2p3 4198400 62912511 58714112  28G Linux root (x86-64)
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+Creating root filesystem (ext4) on device /dev/loop2p3 (size=30.1 GB)
+> mkfs.ext4 -U db12309c-c33d-4bb4-bf7d-43d93b41e5d9 -L root -O verity /dev/loop2p3
+mke2fs 1.47.4 (6-Mar-2025)
+Creating ESP filesystem
+> mkfs.fat /dev/loop2p2 -n EFI-SYSTEM
+error: Installing to disk: Getting container info: failed to invoke method GetBlob: locating item named "sha256:e48faa8c34b98f41cca8d9aaf2dc094fd1ffde0ac6b360c2d169781742edfba8" for image with ID "9a889fd2a1ec387e9b36b20c261d23a240babc59866ce37f9c43d47e8f571c07" (consider removing the image to resolve the issue): file does not exist

@@ -1,54 +1,60 @@
-#26 0.174 + echo 'd /var/home 0755 root root -'
-#26 0.174 + for d in opt home srv mnt usrlocal
-#26 0.174 + echo 'd /var/srv 0755 root root -'
-#26 0.174 + for d in opt home srv mnt usrlocal
-#26 0.174 + echo 'd /var/mnt 0755 root root -'
-#26 0.174 + for d in opt home srv mnt usrlocal
-#26 0.174 + echo 'd /var/usrlocal 0755 root root -'
-#26 0.175 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
-#26 0.175 + [[ -d /usr/share/enclave/skel-home/enclave ]]
-#26 0.175 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
-#26 0.175 + echo 'Z /var/home/enclave - enclave enclave -'
-#26 0.175 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
-#26 DONE 0.2s
+#26 0.124 + echo 'd /var/home 0755 root root -'
+#26 0.124 + for d in opt home srv mnt usrlocal
+#26 0.124 + echo 'd /var/srv 0755 root root -'
+#26 0.124 + for d in opt home srv mnt usrlocal
+#26 0.124 + echo 'd /var/mnt 0755 root root -'
+#26 0.124 + for d in opt home srv mnt usrlocal
+#26 0.124 + echo 'd /var/usrlocal 0755 root root -'
+#26 0.124 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
+#26 0.124 + [[ -d /usr/share/enclave/skel-home/enclave ]]
+#26 0.124 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
+#26 0.124 + echo 'Z /var/home/enclave - enclave enclave -'
+#26 0.124 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
+#26 DONE 0.1s
 
 #27 [system 10/10] RUN bootc container lint
-#27 0.370 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
-#27 0.370   /run/cryptsetup
-#27 0.370   /run/faillock
-#27 0.370   /run/lock
-#27 0.370   /run/log
-#27 0.370   /run/sudo
-#27 0.370   ...and 26 more
-#27 0.370 
-#27 0.370 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
-#27 0.370 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
-#27 0.370   enclave
-#27 0.370 Found /etc/group entry without corresponding systemd sysusers.d:
-#27 0.370   enclave
-#27 0.370 
-#27 0.370 Checks passed: 11
-#27 0.370 Checks skipped: 1
-#27 0.370 Warnings: 3
+#27 0.346 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
+#27 0.346   /run/cryptsetup
+#27 0.346   /run/faillock
+#27 0.346   /run/lock
+#27 0.346   /run/log
+#27 0.346   /run/sudo
+#27 0.346   ...and 26 more
+#27 0.346 
+#27 0.346 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#27 0.346 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#27 0.346   enclave
+#27 0.346 Found /etc/group entry without corresponding systemd sysusers.d:
+#27 0.346   enclave
+#27 0.346 
+#27 0.346 Checks passed: 11
+#27 0.346 Checks skipped: 1
+#27 0.346 Warnings: 3
 #27 DONE 0.4s
 
 #28 exporting to image
 #28 exporting layers
-#28 exporting layers 51.1s done
-#28 writing image sha256:ba72c597fa2e959e9abde3ee3c61e4993b63012fe5a1fbd743a02cbdf8b472a4 done
+#28 exporting layers 11.2s done
+#28 writing image sha256:c5023e1a543fff54fd8efe6db4785570eaa3f45dad0ed595ed443b3db991c063 done
 #28 naming to localhost/enclave-os:demo done
-#28 DONE 51.2s
-#0 building with "default" instance using docker driver
+#28 DONE 11.2s
+#9 0.303   /run/log
+#9 0.303   /run/sudo
+#9 0.303   ...and 26 more
+#9 0.303 
+#9 0.303 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#9 0.303 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#9 0.303   enclave
+#9 0.303 Found /etc/group entry without corresponding systemd sysusers.d:
+#9 0.303   enclave
+#9 0.303 
+#9 0.303 Checks passed: 11
+#9 0.303 Checks skipped: 1
+#9 0.303 Warnings: 3
+#9 DONE 0.3s
 
-#1 [internal] load build definition from Containerfile
-#1 transferring dockerfile: 941B done
-#1 DONE 0.0s
-Containerfile:9
---------------------
-   7 |     # Fleet agent config comes from the client.json fleet block.
-   8 |     RUN jq '{mode: .fleet.mode, control_plane: .fleet.control_plane, client: .client,
-   9 | >>>          enroll_token_file: "/var/lib/enclave-fleet/enroll-token",
-  10 |              state_dir: "/var/lib/enclave-fleet", offline_dir: "/var/lib/enclave-fleet/offline",
-  11 |              audit_logs: ["/var/lib/enclave-gateway/audit.jsonl", "/var/lib/enclave/audit.jsonl"]}' \
---------------------
-ERROR: failed to build: failed to solve: dockerfile parse error on line 9: unknown instruction: enroll_token_file:
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 writing image sha256:9a889fd2a1ec387e9b36b20c261d23a240babc59866ce37f9c43d47e8f571c07 done
+#10 naming to localhost/enclave-os-pilot:1 done
+#10 DONE 0.0s
