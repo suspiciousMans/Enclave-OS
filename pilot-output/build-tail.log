@@ -1,60 +1,60 @@
-#20 0.112 + [[ none == full ]]
-#20 0.112 + pacman -S --noconfirm --needed base linux-cachyos linux-cachyos-headers linux-cachyos-nvidia-open linux-firmware amd-ucode intel-ucode sof-firmware dracut ostree composefs skopeo bubblewrap btrfs-progs e2fsprogs xfsprogs dosfstools dbus dbus-glib glib2 shadow openssh sudo curl jq mesa vulkan-icd-loader vulkan-radeon vulkan-intel vulkan-nouveau nvidia-utils nvidia-container-toolkit fwupd pciutils usbutils podman crun netavark aardvark-dns cockpit cockpit-podman cockpit-storaged apparmor audit usbguard nftables wireguard-tools tpm2-tools tpm2-tss sbctl cryptsetup sssd adcli krb5 chwd
-#20 0.220 warning: base-3-3 is up to date -- skipping
-#20 0.313 warning: e2fsprogs-1.47.4-1.1 is up to date -- skipping
-#20 0.313 warning: dbus-1.16.4-1.1 is up to date -- skipping
-#20 0.313 warning: glib2-2.90.2-1.1 is up to date -- skipping
-#20 0.313 warning: shadow-4.20.4.arch1-1.1 is up to date -- skipping
-#20 0.313 warning: openssh-10.6p2-1.1 is up to date -- skipping
-#20 0.313 warning: sudo-1.9.17.p2-7.1 is up to date -- skipping
-#20 0.313 warning: curl-8.23.0-2.1 is up to date -- skipping
-#20 0.313 warning: pciutils-3.15.0-1.1 is up to date -- skipping
-#20 0.313 warning: audit-4.2.1-1.1 is up to date -- skipping
-#20 0.313 warning: nftables-1:1.1.7-3.1 is up to date -- skipping
-#20 0.313 warning: tpm2-tss-4.2.2s-2.1 is up to date -- skipping
-#20 0.313 warning: cryptsetup-2.8.9-1.1 is up to date -- skipping
-#20 0.319 error: target not found: adcli
-#20 0.319 warning: krb5-1.22.2-2.1 is up to date -- skipping
-#20 ERROR: process "/bin/sh -c /ctx/scripts/20-packages.sh \"${GPU_COMPUTE}\"" did not complete successfully: exit code: 1
-------
- > [system  3/10] RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/20-packages.sh "none":
-0.313 warning: openssh-10.6p2-1.1 is up to date -- skipping
-0.313 warning: sudo-1.9.17.p2-7.1 is up to date -- skipping
-0.313 warning: curl-8.23.0-2.1 is up to date -- skipping
-0.313 warning: pciutils-3.15.0-1.1 is up to date -- skipping
-0.313 warning: audit-4.2.1-1.1 is up to date -- skipping
-0.313 warning: nftables-1:1.1.7-3.1 is up to date -- skipping
-0.313 warning: tpm2-tss-4.2.2s-2.1 is up to date -- skipping
-0.313 warning: cryptsetup-2.8.9-1.1 is up to date -- skipping
-0.319 error: target not found: adcli
-0.319 warning: krb5-1.22.2-2.1 is up to date -- skipping
-------
-Containerfile:55
---------------------
-  53 |     
-  54 |     RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/10-pacman.sh "${SNAPSHOT}"
-  55 | >>> RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/20-packages.sh "${GPU_COMPUTE}"
-  56 |     RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/30-extras.sh
-  57 |     
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c /ctx/scripts/20-packages.sh \"${GPU_COMPUTE}\"" did not complete successfully: exit code: 1
-#0 building with "default" instance using docker driver
+#26 0.203 + echo 'd /var/home 0755 root root -'
+#26 0.203 + for d in opt home srv mnt usrlocal
+#26 0.203 + echo 'd /var/srv 0755 root root -'
+#26 0.203 + for d in opt home srv mnt usrlocal
+#26 0.203 + echo 'd /var/mnt 0755 root root -'
+#26 0.203 + for d in opt home srv mnt usrlocal
+#26 0.203 + echo 'd /var/usrlocal 0755 root root -'
+#26 0.203 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
+#26 0.203 + [[ -d /usr/share/enclave/skel-home/enclave ]]
+#26 0.203 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
+#26 0.203 + echo 'Z /var/home/enclave - enclave enclave -'
+#26 0.203 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
+#26 DONE 0.2s
 
-#1 [internal] load build definition from Containerfile
-#1 transferring dockerfile: 1.11kB done
-#1 DONE 0.0s
+#27 [system 10/10] RUN bootc container lint
+#27 0.665 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
+#27 0.665   /run/cryptsetup
+#27 0.665   /run/faillock
+#27 0.665   /run/lock
+#27 0.665   /run/log
+#27 0.665   /run/sudo
+#27 0.665   ...and 26 more
+#27 0.665 
+#27 0.665 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#27 0.665 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#27 0.665   enclave
+#27 0.665 Found /etc/group entry without corresponding systemd sysusers.d:
+#27 0.665   enclave
+#27 0.665 
+#27 0.665 Checks passed: 11
+#27 0.665 Checks skipped: 1
+#27 0.665 Warnings: 3
+#27 DONE 0.7s
 
-#2 [internal] load metadata for localhost/enclave-os:demo
-#2 ERROR: failed to do request: Head "https://localhost/v2/enclave-os/manifests/demo": dial tcp [::1]:443: connect: connection refused
-------
- > [internal] load metadata for localhost/enclave-os:demo:
-------
-Containerfile:3
---------------------
-   1 |     # Client overlay. Everything specific to one client lives in this folder.
-   2 |     ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
-   3 | >>> FROM ${BASE_IMAGE}
-   4 |     
-   5 |     COPY client.json /usr/share/enclave/client.json
---------------------
-ERROR: failed to build: failed to solve: localhost/enclave-os:demo: failed to resolve source metadata for localhost/enclave-os:demo: failed to do request: Head "https://localhost/v2/enclave-os/manifests/demo": dial tcp [::1]:443: connect: connection refused
+#28 exporting to image
+#28 exporting layers
+#28 exporting layers 50.5s done
+#28 writing image sha256:f020321e6114236d478822e0b431d7507b9b6ffe4ae494f31e9bf8d8e0d28e64 done
+#28 naming to localhost/enclave-os:demo done
+#28 DONE 50.5s
+#10 0.647   /run/sudo
+#10 0.647   ...and 26 more
+#10 0.647 
+#10 0.647 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#10 0.647 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#10 0.647   enclave
+#10 0.647 Found /etc/group entry without corresponding systemd sysusers.d:
+#10 0.647   enclave
+#10 0.647 
+#10 0.647 Checks passed: 11
+#10 0.647 Checks skipped: 1
+#10 0.647 Warnings: 3
+#10 DONE 0.7s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 13.3s done
+#11 writing image sha256:1d66ea9e1d59f546c694c816c22ddde2ac99b80e8995176f4f59acb5e2885aa4 done
+#11 naming to localhost/enclave-os-pilot:1 done
+#11 DONE 13.3s

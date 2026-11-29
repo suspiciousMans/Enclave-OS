@@ -1,15 +1,41 @@
 {
-  "id": "dev-5e1f092fa10c",
+  "id": "dev-c5b73873456b",
   "client": "pilot",
   "channel": "stable",
   "audit_entries": 3,
   "booted": "localhost/enclave-os-pilot:1",
   "hw": {
     "ENCLAVE_ACCEL": "cpu",
+    "ENCLAVE_CTX": "8192",
     "ENCLAVE_GPUS": "",
-    "ENCLAVE_NPU": "false"
+    "ENCLAVE_MODEL": "default.gguf",
+    "ENCLAVE_MODEL_BUDGET_GB": "4.6",
+    "ENCLAVE_MODEL_MISSING": "true",
+    "ENCLAVE_MODEL_REASON": "\"llama3.2-3b fits 8 GB RAM, CPU only (needs 4.3 of 4.6 GB at 16k context); not downloaded yet, running default.gguf meanwhile\"",
+    "ENCLAVE_MODEL_RECOMMENDED": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "ENCLAVE_MODEL_URL": "https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+    "ENCLAVE_NPU": "false",
+    "ENCLAVE_RAM_GB": "7.7",
+    "ENCLAVE_VRAM_GB": "0.0"
   },
   "failed": null
+}
+{
+  "state": "healthy",
+  "reasons": null,
+  "health": {
+    "cpus": 4,
+    "mem_total_mb": 7925,
+    "disk_free_gb": 17.6,
+    "gateway_ok": true,
+    "model_ok": true,
+    "model": "default.gguf",
+    "policy": {
+      "pack": "baseline",
+      "passed": 2,
+      "total": 2
+    }
+  }
 }
 {
   "booted": "oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar",

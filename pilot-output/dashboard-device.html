@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enclave Fleet</title><style>
+:root{--bg:#f5f7fa;--surface:#fbfcfd;--ink:#0b0f14;--mute:#4a5565;--line:#c6cfdb;--accent:#2447d6;--accent-text:#2447d6;--on-accent:#fff;--bad:#b42318;--warn:#8a5a00;--ok:#2447d6;--tint:#e8edfb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--surface:#171e28;--ink:#e6ebf2;--mute:#9aa6b6;--line:#2c3644;--accent:#7d9bff;--accent-text:#7d9bff;--on-accent:#0b0f14;--bad:#ff8a7a;--warn:#f0b54a;--ok:#7d9bff;--tint:#1b2538}}
+:root[data-theme=dark]{--bg:#10151c;--surface:#171e28;--ink:#e6ebf2;--mute:#9aa6b6;--line:#2c3644;--accent:#7d9bff;--accent-text:#7d9bff;--on-accent:#0b0f14;--bad:#ff8a7a;--warn:#f0b54a;--ok:#7d9bff;--tint:#1b2538}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Geist","Geist Variable",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+header.top{border-bottom:2px solid var(--ink);margin-bottom:28px}
+header.top .in{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.mark{font-family:"Archivo","Archivo Variable",system-ui,sans-serif;font-stretch:116%;font-weight:700;font-size:19px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.mark small{font-weight:500;color:var(--mute);font-size:15px;margin-left:8px;font-stretch:100%}
+h1,h2,h3{font-family:"Archivo","Archivo Variable",system-ui,sans-serif;font-stretch:116%;font-weight:700;letter-spacing:-.015em;line-height:1.15;margin:0}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:19px;margin:36px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}.mute{color:var(--mute)}a{color:var(--accent-text)}
+code,.mono,td.num,.data{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tile{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.tile .n{font-family:"Archivo",system-ui,sans-serif;font-stretch:116%;font-weight:700;font-size:28px;line-height:1.1}
+.tile .l{color:var(--mute);font-size:14px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}tr:last-child td{border-bottom:0}
+td a{color:var(--ink);font-weight:600;text-decoration:none}td a:hover{text-decoration:underline}
+.st{display:inline-block;padding:1px 7px;border:1px solid currentColor;border-radius:2px;font-size:13px;font-weight:600;white-space:nowrap}
+.st.healthy{color:var(--ok)}.st.degraded{color:var(--warn)}.st.offline,.st.wiped{color:var(--mute)}.st.locked{color:var(--bad)}.st.waiting{color:var(--mute)}
+.meter{display:flex;align-items:center;gap:8px;min-width:120px}.meter .bar{flex:1;height:6px;border:1px solid var(--line);position:relative;border-radius:2px}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}.meter .bar i.hi{background:var(--bad)}.meter span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);min-width:36px;text-align:right}
+.why{color:var(--mute);font-size:13px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.card{border:1px solid var(--line);border-radius:2px;background:var(--surface);padding:16px 18px}
+.chart{display:block;width:100%;height:auto}.chart .ax{stroke:var(--line)}.chart .ln{fill:none;stroke:var(--ink);stroke-width:1.5}.chart text{fill:var(--mute);font:11px "IBM Plex Mono",monospace}
+.btn,button{font:inherit;font-weight:600;padding:9px 16px;border-radius:2px;border:1px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary,button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover,button.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button.danger{border-color:var(--bad);color:var(--bad)}button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-weight:600;margin:14px 0 6px}label .mute{font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{border-left:2px solid var(--accent);padding:8px 12px;background:var(--tint);margin:12px 0}
+.note.bad{border-color:var(--bad)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.filters a{padding:4px 10px;border:1px solid var(--line);border-radius:2px;text-decoration:none;color:var(--ink);font-size:14px}.filters a.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+@media (max-width:640px){h1{font-size:24px}th,td{padding:8px}.hide-sm{display:none}}
+</style></head><body><header class="top"><div class="in"><a class="mark" href="/">Enclave<small>Fleet</small></a>
+<span class="mute">admin-token</span></div></header><main>
+<p class="mute"><a href="/">Fleet</a> / pilot</p>
+<h1>enclave <span class="st locked" style="font-size:15px;vertical-align:middle">locked</span></h1>
+<p class="mute mono">dev-c5b73873456b · enrolled 2026-11-29 · seen just now · agent 0.2.0</p>
+
+
+<div class="note bad">locked: Locked by the pilot test</div>
+
+<div class="tiles" style="margin-top:20px">
+<div class="tile"><div class="n">1.61</div><div class="l">Load (4 CPUs)</div></div>
+<div class="tile"><div class="n">7%</div><div class="l">Memory of 7.7 GB</div></div>
+<div class="tile"><div class="n">18 GB</div><div class="l">Disk free of 27 GB</div></div>
+<div class="tile"><div class="n">–</div><div class="l">Hottest sensor</div></div>
+<div class="tile"><div class="n">0h 2m</div><div class="l">Up since boot</div></div>
+</div>
+<h2>Last 24 hours</h2>
+<div class="grid2">
+<div class="card"><svg class="chart" viewBox="0 0 360 110" role="img" aria-label="CPU load"><text x="0" y="11">CPU load</text><line class="ax" x1="0" y1="18" x2="360" y2="18"/><line class="ax" x1="0" y1="92" x2="360" y2="92"/><text x="360" y="14" text-anchor="end">3.16</text><polyline class="ln" points="0.0,18.0 120.0,38.8 240.0,47.5 360.0,54.3 "/><text x="360" y="106" text-anchor="end">now 1.61</text></svg></div>
+<div class="card"><svg class="chart" viewBox="0 0 360 110" role="img" aria-label="Memory used"><text x="0" y="11">Memory used</text><line class="ax" x1="0" y1="18" x2="360" y2="18"/><line class="ax" x1="0" y1="92" x2="360" y2="92"/><text x="360" y="14" text-anchor="end">100%</text><polyline class="ln" points="0.0,84.3 120.0,84.4 240.0,86.7 360.0,86.7 "/><text x="360" y="106" text-anchor="end">now 7.1%</text></svg></div>
+<div class="card"><svg class="chart" viewBox="0 0 360 110" role="img" aria-label="Disk used"><text x="0" y="11">Disk used</text><line class="ax" x1="0" y1="18" x2="360" y2="18"/><line class="ax" x1="0" y1="92" x2="360" y2="92"/><text x="360" y="14" text-anchor="end">100%</text><polyline class="ln" points="0.0,65.5 120.0,65.5 240.0,65.5 360.0,65.5 "/><text x="360" y="106" text-anchor="end">now 35.8%</text></svg></div>
+<div class="card"><svg class="chart" viewBox="0 0 360 110" role="img" aria-label="GPU memory used"><text x="0" y="11">GPU memory used</text><line class="ax" x1="0" y1="18" x2="360" y2="18"/><line class="ax" x1="0" y1="92" x2="360" y2="92"/><text x="360" y="14" text-anchor="end">100%</text><polyline class="ln" points="0.0,92.0 120.0,92.0 240.0,92.0 360.0,92.0 "/><text x="360" y="106" text-anchor="end">now 0%</text></svg></div>
+</div>
+<div class="grid2">
+<div><h2>AI services</h2><dl class="kv">
+<dt>Gateway</dt><dd><b>not answering</b></dd>
+<dt>Local model</dt><dd><b>not answering</b> · <span class="data">default.gguf</span></dd>
+<dt>Engine</dt><dd class="data">cpu &#34;llama3.2-3b fits 8 GB RAM, CPU only (needs 4.3 of 4.6 GB at 16k context); not downloaded yet, running default.gguf meanwhile&#34;</dd>
+<dt class="mono">enclave-gateway</dt><dd>inactive</dd><dt class="mono">enclave-health</dt><dd>inactive</dd><dt class="mono">enclave-hwdetect</dt><dd>active</dd>
+</dl>
+
+</div>
+<div><h2>Software</h2><dl class="kv"><dt>Channel</dt><dd>stable</dd>
+<dt>Running</dt><dd class="data">localhost/enclave-os-pilot:1</dd>
+<dt>Audit entries</dt><dd class="data">3 collected</dd>
+<dt>Policy pack</dt><dd>baseline: 2 of 2 checks pass</dd>
+<dt>Last backup</dt><dd>1 min ago</dd>
+</dl></div></div>
+<h2>Lock or wipe</h2>
+
+<div class="grid2"><div class="card"><h3>Unlock</h3>
+<p class="mute">Locked: Locked by the pilot test</p><form method="post" action="/devices/dev-c5b73873456b/command"><input type="hidden" name="action" value="unlock"><button class="primary">Unlock this machine</button></form>
+</div>
+<div class="card"><h3>Wipe</h3><p class="mute">For a lost or stolen machine. Destroys its keys, data and audit copy on the box, then powers off. Audit already collected here is kept. This cannot be undone.</p>
+<form method="post" action="/devices/dev-c5b73873456b/command"><input type="hidden" name="action" value="wipe"><label for="c">Type the device id <span class="mono">dev-c5b73873456b</span> to confirm</label><input id="c" name="confirm" autocomplete="off"><p></p><button class="danger">Wipe this machine</button></form></div></div>
+<h2>Backups held here</h2><p class="mute">None. The machine backs up to its own destination, or backups are off.</p>
+<h2>Commands</h2><div class="wrap"><table><tr><th>When</th><th>Action</th><th>Result</th></tr>
+<tr><td class="data">2026-11-29 18:17</td><td>unlock <span class="mute">by admin-token</span></td><td class="mute">waiting for the machine</td></tr>
+<tr><td class="data">2026-11-29 18:17</td><td>lock</td><td>done <span class="mute"></span></td></tr></table></div>
+</main></body></html>
