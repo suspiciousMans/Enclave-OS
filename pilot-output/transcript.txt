@@ -1,0 +1,43 @@
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+
+== Client image
+{"client":"pilot","display_name":"Enclave Pilot","fleet":{"mode":"onprem","control_plane":"http://fleet.pilot.internal:8443","_modes":"hosted | onprem | airgapped"}}
+{
+  "mode": "onprem",
+  "control_plane": "http://fleet.pilot.internal:8443",
+  "client": "pilot",
+  "enroll_token_file": "/var/lib/enclave-fleet/enroll-token",
+  "state_dir": "/var/lib/enclave-fleet",
+  "offline_dir": "/var/lib/enclave-fleet/offline",
+  "audit_logs": [
+    "/var/lib/enclave-gateway/audit.jsonl",
+    "/var/lib/enclave/audit.jsonl"
+  ]
+}
+PASS  fleet config generated from client.json
+
+== Local model
+HTTP 200 Hello! How can I assist you?
+PASS  local model answers
+
+== Cloud policy: internal data may not leave the box
+X-Enclave-Backend: local
+X-Enclave-Rerouted: true
+PASS  internal request to a cloud model is kept local
+
+== Enclave Harness CLI -> OS gateway
+gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
+Template not found: default (looked in /var/roothome/default)
+FAIL: harness run exited non-zero
+FAIL  Harness end to end script
+FAIL  gateway audit shows the Harness
+SKIP  anthropic (no key provided)
+SKIP  openai (no key provided)
+
+== Audit
+audit log OK: 2 entries, hash chain intact
+
+== Units
+PASS  no failed units
+
+RESULT: FAIL
