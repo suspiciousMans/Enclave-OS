@@ -18,7 +18,7 @@ Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hos
 PASS  fleet config generated from client.json
 
 == Local model
-HTTP 200 Hello, how can I help you today?
+HTTP 200 Hello, how are you?
 PASS  local model answers
 
 == Model sizing
@@ -63,15 +63,15 @@ PASS  setup wizard is up on first boot
 
 
 == Encrypted backup and restore
-Backup key created (id b7253312ab0f).
+Backup key created (id 55b5f296ddf6).
 
 Recovery code. Write it down and keep it somewhere safe, away from this machine.
 You need it to restore onto a new machine. It is not shown again.
 
 
-backed up 12 files to /var/tmp/bk/enclave-enclave-20261129-192905.ebk
-2026-11-29 19:29  enclave-enclave-20261129-192905.ebk  host=enclave key=b7253312ab0f  0.0 MB
-backup OK: 12 files from enclave, made 2026-11-29T19:29:05Z
+backed up 12 files to /var/tmp/bk/enclave-enclave-20261129-222745.ebk
+2026-11-29 22:27  enclave-enclave-20261129-222745.ebk  host=enclave key=55b5f296ddf6  0.0 MB
+backup OK: 12 files from enclave, made 2026-11-29T22:27:45Z
 PASS  backup verifies
 PASS  backup is encrypted
 PASS  restore dry run lists files
@@ -81,48 +81,19 @@ X-Enclave-Backend: local
 X-Enclave-Rerouted: true
 PASS  internal request to a cloud model is kept local
 
-SKIP  Harness (no binary provided)
+== Enclave Harness CLI -> OS gateway
+gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
+Hello! It's a pleasure to chat with you.
+
+── 0 in · 0 out · 0 tools · 11.0s
+PASS
+PASS  Harness end to end script
+PASS  gateway audit shows the Harness
 SKIP  anthropic (no key provided)
 SKIP  openai (no key provided)
 
 == Audit
-audit log OK: 2 entries, hash chain intact
-
-== Units
-PASS  no failed units
-
-RESULT: PASS
-Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
-
-== After fleet update
-next
-PASS  booted the new image
-apiVersion: org.containers.bootc/v1
-kind: BootcHost
-metadata:
-  name: host
-spec:
-  image:
-    image: /var/lib/enclave-fleet/updates/next.oci.tar
-    transport: oci-archive
-  bootOrder: default
-status:
-  staged: null
-  booted:
-    image:
-      image:
-        image: /var/lib/enclave-fleet/updates/next.oci.tar
-        transport: oci-archive
-      version: null
-      timestamp: 2026-11-29T19:22:35.836949092Z
-      imageDigest: sha256:b3764c35ab8985ae4c65b8b7d07c69dfb949348afccc895e122d89c9053b30e2
-      architecture: amd64
-    cachedUpdate: null
-    incompatible: false
-    pinned: false
-    softRebootCapable: false
-    downloadOnly: false
-PASS  old image kept for rollback
+audit log OK: 3 entries, hash chain intact
 
 == Units
 PASS  no failed units

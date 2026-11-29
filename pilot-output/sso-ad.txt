@@ -1,0 +1,59 @@
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+
+== Join the domain
+wrote /etc/krb5.conf
+wrote /etc/sssd/sssd.conf
+wrote /etc/sudoers.d/50-enclave-sso
+wrote /etc/nsswitch.conf
+wrote /etc/pam.d/system-auth
+wrote /etc/samba/smb.conf
+Created symlink '/etc/systemd/system/multi-user.target.wants/sssd.service' → '/usr/lib/systemd/system/sssd.service'.
+Job for sssd.service failed because the control process exited with error code.
+See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
+sssd not running yet (exit status 1); it starts once the machine has joined the directory
+directory_create_or_exist: mkdir failed on directory /var/lib/samba/private/msg.sock: No such file or directory
+Unable to initialize messaging context!
+domain join failed: exit status 1
+FAIL  joined CORP.EXAMPLE.TEST
+klist: Key table file '/etc/krb5.keytab' not found while starting keytab scan
+FAIL  machine keytab written
+
+== Directory users and groups
+id: 'alice': no such user
+id: 'bob': no such user
+id: 'carol': no such user
+id: 'alice': no such user
+FAIL  alice resolves, in Enclave Users
+id: 'bob': no such user
+FAIL  bob is in Enclave Admins
+
+== Sign-in through PAM (system-auth, the stack enclave-sso writes)
+alice, right password: Password: pam_authenticate for user [alice]: Permission denied
+FAIL  alice signs in with her directory password
+alice, wrong password: Password: pam_authenticate for user [alice]: Permission denied
+PASS  a wrong password is refused
+alice, account: pam_acct_mgmt: User not known to the underlying authentication module
+FAIL  alice (Enclave Users) is allowed on this machine
+carol, account: pam_acct_mgmt: User not known to the underlying authentication module
+FAIL  carol (no Enclave group) is refused
+
+== sudo for directory admins
+sudo: unknown user bob
+sudo: unknown user alice
+sudo: unknown user bob
+FAIL  bob (Enclave Admins) gets sudo
+sudo: unknown user alice
+PASS  alice does not
+
+== Policy check sees directory sign-in
+{"pack":"baseline","passed":2,"total":2}
+computer sign-in: ad corp.example.test
+directory_create_or_exist: mkdir failed on directory /var/lib/samba/private/msg.sock: No such file or directory
+Unable to initialize messaging context!
+failed
+
+RESULT: FAIL
+== SSH sign-in as directory users
+FAIL  alice signs in over SSH: Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+alice@localhost: Permission denied (publickey).
+PASS  carol (not in Enclave Users) is refused
