@@ -12,7 +12,6 @@ Restart=on-failure
 RestartSec=60
 StateDirectory=enclave-fleet
 ProtectHome=yes
-PrivateTmp=yes
 NoNewPrivileges=no
 
 [Install]

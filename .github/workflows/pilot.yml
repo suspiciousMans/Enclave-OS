@@ -142,8 +142,8 @@ jobs:
       - name: Fleet - ship an update to the box and watch it reboot into it
         run: |
           SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"
-          $SCP work/next.oci.tar root@localhost:/var/tmp/next.oci.tar
-          curl -fsS -H "Authorization: Bearer $ADMIN" -d '{"pinned_image":"oci-archive:/var/tmp/next.oci.tar","reboot_policy":"now"}' \
+          $SSH install -d /var/lib/enclave-fleet/updates; $SCP work/next.oci.tar root@localhost:/var/lib/enclave-fleet/updates/next.oci.tar
+          curl -fsS -H "Authorization: Bearer $ADMIN" -d '{"pinned_image":"oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar","reboot_policy":"now"}' \
             "localhost:8443/admin/devices/$DEVICE"
           $SSH systemctl restart enclave-fleet-agent
           for i in $(seq 1 120); do $SSH true 2>/dev/null || { echo "box went down for reboot after $((i*5))s"; break; }; sleep 5; done
@@ -154,7 +154,7 @@ jobs:
           $SSH systemctl restart enclave-fleet-agent; sleep 15
           curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq '.devices[0] | {booted: .last_heartbeat.booted_image, failed: .last_heartbeat.failed_units}' | tee -a "$OUT/fleet-device.json"
           tail -n 3 "$OUT/transcript.txt" | grep -q '^RESULT: PASS'
-          curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq -e '.devices[0].last_heartbeat.booted_image == "oci-archive:/var/tmp/next.oci.tar"'
+          curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq -e '.devices[0].last_heartbeat.booted_image == "oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar"'
 
       - name: Pilot checks result
         if: steps.checks.outcome == 'failure'
