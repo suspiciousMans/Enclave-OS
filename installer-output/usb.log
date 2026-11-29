@@ -1,0 +1,40 @@
+Wiping /dev/loop0
+Wiping device /dev/loop0
+Block setup: direct
+       Size: 21474836480
+     Serial: <unknown>
+      Model: <unknown>
+ Partitions: Discoverable
+Checking that no-one is using this disk right now ... OK
+
+Disk /dev/loop0: 20 GiB, 21474836480 bytes, 41943040 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Script header accepted.
+>>> Script header accepted.
+>>> Created a new GPT disklabel (GUID: B12D181D-A21B-45DC-98A4-1F2ACE6CA7F9).
+/dev/loop0p1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
+/dev/loop0p2: Created a new partition 2 of type 'EFI System' and of size 2 GiB.
+/dev/loop0p3: Created a new partition 3 of type 'Linux root (x86-64)' and of size 18 GiB.
+/dev/loop0p4: Done.
+
+New situation:
+Disklabel type: gpt
+Disk identifier: B12D181D-A21B-45DC-98A4-1F2ACE6CA7F9
+
+Device         Start      End  Sectors Size Type
+/dev/loop0p1    2048     4095     2048   1M BIOS boot
+/dev/loop0p2    4096  4198399  4194304   2G EFI System
+/dev/loop0p3 4198400 41940991 37742592  18G Linux root (x86-64)
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+Creating root filesystem (ext4) on device /dev/loop0p3 (size=19.3 GB)
+> mkfs.ext4 -U 8ddd527e-bd94-41bc-8b6f-4427bec03596 -L root -O verity /dev/loop0p3
+mke2fs 1.47.4 (6-Mar-2025)
+Creating ESP filesystem
+> mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
+error: Installing to disk: Setting up composefs boot: Verifying composefs digest against boot artifact: The UKI '7.3.6-3-cachyos.efi' embedded composefs= digest (sha512:b974545903d9d6c535912a1d4423bb9bbdeb476e349dd0e25a151434a0dedf8657591cc17fd2d11a207ab2553c0912f2ea75be460fa1d639d4d9d57b98ca27e8) doesn't match any of 4 supported xattr filtering mode/EROFS format version combinations. The image may be corrupt, or was built with an incompatible composefs-rs version.

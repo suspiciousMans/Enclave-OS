@@ -1,19 +1,22 @@
-#11 1.626 installing python-pefile...
-#11 1.630 installing systemd-ukify...
-#11 1.632 Optional dependencies for systemd-ukify
-#11 1.632     python-pillow: Show the size of splash image
-#11 1.632     sbsigntools: Sign the embedded kernel [pending]
-#11 1.632 installing sbsigntools...
-#11 1.636 warning: could not isolate the network for "/usr/bin/ldconfig" (Operation not permitted)
-#11 1.836 :: Running post-transaction hooks...
-#11 1.836 (1/1) Arming ConditionNeedsUpdate...
-#11 1.838 could not isolate the network (Operation not permitted)
-#11 1.838 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
-#11 1.841 error: command failed to execute correctly
-#11 DONE 2.1s
+#11 1.803 Optional dependencies for python-cffi
+#11 1.803     python-setuptools: "limited api" version checking in cffi.setuptools_ext
+#11 1.803 installing python-cryptography...
+#11 1.873 installing python-pefile...
+#11 1.881 installing systemd-ukify...
+#11 1.883 Optional dependencies for systemd-ukify
+#11 1.883     python-pillow: Show the size of splash image
+#11 1.883     sbsigntools: Sign the embedded kernel [pending]
+#11 1.883 installing sbsigntools...
+#11 1.890 warning: could not isolate the network for "/usr/bin/ldconfig" (Operation not permitted)
+#11 2.137 :: Running post-transaction hooks...
+#11 2.137 (1/1) Arming ConditionNeedsUpdate...
+#11 2.141 could not isolate the network (Operation not permitted)
+#11 2.141 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
+#11 2.144 error: command failed to execute correctly
+#11 DONE 2.3s
 
 #12 [tools 3/3] RUN --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     mkdir -p /out/sdboot  && sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert       --output /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
-#12 0.141 Signing Unsigned original image
+#12 0.163 Signing Unsigned original image
 #12 DONE 0.2s
 
 #13 [rootfs 2/7] COPY --from=tools /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/
@@ -35,26 +38,23 @@
 #18 DONE 0.0s
 
 #19 [split 1/1] RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel
-#19 DONE 2.2s
+#19 DONE 1.0s
 
-#20 [uki 1/1] RUN --mount=type=bind,from=split,target=/target     --mount=type=bind,from=split,source=/kernel,target=/kernel     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
-#20 0.229 error: Building UKI: Computing composefs digest: Creating new temp composefs repo: No such file or directory (os error 2) at path "/var/tmp/.tmpsiPc4J"
-#20 ERROR: process "/bin/sh -c kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir \"/kernel/$kver\" --       --output \"/out/uki/$kver.efi\" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert \"/out/uki/$kver.efi\"" did not complete successfully: exit code: 1
-------
- > [uki 1/1] RUN --mount=type=bind,from=split,target=/target     --mount=type=bind,from=split,source=/kernel,target=/kernel     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi":
-Building UKI: Computing composefs digest: Creating new temp composefs repo: No such file or directory (os error 2) at path "/var/tmp/.tmpsiPc4J"
-------
-Containerfile:31
---------------------
-  30 |     FROM tools AS uki
-  31 | >>> RUN --mount=type=bind,from=split,target=/target \
-  32 | >>>     --mount=type=bind,from=split,source=/kernel,target=/kernel \
-  33 | >>>     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert \
-  34 | >>>     kver=$(ls /kernel) && mkdir -p /out/uki \
-  35 | >>>  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" -- \
-  36 | >>>       --output "/out/uki/$kver.efi" --signtool sbsign \
-  37 | >>>       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert \
-  38 | >>>  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
-  39 |     
---------------------
-ERROR: failed to build: failed to solve: process "/bin/sh -c kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir \"/kernel/$kver\" --       --output \"/out/uki/$kver.efi\" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert \"/out/uki/$kver.efi\"" did not complete successfully: exit code: 1
+#20 [uki 1/1] RUN --mount=type=cache,id=enclave-seal-tmp,sharing=private,target=/var/tmp --mount=type=bind,from=split,target=/target     --mount=type=bind,from=split,source=/kernel,target=/kernel     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
+#20 114.0 + sbverify --list /kernel/7.3.6-3-cachyos/vmlinuz
+#20 114.0 No signature table present
+#20 114.8 + sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert /tmp/ukiey_1ts29 --output /out/uki/7.3.6-3-cachyos.efi
+#20 115.5 Signing Unsigned original image
+#20 115.7 Wrote signed /out/uki/7.3.6-3-cachyos.efi
+#20 115.9 Signature verification OK
+#20 DONE 116.8s
+
+#21 [stage-4 1/1] COPY --from=uki /out/uki/ /boot/EFI/Linux/
+#21 DONE 0.7s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 20.3s done
+#22 writing image sha256:3fc417255840355630bcdbfa37b98b10b617a6633faaad3934cfd561394e6958 done
+#22 naming to localhost/enclave-os:demo-sealed done
+#22 DONE 20.3s
