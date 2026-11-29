@@ -1,0 +1,15 @@
+[Unit]
+Description=Enclave first-boot setup wizard (port 8090; off once setup is done)
+Documentation=https://github.com/suspiciousMans/enclave-os/blob/main/docs/setup.md
+ConditionPathExists=!/var/lib/enclave/setup.json
+ConditionPathExists=!/var/lib/enclave/lock
+After=network-online.target enclave-hwdetect.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/enclave-setup -listen :8090
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

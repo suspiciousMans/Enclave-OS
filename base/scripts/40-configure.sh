@@ -3,7 +3,7 @@ set -xeuo pipefail
 demo=$1
 systemctl enable systemd-networkd systemd-resolved systemd-timesyncd sshd \
   apparmor auditd cockpit.socket nftables \
-  enclave-hwdetect.service enclave-gateway.service enclave-health.service enclave-fleet-agent.service enclave-installer.service enclave-lockdown.service enclave-backup.timer enclave-policy-check.timer \
+  enclave-hwdetect.service enclave-gateway.service enclave-health.service enclave-fleet-agent.service enclave-installer.service enclave-lockdown.service enclave-setup.service enclave-backup.timer enclave-policy-check.timer \
   podman-auto-update.timer
 systemctl mask systemd-firstboot.service
 # Rootful podman --userns=auto takes agent UIDs from this range. The user must

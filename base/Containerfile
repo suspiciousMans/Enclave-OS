@@ -21,7 +21,8 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-fleetd ./fleetd \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-backup ./enclave-backup \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-sso ./enclave-sso \
- && CGO_ENABLED=0 go build -trimpath -o /out/enclave-policy ./enclave-policy
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-policy ./enclave-policy \
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-setup ./enclave-setup
 
 FROM ${CACHY_IMAGE} AS cachy
 
