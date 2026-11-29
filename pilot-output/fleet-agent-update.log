@@ -1,0 +1,18 @@
+Nov 29 04:23:16 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:23:17 enclave enclave-fleet-agent[898]: 2026/11/29 04:23:17 cycle failed: not enrolled and no enroll token: open /var/lib/enclave-fleet/enroll-token: no such file or directory
+Nov 29 04:24:09 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 04:24:09 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 04:24:09 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:24:09 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:24:10 enclave enclave-fleet-agent[1133]: 2026/11/29 04:24:10 enrolled as dev-87b03e7c443f for client pilot
+Nov 29 04:24:10 enclave enclave-fleet-agent[1133]: 2026/11/29 04:24:10 up to date
+Nov 29 04:25:34 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 04:25:34 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 04:25:34 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:25:34 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:25:35 enclave bootc[1235]: Starting composefs switch operation
+Nov 29 04:25:42 enclave enclave-fleet-agent[1203]: 2026/11/29 04:25:42 cycle failed: bootc switch: exit status 1: error: Switching: Composefs Switching: Checking if image /var/tmp/next.oci.tar is pulled: Getting container info: Opening image oci-archive:/var/tmp/next.oci.tar: failed to invoke method OpenImage: creating temp directory: archive file not found: "/var/tmp/next.oci.tar"
+Nov 29 04:30:42 enclave bootc[1663]: Starting composefs switch operation
+Nov 29 04:30:43 enclave enclave-fleet-agent[1203]: 2026/11/29 04:30:43 cycle failed: bootc switch: exit status 1: error: Switching: Composefs Switching: Checking if image /var/tmp/next.oci.tar is pulled: Getting container info: Opening image oci-archive:/var/tmp/next.oci.tar: failed to invoke method OpenImage: creating temp directory: archive file not found: "/var/tmp/next.oci.tar"
+Nov 29 04:35:43 enclave bootc[2074]: Starting composefs switch operation
+Nov 29 04:35:43 enclave enclave-fleet-agent[1203]: 2026/11/29 04:35:43 cycle failed: bootc switch: exit status 1: error: Switching: Composefs Switching: Checking if image /var/tmp/next.oci.tar is pulled: Getting container info: Opening image oci-archive:/var/tmp/next.oci.tar: failed to invoke method OpenImage: creating temp directory: archive file not found: "/var/tmp/next.oci.tar"

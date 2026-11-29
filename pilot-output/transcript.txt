@@ -17,7 +17,7 @@ Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hos
 PASS  fleet config generated from client.json
 
 == Local model
-HTTP 200 Hello, how may I assist you?
+HTTP 200 Hello! How can I help you today?
 PASS  local model answers
 
 == Cloud policy: internal data may not leave the box
@@ -29,7 +29,7 @@ PASS  internal request to a cloud model is kept local
 gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
 Hello! How can I assist you today?
 
-── 0 in · 0 out · 0 tools · 37.4s
+── 0 in · 0 out · 0 tools · 16.3s
 PASS
 PASS  Harness end to end script
 PASS  gateway audit shows the Harness
@@ -65,8 +65,8 @@ status:
         image: localhost/enclave-os-pilot:1
         transport: registry
       version: null
-      timestamp: 2026-11-29T03:11:57.977566035Z
-      imageDigest: sha256:b9208973e605955da658c585a6fde57bb308fdd2b3174505b588220f0d44af3b
+      timestamp: 2026-11-29T04:07:03.228554151Z
+      imageDigest: sha256:d423b132f62e017c04cba9b0f1eac4e7483fc1be090cdbe2deff18472e85b877
       architecture: amd64
     cachedUpdate: null
     incompatible: false

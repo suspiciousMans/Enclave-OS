@@ -1,8 +1,8 @@
-Nov 29 03:25:47 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 03:25:47 enclave enclave-fleet-agent[897]: 2026/11/29 03:25:47 cycle failed: not enrolled and no enroll token: open /var/lib/enclave-fleet/enroll-token: no such file or directory
-Nov 29 03:27:06 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 03:27:06 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 03:27:06 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 03:27:06 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 03:27:07 enclave enclave-fleet-agent[1137]: 2026/11/29 03:27:07 enrolled as dev-e876d6fd9207 for client pilot
-Nov 29 03:27:07 enclave enclave-fleet-agent[1137]: 2026/11/29 03:27:07 up to date
+Nov 29 04:23:16 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:23:17 enclave enclave-fleet-agent[898]: 2026/11/29 04:23:17 cycle failed: not enrolled and no enroll token: open /var/lib/enclave-fleet/enroll-token: no such file or directory
+Nov 29 04:24:09 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 04:24:09 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 04:24:09 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:24:09 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 04:24:10 enclave enclave-fleet-agent[1133]: 2026/11/29 04:24:10 enrolled as dev-87b03e7c443f for client pilot
+Nov 29 04:24:10 enclave enclave-fleet-agent[1133]: 2026/11/29 04:24:10 up to date
