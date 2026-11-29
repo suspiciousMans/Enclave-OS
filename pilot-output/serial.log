@@ -1,8 +1,8 @@
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-[    0.146464] virt/tdx: TDX not supported by the host platform
+[    0.216767] virt/tdx: TDX not supported by the host platform
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
-]3008;start=3a8a564d035149b082b3a37663477e8f;user=root;hostname=cachyos;machineid=0b886c7b7783477681d5f4e629de9bd4;bootid=1dd3990972534d53a6a593936354f03a;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
+]3008;start=a61741377dc24a50a8208803dd1fac1b;user=root;hostname=cachyos;machineid=89bdb6a0876242f9bdb5bf1c7cd5464c;bootid=13172aa6a7aa4df4b54d6436867564d6;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
 [[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
          Expecting device [0;1;39m/dev/gpt-auto-root[0m...
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
@@ -22,15 +22,15 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
          Starting [0;1;39mdracut cmdline hook[0m...
-         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
          Starting [0;1;39mApply Kernel Variables[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
+         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
          Starting [0;1;39mCreate System Files and Directories[0m...
@@ -46,32 +46,32 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
          Starting [0;1;39mdracut initqueue hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
          Expecting device [0;1;39m/dev/tpm0[0m...
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Stopping [0;1;39mVirtual Console Setup[0m...
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
          Mounting [0;1;39mKernel Configuration File System[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
          Starting [0;1;39mdracut pre-mount hook[0m...
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut pre-mount hook[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
          Starting [0;1;39mFile System Check on /dev/gpt-auto-root[0m...
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/gpt-auto-root[0m.
          Mounting [0;1;39mRoot Partition[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Stopping [0;1;39mVirtual Console Setup[0m...
+         Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mRoot Partition[0m.
          Starting [0;1;39mbootc setup root[0m...
          Starting [0;1;39mValidate File System Mount Constraints of /sysroot[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mbootc setup root[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root File System[0m.
          Starting [0;1;39mMountpoints Configured in the Real Root[0m...
@@ -124,8 +124,8 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
 [0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
 
-]3008;start=7c6c8c4679214e629cad8cd4cc62c715;user=root;hostname=enclave;machineid=928bcbea03ae446b858dd0ba119b5343;bootid=1dd3990972534d53a6a593936354f03a;pid=1;pidfdid=1;comm=systemd;type=boot\[    5.618600] systemd-imds-generator[423]: Failed to open hwdb: No such file or directory
-[    5.855246] (generato[410]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
+]3008;start=c80a82c55ccf4783b34268b9be079dcb;user=root;hostname=enclave;machineid=56141b4854f2421f8457f591139e9deb;bootid=13172aa6a7aa4df4b54d6436867564d6;pid=1;pidfdid=1;comm=systemd;type=boot\[    6.303127] systemd-imds-generator[429]: Failed to open hwdb: No such file or directory
+[    6.582631] (generato[416]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
 [[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
@@ -215,42 +215,42 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mFlush Journal to Persistent Storage[0m...
          Starting [0;1;39mApply Kernel Variables[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
          Starting [0;1;39mUser Database Manager[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
-         Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
 [[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
          Starting [0;1;39mLoad Kernel Module tun[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module tun[0m.
          Starting [0;1;39mNamespace Resource Manager[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
+         Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
 [[0m[0;31m*     [0m] (1 of 5) A start job is running for…arly boot services (5s / no limit)
 M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for…arly boot services (6s / no limit)
 M[K[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
-[K[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[K[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
          Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
          Starting [0;1;39mLoad/Save OS Random Seed[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mFirst Boot Complete[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
          Starting [0;1;39mCreate System Users[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Users[0m.
          Starting [0;1;39mJournal Metrics Report Socket[0m...
          Starting [0;1;39mJournal Log Access Socket[0m...
          Starting [0;1;39mNetwork Name Resolution[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mJournal Log Access Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Set up automount [0;1;39mEFI System Partition Automount[0m.
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
          Starting [0;1;39mNetwork Time Synchronization[0m...
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
 [[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
@@ -271,26 +271,24 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mCreate System Files and Directories[0m...
          Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
          Starting [0;1;39mListen Kernel Core Dump Socket[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSave Transient machine-id to Disk[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSave Transient machine-id to Disk[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
          Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Stopping [0;1;39mVirtual Console Setup[0m...
          Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
+[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
+         Starting [0;1;39mKernel Core Pattern Register[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
          Starting [0;1;39mSecurity Audit Logging Service[0m...
          Starting [0;1;39mRebuild Dynamic Linker Cache[0m...
          Starting [0;1;39mRebuild Journal Catalog[0m...
-[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
-         Starting [0;1;39mKernel Core Pattern Register[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
 [[0;32m  OK  [0m] Started [0;1;39mSecurity Audit Logging Service[0m.
          Starting [0;1;39mLoad Audit Rules[0m...
          Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Journal Catalog[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
@@ -335,11 +333,11 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Finished [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
 [[0;32m  OK  [0m] Started [0;1;39mHome Area Manager[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mHome Area Activation[0m.
+[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mNetfilter Tables[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
          Starting [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
@@ -367,7 +365,7 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Started [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mMulti-User System[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mGraphical Interface[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=60276e5067d341e39cb17a3a0c1fa764;user=root;hostname=enclave;machineid=928bcbea03ae446b858dd0ba119b5343;bootid=1dd3990972534d53a6a593936354f03a;pid=836;pidfdid=12488;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=44fc5a12db9b4f59ab44173faaee484f;type=service\P+q6E616D65\
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=c59dcc08136d420bb13798f8fd31180c;user=root;hostname=enclave;machineid=56141b4854f2421f8457f591139e9deb;bootid=13172aa6a7aa4df4b54d6436867564d6;pid=851;pidfdid=8423;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=c84c056baff24f2786e35d74dd55ae3e;type=service\P+q6E616D65\
 CachyOS 7.3.6-3-cachyos (ttyS0)
 
 Web console: https://localhost:9090/
@@ -395,9 +393,7 @@ enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe
          Stopping [0;1;39mRestore /run/initramfs on shutdown[0m...
          Stopping [0;1;39mEnclave fleet agent (enro…alth, ship audit, apply updates)[0m...
          Stopping [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
-         Stopping [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
-         Stopping [0;1;39mGetty on tty1[0m...
-         Stopping [0;1;39mSerial Getty on ttyS0[0m...
+         Stopping [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...         Stopping [0;1;39mSerial Getty on ttyS0[0m...
          Stopping [0;1;39mOpenSSH Daemon[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mSave Transient machine-id to Disk[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mFirst Boot Complete[0m.
@@ -407,7 +403,7 @@ enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe
 [[0;32m  OK  [0m] Stopped [0;1;39mOpenSSH Daemon[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mGetty on tty1[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mSerial Getty on ttyS0[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[[0;32m  OK  [0m] Stopped [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=c59dcc08136d420bb13798f8fd31180c\[[0;32m  OK  [0m] Stopped [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mUser Manager for UID 0[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mRestore /run/initramfs on shutdown[0m.
@@ -429,8 +425,8 @@ enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe
 [[0;32m  OK  [0m] Stopped [0;1;39mHome Area Activation[0m.
          Stopping [0;1;39mHome Area Manager[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mHome Area Manager[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…c269d58b0d848e0f975f5/userdata/shm[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…74bbafe2fbc3e0ff0014590e674/merged[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…92f0f7f14dd463891d714/userdata/shm[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…19f82a38e92fa986e9c283ae50c/merged[0m.
 [[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/storage/overlay[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
@@ -510,14 +506,14 @@ enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe
 [[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
          Stopping [0;1;39mNetwork Name Resolution[0m...
          Stopping [0;1;39mListen Kernel Core Dump Socket[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Name Resolution[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mListen Kernel Core Dump Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Name Resolution[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mSecurity Audit Logging Service[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mResolve Monitor Varlink Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mResolve Service Varlink Socket[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mProcess Core Dump Socket[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mLoad Kernel Modules[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mSecurity Audit Logging Service[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mComposefs Finalize Staged Deployment[0m.
          Stopping [0;1;39mHold /boot Open for Composefs Finalize Staged Deployment[0m...
@@ -529,8 +525,8 @@ enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe
          Unmounting [0;1;39m/var[0m...
 [[0;32m  OK  [0m] Unmounted [0;1;39m/sysroot[0m.
 [[0;1;31mFAILED[0m] Failed unmounting [0;1;39m/var[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Unmounted [0;1;39mTemporary Directory /tmp[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Unset automount [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mSwaps[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mUnmount All Filesystems[0m.
@@ -546,16 +542,16 @@ enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe
 [[0;32m  OK  [0m] Reached target [0;1;39mLate Shutdown Services[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mSystem Reboot[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Reboot[0m.
-]3008;end=7c6c8c4679214e629cad8cd4cc62c715\[  246.363708] watchdog: watchdog0: watchdog did not stop!
-[  246.524336] (sd-umount)[1483]: Failed to unmount /run/shutdown/mounts/c4d860c3c1f9ff48: Device or resource busy
-[  246.528919] watchdog: watchdog0: watchdog did not stop!
-[  246.558056] systemd-shutdown[1]: Unable to finalize remaining file systems, ignoring.
-[  246.627377] reboot: Restarting system
+]3008;end=c80a82c55ccf4783b34268b9be079dcb\[  265.425258] watchdog: watchdog0: watchdog did not stop!
+[  265.646223] (sd-umount)[1508]: Failed to unmount /run/shutdown/mounts/9f81a8e62212611b: Device or resource busy
+[  265.651923] watchdog: watchdog0: watchdog did not stop!
+[  265.670367] systemd-shutdown[1]: Unable to finalize remaining file systems, ignoring.
+[  265.726843] reboot: Restarting system
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-[    0.391589] virt/tdx: TDX not supported by the host platform
+[    0.356918] virt/tdx: TDX not supported by the host platform
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
-]3008;start=1684c1bd38794b59bd3e4cb6d5a4c465;user=root;hostname=cachyos;machineid=41b41abca14940bf930f1eaef17aea5d;bootid=97027767e76a47b596d08e890b1c8f22;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
+]3008;start=ad3f39f5fbd14cb0b800ce44fd7f8453;user=root;hostname=cachyos;machineid=3c59103129e0410ab8fad460fed31823;bootid=aad938b4f0914543bc399ec7e47a03ce;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
 [[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
          Expecting device [0;1;39m/dev/gpt-auto-root[0m...
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
@@ -575,18 +571,18 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
          Starting [0;1;39mdracut cmdline hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+         Starting [0;1;39mApply Kernel Variables[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
 [[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
-         Starting [0;1;39mApply Kernel Variables[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
          Starting [0;1;39mCreate System Files and Directories[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut cmdline hook[0m.
          Starting [0;1;39mdracut pre-udev hook[0m...
@@ -599,20 +595,22 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
          Starting [0;1;39mdracut initqueue hook[0m...
-         Expecting device [0;1;39m/dev/tpm0[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+         Expecting device [0;1;39m/dev/tpm0[0m...
 [[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
 [[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
-         Mounting [0;1;39mKernel Configuration File System[0m...
-[[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
          Stopping [0;1;39mVirtual Console Setup[0m...
          Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Mounting [0;1;39mKernel Configuration File System[0m...
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
@@ -677,7 +675,7 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
 [0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
 
-]3008;start=b53b9b74539e43969eeae451afd22496;user=root;hostname=enclave;machineid=928bcbea03ae446b858dd0ba119b5343;bootid=97027767e76a47b596d08e890b1c8f22;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
+]3008;start=28b8c84980074a0fa3318d8b9489b09a;user=root;hostname=enclave;machineid=56141b4854f2421f8457f591139e9deb;bootid=aad938b4f0914543bc399ec7e47a03ce;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent[0m.
@@ -749,7 +747,6 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mLoad udev Rules from Credentials[0m...
          Starting [0;1;39mColdplug All udev Devices[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mHuge Pages File System[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mPOSIX Message Queue File System[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
@@ -759,6 +756,7 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Mounted [0;1;39mFUSE Control File System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
          Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
@@ -777,30 +775,30 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mNamespace Resource Manager[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
-[[0m[0;31m*     [0m] (1 of 5) A start job is running for…arly boot services (5s / no limit)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for…arly boot services (6s / no limit)
+[[0m[0;31m*     [0m] (1 of 5) A start job is running for /dev/ttyS0 (6s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for /dev/ttyS0 (6s / 1min 30s)
 M[K[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
-[K[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
-         Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
+[K[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
          Starting [0;1;39mLoad/Save OS Random Seed[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+         Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
          Starting [0;1;39mCreate System Users[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Users[0m.
          Starting [0;1;39mJournal Metrics Report Socket[0m...
          Starting [0;1;39mJournal Log Access Socket[0m...
          Starting [0;1;39mNetwork Name Resolution[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mJournal Log Access Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Set up automount [0;1;39mEFI System Partition Automount[0m.
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
          Starting [0;1;39mNetwork Time Synchronization[0m...
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
 [[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
@@ -818,12 +816,14 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mAutomatic Boot Loader Update[0m...
          Starting [0;1;39mCreate System Files and Directories[0m...
          Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
+         Starting [0;1;39mVirtual Console Setup[0m...
          Starting [0;1;39mListen Kernel Core Dump Socket[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
          Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m...
-         Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Stopping [0;1;39mVirtual Console Setup[0m...
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
@@ -837,9 +837,9 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mLoad Audit Rules[0m...
          Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
-         Mounting [0;1;39mEFI System Partition Automount[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
+         Mounting [0;1;39mEFI System Partition Automount[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
@@ -891,8 +891,8 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mWait for Network to be Online[0m...
          Starting [0;1;39mPermit User Sessions[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
-[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
 [[0;32m  OK  [0m] Started [0;1;39mGetty on tty1[0m.
 [[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS0[0m.
@@ -910,7 +910,7 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Reached target [0;1;39mMulti-User System[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mGraphical Interface[0m.
 [[0;32m  OK  [0m] Started [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=2c93d7418ca0457492ae68b56a9d207b;user=root;hostname=enclave;machineid=928bcbea03ae446b858dd0ba119b5343;bootid=97027767e76a47b596d08e890b1c8f22;pid=833;pidfdid=8374;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=e4da771c7b8040bfbf5d0a7800caf766;type=service\P+q6E616D65\
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=cb878a498e4248698d006520301818a6;user=root;hostname=enclave;machineid=56141b4854f2421f8457f591139e9deb;bootid=aad938b4f0914543bc399ec7e47a03ce;pid=843;pidfdid=12484;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=2ee8e9bab5a74d50aa731e06d6d6c46b;type=service\P+q6E616D65\
 CachyOS 7.3.6-3-cachyos (ttyS0)
 
 Web console: https://localhost:9090/

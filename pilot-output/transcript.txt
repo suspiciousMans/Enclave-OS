@@ -17,7 +17,7 @@ Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hos
 PASS  fleet config generated from client.json
 
 == Local model
-HTTP 200 Hello, how can I assist you today?
+HTTP 200 Hello! How can I assist you today?
 PASS  local model answers
 
 == Cloud policy: internal data may not leave the box
@@ -27,9 +27,9 @@ PASS  internal request to a cloud model is kept local
 
 == Enclave Harness CLI -> OS gateway
 gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
-Hello! What can I assist you with today?
+Hello! How can I assist you today?
 
-── 0 in · 0 out · 0 tools · 37.2s
+── 0 in · 0 out · 0 tools · 36.3s
 PASS
 PASS  Harness end to end script
 PASS  gateway audit shows the Harness
@@ -44,4 +44,38 @@ PASS  no failed units
 
 RESULT: PASS
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
-bash: /tmp/pilot-check.sh: No such file or directory
+
+== After fleet update
+next
+PASS  booted the new image
+apiVersion: org.containers.bootc/v1
+kind: BootcHost
+metadata:
+  name: host
+spec:
+  image:
+    image: /var/lib/enclave-fleet/updates/next.oci.tar
+    transport: oci-archive
+  bootOrder: default
+status:
+  staged: null
+  booted:
+    image:
+      image:
+        image: /var/lib/enclave-fleet/updates/next.oci.tar
+        transport: oci-archive
+      version: null
+      timestamp: 2026-11-29T08:18:07.942719492Z
+      imageDigest: sha256:fbc2664adf5d041fb0994b1cd1037cf0cfd1eec81fb0bc73105b14c23d90b33a
+      architecture: amd64
+    cachedUpdate: null
+    incompatible: false
+    pinned: false
+    softRebootCapable: false
+    downloadOnly: false
+PASS  old image kept for rollback
+
+== Units
+PASS  no failed units
+
+RESULT: PASS
