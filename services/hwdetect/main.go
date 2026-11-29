@@ -115,7 +115,7 @@ func scanPCI(root string) ([]Device, error) {
 func main() {
 	pci := flag.String("pci", "/sys/bus/pci/devices", "PCI sysfs root")
 	out := flag.String("out", "/run/enclave/hardware.env", "env file to write")
-	start := flag.Bool("start", false, "start the matching enclave-llama-<accel>.service")
+	start := flag.Bool("start", false, "(re)start the matching enclave-llama-<accel>.service with the sized model")
 	catalog := flag.String("catalog", "/usr/share/enclave/models.json", "model tiers")
 	modelsDir := flag.String("models", "/var/lib/enclave/models", "model files")
 	meminfo := flag.String("meminfo", "/proc/meminfo", "meminfo file")
@@ -176,7 +176,7 @@ func main() {
 	fmt.Println(r.Summary)
 	if *start {
 		unit := "enclave-llama-" + r.Accel + ".service"
-		if b, err := exec.Command("systemctl", "start", "--no-block", unit).CombinedOutput(); err != nil {
+		if b, err := exec.Command("systemctl", "restart", "--no-block", unit).CombinedOutput(); err != nil {
 			log.Fatalf("start %s: %v: %s", unit, err, b)
 		}
 	}
