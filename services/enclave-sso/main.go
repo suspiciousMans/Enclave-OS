@@ -68,10 +68,13 @@ func apply(c sso.Config, root string) {
 		fmt.Println("wrote", p)
 	}
 	if root == "/" && len(files) > 0 {
-		if err := run("systemctl", "enable", "--now", "sssd.service"); err != nil {
-			log.Fatalf("start sssd: %v", err)
+		// Before a domain join sssd can't start yet; join-ad restarts it after.
+		if err := run("systemctl", "enable", "sssd.service"); err != nil {
+			log.Printf("enable sssd: %v", err)
 		}
-		run("systemctl", "restart", "sssd.service")
+		if err := run("systemctl", "restart", "sssd.service"); err != nil {
+			log.Printf("sssd not running yet (%v); it starts once the machine has joined the directory", err)
+		}
 	}
 }
 
@@ -93,22 +96,25 @@ func main() {
 			log.Fatal("usage: enclave-sso join-ad USER  (password on stdin)")
 		}
 		pw, _ := bufio.NewReader(os.Stdin).ReadString('\n')
-		args := []string{"join", "--domain", c.Login.Domain, "--login-user", user, "--stdin-password", "--show-details"}
+		apply(c, *root) // smb.conf and krb5.conf first; net reads them
+		args := []string{"ads", "join", "-U", user}
 		if c.Login.OU != "" {
-			args = append(args, "--domain-ou", c.Login.OU)
+			args = append(args, "createcomputer="+c.Login.OU)
 		}
-		cmd := exec.Command("adcli", args...)
-		cmd.Stdin, cmd.Stdout, cmd.Stderr = strings.NewReader(strings.TrimRight(pw, "\r\n")), os.Stdout, os.Stderr
+		cmd := exec.Command("net", args...)
+		// net takes the password from $PASSWD, so it never shows in the process list.
+		cmd.Env = append(os.Environ(), "PASSWD="+strings.TrimRight(pw, "\r\n"))
+		cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 		if err := cmd.Run(); err != nil {
 			log.Fatalf("domain join failed: %v", err)
 		}
-		apply(c, *root)
+		run("systemctl", "restart", "sssd.service")
 		fmt.Printf("joined %s; directory users can now sign in\n", c.Login.Domain)
 	case "status":
 		if c.Login != nil {
 			fmt.Printf("computer sign-in: %s %s\n", c.Login.Provider, c.Login.Domain)
 			if c.Login.Provider == "ad" {
-				run("adcli", "testjoin", "--domain", c.Login.Domain)
+				run("net", "ads", "testjoin")
 			}
 			run("systemctl", "is-active", "sssd.service")
 		} else {

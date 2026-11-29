@@ -1,6 +1,6 @@
 // Package sso sets up staff sign-in on an Enclave box from
 // /etc/enclave/sso.json: computer login against Active Directory (sssd +
-// adcli) or Google Workspace (Secure LDAP via sssd), and single sign-on for
+// Samba's net ads join) or Google Workspace (Secure LDAP via sssd), and single sign-on for
 // the web pieces (gateway, fleet dashboard) via OIDC.
 package sso
 
@@ -23,6 +23,7 @@ type Login struct {
 	Provider      string   `json:"provider"` // "ad" | "google-ldap" | "local"
 	Domain        string   `json:"domain"`   // AD: corp.acme.com; Google: acme.com
 	OU            string   `json:"ou,omitempty"`
+	Workgroup     string   `json:"workgroup,omitempty"`      // AD NetBIOS name if it isn't the first part of the domain
 	AllowedGroups []string `json:"allowed_groups,omitempty"` // who may sign in; empty = everyone in the domain
 	AdminGroups   []string `json:"admin_groups,omitempty"`   // get sudo
 	// Google Secure LDAP: the client certificate from the Admin console.
@@ -75,7 +76,12 @@ func (l *Login) Render() (map[string]string, error) {
 	fmt.Fprintf(&b, "# Written by enclave-sso from /etc/enclave/sso.json. Don't edit; change sso.json and run enclave-sso apply.\n[sssd]\nservices = nss, pam\ndomains = %s\n\n[domain/%s]\n", dom, dom)
 	switch l.Provider {
 	case "ad":
-		fmt.Fprintf(&b, "id_provider = ad\nauth_provider = ad\nchpass_provider = ad\nad_domain = %s\nkrb5_realm = %s\nrealmd_tags = manages-system joined-with-adcli\ncache_credentials = true\nkrb5_store_password_if_offline = true\nldap_id_mapping = true\nuse_fully_qualified_names = false\n", dom, strings.ToUpper(dom))
+		fmt.Fprintf(&b, "id_provider = ad\nauth_provider = ad\nchpass_provider = ad\nad_domain = %s\nkrb5_realm = %s\ncache_credentials = true\nkrb5_store_password_if_offline = true\nldap_id_mapping = true\nuse_fully_qualified_names = false\n", dom, strings.ToUpper(dom))
+		workgroup := strings.ToUpper(strings.SplitN(dom, ".", 2)[0])
+		if l.Workgroup != "" {
+			workgroup = strings.ToUpper(l.Workgroup)
+		}
+		files["/etc/samba/smb.conf"] = fmt.Sprintf("# Written by enclave-sso, for joining the domain (net ads join). sssd does the sign-in.\n[global]\n  workgroup = %s\n  realm = %s\n  security = ads\n  kerberos method = secrets and keytab\n  client signing = yes\n  client use spnego = yes\n", workgroup, strings.ToUpper(dom))
 		files["/etc/krb5.conf"] = fmt.Sprintf("[libdefaults]\n  default_realm = %s\n  dns_lookup_realm = false\n  dns_lookup_kdc = true\n  rdns = false\n  udp_preference_limit = 0\n", strings.ToUpper(dom))
 	case "google-ldap":
 		fmt.Fprintf(&b, "id_provider = ldap\nauth_provider = ldap\nldap_uri = ldaps://ldap.google.com:636\nldap_search_base = %s\nldap_tls_cert = %s\nldap_tls_key = %s\nldap_tls_reqcert = demand\nldap_user_uuid = entryUUID\nldap_groups_use_matching_rule_in_chain = true\nldap_initgroups_use_matching_rule_in_chain = true\nenumerate = false\ncache_credentials = true\nuse_fully_qualified_names = false\n", dn(dom), l.CertFile, l.KeyFile)

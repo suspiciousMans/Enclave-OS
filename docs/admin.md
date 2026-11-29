@@ -19,7 +19,7 @@ during setup only.
 
 ## Staff sign-in (`enclave-sso`, `/etc/enclave/sso.json`)
 
-- Computer sign-in (console, desktop, Cockpit): Active Directory via sssd + adcli (`enclave-sso join-ad USER`, password on stdin),
+- Computer sign-in (console, desktop, Cockpit): Active Directory via sssd + Samba (net ads join) (`enclave-sso join-ad USER`, password on stdin),
   or Google Workspace via Secure LDAP (needs the client certificate from the Admin console). Local accounts keep working.
   `allowed_groups` limits who may sign in; `admin_groups` get sudo.
 - Web sign-in (OIDC: Google, Microsoft Entra ID, or any OIDC provider): the fleet dashboard (`enclave-fleetd -sso sso.json`)

@@ -15,7 +15,7 @@ pkgs=(
   cockpit cockpit-podman cockpit-storaged
   apparmor audit usbguard nftables wireguard-tools
   tpm2-tools tpm2-tss sbctl cryptsetup
-  sssd adcli krb5
+  sssd samba krb5
   chwd
 )
 if [[ $compute == full ]]; then

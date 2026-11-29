@@ -17,6 +17,9 @@ func TestRenderAD(t *testing.T) {
 			t.Errorf("sssd.conf missing %q:\n%s", want, s)
 		}
 	}
+	if !strings.Contains(f["/etc/samba/smb.conf"], "workgroup = CORP") || !strings.Contains(f["/etc/samba/smb.conf"], "realm = CORP.ACME.COM") {
+		t.Error("smb.conf")
+	}
 	if !strings.Contains(f["/etc/sudoers.d/50-enclave-sso"], `%Enclave\ Admins ALL=(ALL:ALL) ALL`) {
 		t.Error("sudoers")
 	}
