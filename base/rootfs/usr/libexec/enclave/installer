@@ -31,10 +31,9 @@ sleep 15
 
 args=(--composefs-backend --filesystem ext4 --wipe --bootloader systemd)
 [[ -n $imgref ]] && args+=(--target-imgref "$imgref")
-[[ -s $payload/authorized_keys ]] && args+=(--root-ssh-authorized-keys /payload/authorized_keys)
-podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t \
-  -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$payload:/payload:ro" \
-  "oci-archive:$payload/image.oci.tar" bootc install to-disk "${args[@]}" "$target" 2>&1 | tee /dev/console
+[[ -s $payload/authorized_keys ]] && args+=(--root-ssh-authorized-keys "$payload/authorized_keys")
+# Straight from the archive onto the target: nothing is unpacked on the USB.
+bootc install to-disk --source-imgref "oci-archive:$payload/image.oci.tar" "${args[@]}" "$target" 2>&1 | tee /dev/console
 say "done; ${after}ing"
 sync
 systemctl "$after"
