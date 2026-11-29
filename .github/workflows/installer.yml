@@ -84,16 +84,16 @@ jobs:
         run: |
           cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars.fd
           truncate -s 24G work/target.img
-          # The machine's TPM: its state lives in work/tpm across both boots.
-          mkdir -p work/tpm
-          swtpm socket --tpmstate dir=work/tpm --ctrl type=unixio,path=work/tpm/sock --tpm2 --daemon
+          # The machine's TPM: its state lives in /tmp/enclave-tpm across both boots (swtpm's AppArmor profile allows /tmp, not /mnt).
+          mkdir -p /tmp/enclave-tpm
+          swtpm socket --tpmstate dir=/tmp/enclave-tpm --ctrl type=unixio,path=/tmp/enclave-tpm/sock --tpm2 --daemon
           sudo timeout 45m qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
             -global driver=cfi.pflash01,property=secure,value=on \
             -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
             -drive if=pflash,format=raw,file=work/vars.fd \
             -device qemu-xhci -drive if=none,id=usb,format=raw,file=work/usb.img -device usb-storage,drive=usb,removable=on \
             -drive file=work/target.img,format=raw,if=virtio \
-            -chardev socket,id=chrtpm,path=work/tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
+            -chardev socket,id=chrtpm,path=/tmp/enclave-tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
             -netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
             -display none -serial file:"$OUT/usb-serial.log" || echo "qemu exit $?"
           grep -aE 'enclave-installer|Secure Boot|Enrolling|enroll|LUKS|TPM' "$OUT/usb-serial.log" | tail -n 30
@@ -102,13 +102,13 @@ jobs:
       - name: Boot the installed disk with Secure Boot enforcing
         run: |
           # swtpm exits when QEMU disconnects; start it again on the same state.
-          pgrep -f "swtpm socket --tpmstate dir=work/tpm" >/dev/null || swtpm socket --tpmstate dir=work/tpm --ctrl type=unixio,path=work/tpm/sock --tpm2 --daemon
+          pgrep -f "swtpm socket --tpmstate dir=/tmp/enclave-tpm" >/dev/null || swtpm socket --tpmstate dir=/tmp/enclave-tpm --ctrl type=unixio,path=/tmp/enclave-tpm/sock --tpm2 --daemon
           sudo qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
             -global driver=cfi.pflash01,property=secure,value=on \
             -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
             -drive if=pflash,format=raw,file=work/vars.fd \
             -drive file=work/target.img,format=raw,if=virtio \
-            -chardev socket,id=chrtpm,path=work/tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
+            -chardev socket,id=chrtpm,path=/tmp/enclave-tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
             -netdev user,id=n0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=n0 \
             -display none -serial file:"$OUT/target-serial.log" -daemonize
           SSH="ssh -i work/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 root@localhost"
