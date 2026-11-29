@@ -16,7 +16,7 @@ if [[ $phase == boot ]]; then
   cat /etc/enclave/fleet.json
   check "fleet config generated from client.json" '[[ $(jq -r .control_plane /etc/enclave/fleet.json) == http://fleet.pilot.internal:8443 ]]'
   step "Local model"
-  systemctl restart enclave-hwdetect.service
+  systemctl restart enclave-hwdetect.service; sleep 10
   for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1 && break; sleep 5; done
   code=$(ask local/default internal "Say hello in five words."); echo "HTTP $code $(jq -r '.choices[0].message.content' /tmp/b 2>/dev/null)"
   check "local model answers" '[[ $code == 200 ]]'

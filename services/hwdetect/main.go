@@ -168,6 +168,8 @@ func main() {
 	if llama == "" {
 		llama = "LLAMA_ARG_MODEL=/models/default.gguf\nLLAMA_ARG_CTX_SIZE=8192\n"
 	}
+	old, _ := os.ReadFile(*llamaEnv)
+	changed := string(old) != llama
 	{
 		if err := os.WriteFile(*llamaEnv, []byte(llama), 0o644); err != nil {
 			log.Fatal(err)
@@ -176,7 +178,7 @@ func main() {
 	fmt.Println(r.Summary)
 	if *start {
 		unit := "enclave-llama-" + r.Accel + ".service"
-		if b, err := exec.Command("systemctl", "restart", "--no-block", unit).CombinedOutput(); err != nil {
+		if b, err := exec.Command("systemctl", map[bool]string{true: "restart", false: "start"}[changed], "--no-block", unit).CombinedOutput(); err != nil {
 			log.Fatalf("start %s: %v: %s", unit, err, b)
 		}
 	}
