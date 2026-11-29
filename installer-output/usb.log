@@ -1,17 +1,17 @@
 Calling ioctl() to re-read partition table.
 Syncing disks.
 Creating root filesystem (ext4) on device /dev/loop0p3 (size=19.3 GB)
-> mkfs.ext4 -U f251349b-1da7-4951-bbca-ecfc55d6ad2e -L root -O verity /dev/loop0p3
+> mkfs.ext4 -U 0140b89a-9c66-43ca-96c1-36b91b0b8c74 -L root -O verity /dev/loop0p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
 > mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
-Wrote Secure Boot key: /tmp/.tmprbn5qV/boot/loader/keys/auto/KEK.auth
-Wrote Secure Boot key: /tmp/.tmprbn5qV/boot/loader/keys/auto/PK.auth
-Wrote Secure Boot key: /tmp/.tmprbn5qV/boot/loader/keys/auto/db.auth
+Wrote Secure Boot key: /tmp/.tmpZn3cpB/boot/loader/keys/auto/KEK.auth
+Wrote Secure Boot key: /tmp/.tmpZn3cpB/boot/loader/keys/auto/PK.auth
+Wrote Secure Boot key: /tmp/.tmpZn3cpB/boot/loader/keys/auto/db.auth
 Trimming root
-.: 10.5 GiB (11227897856 bytes) trimmed
+.: 10 GiB (10724663296 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
@@ -19,17 +19,17 @@ Warning: The kernel is still using the old partition table.
 The new table will be used at the next reboot or after you
 run partprobe(8) or kpartx(8)
 The operation has completed successfully.
-total 4020412
--rw-r--r-- 1 root root        102 Nov 29 06:06 authorized_keys
--rw-r--r-- 1 root root 4116871680 Nov 29 06:03 image.oci.tar
--rw-r--r-- 1 root root        109 Nov 29 06:06 install.json
-drwx------ 2 root root      16384 Nov 29 06:05 lost+found
-Disk work/usb.img: 52080640 sectors, 24.8 GiB
+total 4157896
+-rw-r--r-- 1 root root        102 Nov 29 22:27 authorized_keys
+-rw-r--r-- 1 root root 4257654272 Nov 29 22:25 image.oci.tar
+-rw-r--r-- 1 root root        130 Nov 29 22:27 install.json
+drwx------ 2 root root      16384 Nov 29 22:27 lost+found
+Disk work/usb.img: 52355072 sectors, 25.0 GiB
 Sector size (logical): 512 bytes
-Disk identifier (GUID): F1687C5B-89F0-4743-B88F-E8664E49908E
+Disk identifier (GUID): 8FC244BF-1A78-40C2-B74E-872BA15044C5
 Partition table holds up to 128 entries
 Main partition table begins at sector 2 and ends at sector 33
-First usable sector is 2048, last usable sector is 52078592
+First usable sector is 2048, last usable sector is 52353024
 Partitions will be aligned on 2048-sector boundaries
 Total free space is 0 sectors (0 bytes)
 
@@ -37,4 +37,4 @@ Number  Start (sector)    End (sector)  Size       Code  Name
    1            2048            4095   1024.0 KiB  EF02  BIOS-BOOT
    2            4096         4198399   2.0 GiB     EF00  EFI-SYSTEM
    3         4198400        41940991   18.0 GiB    8304  root
-   4        41940992        52078592   4.8 GiB     8300  ENCLAVE-PAYLOAD
+   4        41940992        52353024   5.0 GiB     8300  ENCLAVE-PAYLOAD
