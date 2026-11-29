@@ -7,10 +7,12 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -18,6 +20,7 @@ import (
 	"strings"
 
 	"github.com/suspiciousMans/enclave-os/services/audit"
+	"github.com/suspiciousMans/enclave-os/services/oidc"
 )
 
 const maxBody = 32 << 20
@@ -26,6 +29,7 @@ type Server struct {
 	cfg   *Config
 	audit *audit.Log
 	keys  map[string]string
+	sso   *oidc.Provider
 }
 
 func NewServer(cfg *Config, a *audit.Log) (*Server, error) {
@@ -40,6 +44,13 @@ func NewServer(cfg *Config, a *audit.Log) (*Server, error) {
 			continue
 		}
 		s.keys[name] = strings.TrimSpace(string(k))
+	}
+	if cfg.Auth != nil {
+		p, err := oidc.New(cfg.Auth.OIDC)
+		if err != nil {
+			return nil, fmt.Errorf("auth: %w", err)
+		}
+		s.sso = p
 	}
 	return s, nil
 }
@@ -71,9 +82,19 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		agent = "anonymous"
 	}
 	class := r.Header.Get("X-Enclave-Data-Class")
+	user, err := s.user(r)
+	if err != nil {
+		s.audit.Append("agent:"+agent, "auth.deny", map[string]any{"path": r.URL.Path, "model": model, "reason": err.Error(), "remote": r.RemoteAddr})
+		w.Header().Set("WWW-Authenticate", `Bearer realm="enclave"`)
+		writeErr(w, http.StatusUnauthorized, err.Error())
+		return
+	}
 	d := s.cfg.Decide(model, class)
 
 	entry := map[string]any{"path": r.URL.Path, "model": model, "data_class": class, "backend": d.BackendName, "rerouted": d.Rerouted}
+	if user != "" {
+		entry["user"] = user
+	}
 	if d.Denied != "" {
 		entry["denied"] = d.Denied
 		s.audit.Append("agent:"+agent, "model.deny", entry)
@@ -113,6 +134,32 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	proxy.ServeHTTP(w, r)
 }
 
+// user returns the signed-in person, if any, and refuses requests that
+// must sign in but didn't.
+func (s *Server) user(r *http.Request) (string, error) {
+	if s.sso == nil {
+		return "", nil
+	}
+	tok, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+	if ok && strings.Count(tok, ".") == 2 {
+		c, err := s.sso.Verify(r.Context(), strings.TrimSpace(tok), "")
+		if err != nil {
+			return "", fmt.Errorf("sign-in refused: %v", err)
+		}
+		return c.User(), nil
+	}
+	switch s.cfg.Auth.Require {
+	case "all":
+		return "", errors.New("sign in required")
+	case "remote":
+		host, _, _ := net.SplitHostPort(r.RemoteAddr)
+		if ip := net.ParseIP(host); ip == nil || !ip.IsLoopback() {
+			return "", errors.New("sign in required for requests from other machines")
+		}
+	}
+	return "", nil
+}
+
 func writeErr(w http.ResponseWriter, code int, msg string) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(code)
@@ -139,7 +186,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	s, _ := NewServer(cfg, a)
+	s, err := NewServer(cfg, a)
+	if err != nil {
+		log.Fatal(err)
+	}
 	log.Printf("enclave-gateway listening on %s", cfg.Listen)
 	log.Fatal(http.ListenAndServe(cfg.Listen, s))
 }
