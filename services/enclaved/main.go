@@ -6,10 +6,12 @@ package main
 import (
 	"flag"
 	"fmt"
+	"github.com/suspiciousMans/enclave-os/services/policy"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -20,6 +22,7 @@ func main() {
 	dir := flag.String("agents", "/etc/enclave/agents", "agent manifest directory")
 	auditPath := flag.String("audit", "/var/lib/enclave/audit.jsonl", "audit log")
 	dry := flag.Bool("dry-run", false, "print commands instead of running")
+	policyRoot := flag.String("policy-root", "/", "root holding etc/enclave/policy.json")
 	flag.Usage = func() {
 		fmt.Fprintln(os.Stderr, "usage: enclaved [flags] validate | list | run <agent>")
 		flag.PrintDefaults()
@@ -28,6 +31,9 @@ func main() {
 
 	manifests, err := loadAll(*dir)
 	if err != nil {
+		log.Fatal(err)
+	}
+	if err := enforce(manifests, policy.Current(*policyRoot)); err != nil {
 		log.Fatal(err)
 	}
 	switch flag.Arg(0) {
@@ -86,4 +92,20 @@ func loadAll(dir string) (map[string]*Manifest, error) {
 		out[m.Name] = m
 	}
 	return out, nil
+}
+
+// enforce applies the machine's policy pack to agent manifests.
+func enforce(ms map[string]*Manifest, p *policy.Pack) error {
+	if p == nil {
+		return nil
+	}
+	for _, m := range ms {
+		if p.Agents.Isolation == "gvisor" && m.Isolation != "gvisor" {
+			return fmt.Errorf("%s: policy pack %s requires gVisor isolation (manifest says %q)", m.Name, p.Name, m.Isolation)
+		}
+		if m.DataClass != "local-only" && !slices.Contains(p.Gateway.CloudAllowedFor, m.DataClass) {
+			log.Printf("%s: data_class %s may not use cloud models under policy pack %s; its calls stay local", m.Name, m.DataClass, p.Name)
+		}
+	}
+	return nil
 }

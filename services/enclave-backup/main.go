@@ -97,7 +97,11 @@ func header() backup.Header {
 	}
 	if b, err := exec.Command("bootc", "status", "--format=json").Output(); err == nil {
 		var st struct {
-			Status struct{ Booted struct{ Image struct{ Image struct{ Image string } } } }
+			Status struct {
+				Booted struct {
+					Image struct{ Image struct{ Image string } }
+				}
+			}
 		}
 		json.Unmarshal(b, &st)
 		h.Image = st.Status.Booted.Image.Image.Image
@@ -180,7 +184,9 @@ func prune(dir string, keep int) {
 type device struct{ DeviceID, Secret string }
 
 func fleet() (string, device, error) {
-	var cfg struct{ ControlPlane string `json:"control_plane"` }
+	var cfg struct {
+		ControlPlane string `json:"control_plane"`
+	}
 	var d device
 	b, err := os.ReadFile("/etc/enclave/fleet.json")
 	if err != nil {

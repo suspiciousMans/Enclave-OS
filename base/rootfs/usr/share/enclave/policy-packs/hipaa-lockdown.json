@@ -1,0 +1,10 @@
+{
+  "name": "hipaa-lockdown",
+  "title": "HIPAA-style lockdown",
+  "description": "For practices handling patient records. Nothing goes to cloud models. USB drives are blocked, screens lock after 10 minutes, idle shells log out, every agent runs in gVisor, staff sign in with the company directory, backups are encrypted and checked daily, and the audit log is copied off the box. The machine locks itself after 30 days without contact.",
+  "disclaimer": "This pack covers technical safeguards on this machine only. It does not make an organisation HIPAA compliant; policies, training, agreements and risk analysis are still the organisation's job.",
+  "gateway": { "cloud_allowed_for": [], "default_data_class": "local-only", "require_sign_in": "all" },
+  "device": { "usb_storage": "block", "ssh": "keys-only", "screen_lock_minutes": 10, "idle_logout_minutes": 15, "offline_lock_days": 30 },
+  "agents": { "isolation": "gvisor" },
+  "require": { "tpm": true, "secure_boot": true, "disk_encryption": true, "backup": true, "directory_login": true, "fleet": true }
+}

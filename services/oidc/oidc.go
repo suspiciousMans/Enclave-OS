@@ -81,7 +81,7 @@ type Claims struct {
 	Nonce         string   `json:"nonce,omitempty"`
 	Email         string   `json:"email"`
 	EmailVerified *bool    `json:"email_verified,omitempty"`
-	HostedDomain  string   `json:"hd,omitempty"`  // Google Workspace domain
+	HostedDomain  string   `json:"hd,omitempty"` // Google Workspace domain
 	PreferredName string   `json:"preferred_username,omitempty"`
 	Name          string   `json:"name,omitempty"`
 	TenantID      string   `json:"tid,omitempty"`
@@ -180,7 +180,9 @@ func (p *Provider) metadata(ctx context.Context) (*metadata, error) {
 	return m, nil
 }
 
-func b64(s string) ([]byte, error) { return base64.RawURLEncoding.DecodeString(strings.TrimRight(s, "=")) }
+func b64(s string) ([]byte, error) {
+	return base64.RawURLEncoding.DecodeString(strings.TrimRight(s, "="))
+}
 
 func (p *Provider) key(ctx context.Context, kid string) (crypto.PublicKey, error) {
 	p.mu.Lock()
