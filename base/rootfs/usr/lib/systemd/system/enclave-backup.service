@@ -1,0 +1,12 @@
+[Unit]
+Description=Enclave encrypted backup
+Documentation=https://github.com/suspiciousMans/enclave-os/blob/main/docs/backup.md
+ConditionPathExists=/etc/credstore.encrypted/enclave.backup-key
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/enclave-backup create
+Nice=10
+IOSchedulingClass=idle

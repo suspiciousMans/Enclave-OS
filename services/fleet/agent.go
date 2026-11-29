@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 )
@@ -24,6 +25,15 @@ type AgentConfig struct {
 	OfflineDir      string   `json:"offline_dir"` // airgapped: desired.json (+ image archive) dropped here
 	AuditLogs       []string `json:"audit_logs"`
 	Client          string   `json:"client"`
+	// Health probes (defaults: gateway :8088, llama.cpp :8081).
+	GatewayHealth string `json:"gateway_health,omitempty"`
+	ModelHealth   string `json:"model_health,omitempty"`
+	// OfflineLockDays locks the box when it can't reach the control plane
+	// for this many days (0 = never). It unlocks on the next contact.
+	OfflineLockDays int    `json:"offline_lock_days,omitempty"`
+	Lockdown        string `json:"lockdown,omitempty"` // lock/unlock/wipe helper
+	Root            string `json:"-"`                  // tests: fake filesystem root
+	DiskPath        string `json:"-"`
 }
 
 // Runner runs system commands; tests swap in a fake.
@@ -53,7 +63,11 @@ type creds struct {
 }
 
 type agentState struct {
-	Shipped map[string]uint64 `json:"shipped"` // audit log path -> last seq shipped
+	Shipped     map[string]uint64 `json:"shipped"` // audit log path -> last seq shipped
+	Done        []string          `json:"done_commands,omitempty"`
+	Acks        []CommandResult   `json:"pending_acks,omitempty"`
+	LastContact time.Time         `json:"last_contact,omitempty"`
+	OfflineLock bool              `json:"offline_lock,omitempty"` // we locked it for being offline
 }
 
 func (a *Agent) path(n string) string { return filepath.Join(a.Cfg.StateDir, n) }
@@ -178,6 +192,15 @@ func (a *Agent) Collect() Heartbeat {
 		out, _ := a.Run.Run("systemctl", "is-active", u)
 		hb.Services[u] = strings.TrimSpace(string(out))
 	}
+	hb.Health = a.collectHealth()
+	root := a.Cfg.Root
+	if root == "" {
+		root = "/"
+	}
+	if b, err := os.ReadFile(filepath.Join(root, "var/lib/enclave/lock")); err == nil {
+		hb.Locked = true
+		hb.LockReason, _, _ = strings.Cut(strings.TrimSpace(string(b)), "\n")
+	}
 	return hb
 }
 
@@ -213,11 +236,7 @@ func (a *Agent) Apply(hb Heartbeat, want Desired) (string, error) {
 
 // shipAudit sends audit entries newer than the last shipped seq.
 func (a *Agent) shipAudit(c *creds) error {
-	var st agentState
-	a.loadJSON("state.json", &st)
-	if st.Shipped == nil {
-		st.Shipped = map[string]uint64{}
-	}
+	st := a.state()
 	for _, p := range a.Cfg.AuditLogs {
 		f, err := os.Open(p)
 		if err != nil {
@@ -248,6 +267,96 @@ func (a *Agent) shipAudit(c *creds) error {
 	return a.saveJSON("state.json", st)
 }
 
+func (a *Agent) state() agentState {
+	var st agentState
+	a.loadJSON("state.json", &st)
+	if st.Shipped == nil {
+		st.Shipped = map[string]uint64{}
+	}
+	return st
+}
+
+func (a *Agent) lockdown(args ...string) error {
+	tool := a.Cfg.Lockdown
+	if tool == "" {
+		tool = "/usr/libexec/enclave/lockdown"
+	}
+	out, err := a.Run.Run(tool, args...)
+	if err != nil {
+		return fmt.Errorf("%v: %s", err, bytes.TrimSpace(out))
+	}
+	return nil
+}
+
+// runCommands runs commands not seen before and queues their results. A wipe
+// reports first (the box can't report afterwards), then runs.
+func (a *Agent) runCommands(c *creds, hb Heartbeat, cmds []Command) {
+	for _, cmd := range cmds {
+		st := a.state()
+		if slices.Contains(st.Done, cmd.ID) {
+			continue
+		}
+		res := CommandResult{ID: cmd.ID, Action: cmd.Action, OK: true, Time: a.Now().UTC()}
+		var err error
+		switch cmd.Action {
+		case ActionLock:
+			msg := cmd.Message
+			if msg == "" {
+				msg = "This machine was locked by your administrator."
+			}
+			err = a.lockdown("lock", msg)
+			st.OfflineLock = false
+		case ActionUnlock:
+			err = a.lockdown("unlock")
+			st.OfflineLock = false
+		case ActionWipe:
+			res.Detail = "wipe started"
+			st.Done = append(st.Done, cmd.ID)
+			a.saveJSON("state.json", st)
+			hb.Acks = []CommandResult{res}
+			body, _ := json.Marshal(hb)
+			if err := a.post("/v1/heartbeat", c, bytes.NewReader(body), nil); err != nil {
+				a.Log("wipe: could not report before wiping: %v", err)
+			}
+			a.Log("wiping this machine (command %s)", cmd.ID)
+			if err := a.lockdown("wipe"); err != nil {
+				a.Log("wipe failed: %v", err)
+			}
+			continue
+		default:
+			err = fmt.Errorf("unknown action %q", cmd.Action)
+		}
+		if err != nil {
+			res.OK, res.Detail = false, err.Error()
+		}
+		a.Log("command %s %s: ok=%v %s", cmd.ID, cmd.Action, res.OK, res.Detail)
+		st.Done = append(st.Done, cmd.ID)
+		if len(st.Done) > 100 {
+			st.Done = st.Done[len(st.Done)-100:]
+		}
+		st.Acks = append(st.Acks, res)
+		a.saveJSON("state.json", st)
+	}
+}
+
+// offlineCheck locks the box after OfflineLockDays without contact.
+func (a *Agent) offlineCheck(hb Heartbeat) {
+	st := a.state()
+	if a.Cfg.OfflineLockDays <= 0 || st.LastContact.IsZero() || hb.Locked {
+		return
+	}
+	if off := a.Now().Sub(st.LastContact); off > time.Duration(a.Cfg.OfflineLockDays)*24*time.Hour {
+		msg := fmt.Sprintf("Locked: no contact with the control plane for %d days. Connect it to the network or call your administrator.", int(off.Hours()/24))
+		if err := a.lockdown("lock", msg); err != nil {
+			a.Log("offline lock: %v", err)
+			return
+		}
+		st.OfflineLock = true
+		a.saveJSON("state.json", st)
+		a.Log("locked: offline for %s", off.Round(time.Hour))
+	}
+}
+
 // Once runs one heartbeat → desired → apply cycle.
 func (a *Agent) Once() (string, error) {
 	hb := a.Collect()
@@ -264,15 +373,32 @@ func (a *Agent) Once() (string, error) {
 	}
 	c, err := a.enroll()
 	if err != nil {
+		a.offlineCheck(hb)
 		return "", err
 	}
 	if err := a.shipAudit(c); err != nil {
 		a.Log("audit ship: %v", err)
 	}
+	st := a.state()
+	hb.Acks = st.Acks
 	body, _ := json.Marshal(hb)
 	var want Desired
 	if err := a.post("/v1/heartbeat", c, bytes.NewReader(body), &want); err != nil {
+		a.offlineCheck(hb)
 		return "", err
+	}
+	st = a.state()
+	st.Acks, st.LastContact = nil, a.Now().UTC()
+	if st.OfflineLock {
+		if err := a.lockdown("unlock"); err == nil {
+			st.OfflineLock = false
+			a.Log("back in contact; offline lock lifted")
+		}
+	}
+	a.saveJSON("state.json", st)
+	if len(want.Commands) > 0 {
+		hb.Acks = nil
+		a.runCommands(c, hb, want.Commands)
 	}
 	return a.Apply(hb, want)
 }

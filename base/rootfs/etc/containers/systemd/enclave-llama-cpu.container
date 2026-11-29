@@ -6,7 +6,9 @@ Image=ghcr.io/ggml-org/llama.cpp:server
 ContainerName=enclave-llama
 Network=host
 Volume=/var/lib/enclave/models:/models:ro,Z
-Exec=--host 127.0.0.1 --port 8081 -m /models/default.gguf --alias default 
+# Model, context and GPU layers come from enclave-hwdetect's sizing.
+EnvironmentFile=/run/enclave/llama.env
+Exec=--host 127.0.0.1 --port 8081 --alias default
 
 AutoUpdate=registry
 

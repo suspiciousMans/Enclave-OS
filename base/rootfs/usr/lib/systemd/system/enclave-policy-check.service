@@ -1,0 +1,9 @@
+[Unit]
+Description=Check this box still meets its policy pack (reported to the fleet)
+ConditionPathExists=/etc/enclave/policy.json
+After=enclave-gateway.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/enclave-policy check
+SuccessExitStatus=1

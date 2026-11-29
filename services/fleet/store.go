@@ -8,22 +8,28 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"slices"
 	"sort"
 	"sync"
 	"time"
 )
 
 type Device struct {
-	ID         string    `json:"id"`
-	Client     string    `json:"client"`
-	Channel    string    `json:"channel"`
-	TokenHash  string    `json:"token_hash"`
-	Pinned     string    `json:"pinned_image,omitempty"`  // overrides the channel
-	Reboot     string    `json:"reboot_policy,omitempty"` // window (default) | never | now
-	Enrolled   time.Time `json:"enrolled"`
-	LastSeen   time.Time `json:"last_seen"`
-	Last       Heartbeat `json:"last_heartbeat"`
-	AuditCount uint64    `json:"audit_entries"`
+	ID         string          `json:"id"`
+	Client     string          `json:"client"`
+	Channel    string          `json:"channel"`
+	TokenHash  string          `json:"token_hash"`
+	Pinned     string          `json:"pinned_image,omitempty"`  // overrides the channel
+	Reboot     string          `json:"reboot_policy,omitempty"` // window (default) | never | now
+	Enrolled   time.Time       `json:"enrolled"`
+	LastSeen   time.Time       `json:"last_seen"`
+	Last       Heartbeat       `json:"last_heartbeat"`
+	AuditCount uint64          `json:"audit_entries"`
+	History    []HealthSample  `json:"history,omitempty"`
+	Pending    []Command       `json:"pending_commands,omitempty"`
+	CommandLog []CommandResult `json:"command_log,omitempty"`
+	Wiped      bool            `json:"wiped,omitempty"`
+	WipedAt    time.Time       `json:"wiped_at,omitempty"`
 }
 
 type state struct {
@@ -117,7 +123,25 @@ func (st *Store) RecordHeartbeat(id string, hb Heartbeat) error {
 		return errors.New("unknown device")
 	}
 	hb.DeviceID = id
-	d.Last, d.LastSeen = hb, time.Now().UTC()
+	now := time.Now().UTC()
+	d.Last, d.LastSeen = hb, now
+	if hb.Health != nil {
+		d.History = append(d.History, hb.Health.Sample(now, len(hb.FailedUnits)))
+		if len(d.History) > historyLen {
+			d.History = d.History[len(d.History)-historyLen:]
+		}
+	}
+	for _, r := range hb.Acks {
+		d.Pending = slices.DeleteFunc(d.Pending, func(c Command) bool { return c.ID == r.ID })
+		d.CommandLog = append(d.CommandLog, r)
+		if r.Action == ActionWipe && r.OK {
+			d.Wiped, d.WipedAt = true, r.Time
+		}
+	}
+	if len(d.CommandLog) > 50 {
+		d.CommandLog = d.CommandLog[len(d.CommandLog)-50:]
+	}
+	d.Last.Acks = nil
 	return st.saveLocked()
 }
 
@@ -147,6 +171,10 @@ func (st *Store) DesiredFor(id string) (Desired, error) {
 	}
 	if d.Reboot != "" {
 		out.RebootPolicy = d.Reboot
+	}
+	out.Commands = d.Pending
+	if d.Wiped {
+		out = Desired{}
 	}
 	return out, nil
 }
@@ -212,4 +240,40 @@ func (st *Store) Snapshot() ([]Device, []Channel) {
 	}
 	sort.Slice(cs, func(i, j int) bool { return cs[i].Name < cs[j].Name })
 	return ds, cs
+}
+
+// Queue sends a lock, unlock or wipe to one box; it runs on the next heartbeat.
+func (st *Store) Queue(id, action, message, by string) (Command, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	d := st.s.Devices[id]
+	if d == nil {
+		return Command{}, errors.New("unknown device")
+	}
+	switch action {
+	case ActionLock, ActionUnlock, ActionWipe:
+	default:
+		return Command{}, errors.New("action: lock | unlock | wipe")
+	}
+	if d.Wiped {
+		return Command{}, errors.New("device was wiped")
+	}
+	// A newer lock/unlock replaces a queued one; a queued wipe stays.
+	d.Pending = slices.DeleteFunc(d.Pending, func(c Command) bool { return c.Action != ActionWipe })
+	c := Command{ID: "cmd-" + NewToken()[:12], Action: action, Message: message, Issued: time.Now().UTC(), By: by}
+	d.Pending = append(d.Pending, c)
+	return c, st.saveLocked()
+}
+
+// Get returns a copy of one device.
+func (st *Store) Get(id string) (Device, bool) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	d := st.s.Devices[id]
+	if d == nil {
+		return Device{}, false
+	}
+	c := *d
+	c.TokenHash = ""
+	return c, true
 }

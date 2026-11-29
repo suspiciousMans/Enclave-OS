@@ -13,7 +13,7 @@ import (
 	"github.com/suspiciousMans/enclave-os/services/fleet"
 )
 
-const version = "0.1.0"
+const version = "0.2.0"
 
 func main() {
 	cfgPath := flag.String("config", "/etc/enclave/fleet.json", "config file")
@@ -28,6 +28,12 @@ func main() {
 	var cfg fleet.AgentConfig
 	if err := json.Unmarshal(b, &cfg); err != nil {
 		log.Fatal(err)
+	}
+	if cfg.GatewayHealth == "" {
+		cfg.GatewayHealth = "http://127.0.0.1:8088/healthz"
+	}
+	if cfg.ModelHealth == "" {
+		cfg.ModelHealth = "http://127.0.0.1:8081/health"
 	}
 	if cfg.StateDir == "" {
 		cfg.StateDir = "/var/lib/enclave-fleet"

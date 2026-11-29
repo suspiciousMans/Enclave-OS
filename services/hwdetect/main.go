@@ -115,7 +115,12 @@ func scanPCI(root string) ([]Device, error) {
 func main() {
 	pci := flag.String("pci", "/sys/bus/pci/devices", "PCI sysfs root")
 	out := flag.String("out", "/run/enclave/hardware.env", "env file to write")
-	start := flag.Bool("start", false, "start the matching enclave-llama-<accel>.service")
+	start := flag.Bool("start", false, "(re)start the matching enclave-llama-<accel>.service with the sized model")
+	catalog := flag.String("catalog", "/usr/share/enclave/models.json", "model tiers")
+	modelsDir := flag.String("models", "/var/lib/enclave/models", "model files")
+	meminfo := flag.String("meminfo", "/proc/meminfo", "meminfo file")
+	llamaEnv := flag.String("llama-env", "/run/enclave/llama.env", "env file for the inference engine")
+	forceModel := flag.String("model", os.Getenv("ENCLAVE_MODEL"), "override the model file")
 	force := flag.String("accel", os.Getenv("ENCLAVE_ACCEL"), "override detection (cuda|rocm|vulkan|cpu)")
 	flag.Parse()
 
@@ -128,16 +133,52 @@ func main() {
 		r.Accel = *force
 	}
 	env := fmt.Sprintf("ENCLAVE_ACCEL=%s\nENCLAVE_GPUS=%s\nENCLAVE_NPU=%v\n", r.Accel, strings.Join(r.GPUs, ","), r.NPU)
+
+	// Model sizing.
+	vram, gtt := gpuMemGB(r.Accel, *pci, r.GPUs)
+	mem := Budget(r.Accel, ramGB(*meminfo), vram, gtt)
+	llama := ""
+	if cat, err := loadCatalog(*catalog); err != nil {
+		log.Printf("model catalog: %v (sizing skipped)", err)
+	} else if ch, err := Choose(cat, r.Accel, mem, func(f string) bool {
+		st, err := os.Stat(filepath.Join(*modelsDir, f))
+		return err == nil && st.Size() > 0
+	}); err != nil {
+		log.Printf("model sizing: %v", err)
+	} else {
+		if *forceModel != "" {
+			ch.Run, ch.Reason = *forceModel, "set by ENCLAVE_MODEL"
+		}
+		env += fmt.Sprintf("ENCLAVE_RAM_GB=%.1f\nENCLAVE_VRAM_GB=%.1f\nENCLAVE_MODEL_BUDGET_GB=%.1f\nENCLAVE_MODEL=%s\nENCLAVE_MODEL_RECOMMENDED=%s\nENCLAVE_MODEL_MISSING=%v\nENCLAVE_MODEL_URL=%s\nENCLAVE_CTX=%d\nENCLAVE_MODEL_REASON=%q\n",
+			mem.RAMGB, mem.VRAMGB, mem.BudgetGB, ch.Run, ch.Recommended.File, ch.Missing, ch.Recommended.URL, ch.Ctx, ch.Reason)
+		if ch.Run != "" {
+			llama = fmt.Sprintf("LLAMA_ARG_MODEL=/models/%s\nLLAMA_ARG_CTX_SIZE=%d\nLLAMA_ARG_N_GPU_LAYERS=%d\n", ch.Run, ch.Ctx, ch.GPULayers)
+		}
+		r.Summary += " model=" + ch.Run + " ctx=" + fmt.Sprint(ch.Ctx) + " (" + ch.Reason + ")"
+	}
 	if err := os.MkdirAll(filepath.Dir(*out), 0o755); err != nil {
+		log.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(*llamaEnv), 0o755); err != nil {
 		log.Fatal(err)
 	}
 	if err := os.WriteFile(*out, []byte(env), 0o644); err != nil {
 		log.Fatal(err)
 	}
+	if llama == "" {
+		llama = "LLAMA_ARG_MODEL=/models/default.gguf\nLLAMA_ARG_CTX_SIZE=8192\n"
+	}
+	old, _ := os.ReadFile(*llamaEnv)
+	changed := string(old) != llama
+	{
+		if err := os.WriteFile(*llamaEnv, []byte(llama), 0o644); err != nil {
+			log.Fatal(err)
+		}
+	}
 	fmt.Println(r.Summary)
 	if *start {
 		unit := "enclave-llama-" + r.Accel + ".service"
-		if b, err := exec.Command("systemctl", "start", "--no-block", unit).CombinedOutput(); err != nil {
+		if b, err := exec.Command("systemctl", map[bool]string{true: "restart", false: "start"}[changed], "--no-block", unit).CombinedOutput(); err != nil {
 			log.Fatalf("start %s: %v: %s", unit, err, b)
 		}
 	}

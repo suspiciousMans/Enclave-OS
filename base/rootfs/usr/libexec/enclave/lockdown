@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Remote lock, unlock and wipe for a lost or stolen box. Run by
+# enclave-fleet-agent when the control plane sends a command, or by an admin.
+#   lockdown lock "message"   stop the AI services, block staff sign-in, show message
+#   lockdown unlock           undo lock
+#   lockdown reapply          at boot: keep a locked box locked
+#   lockdown wipe             destroy keys and data, then power off (no undo)
+set -uo pipefail
+lockfile=/var/lib/enclave/lock
+services=(enclave-gateway.service enclave-setup.service cockpit.socket cockpit.service)
+say() { echo "enclave-lockdown: $*"; logger -t enclave-lockdown "$*" 2>/dev/null || true; }
+
+stop_ai() {
+  systemctl stop "${services[@]}" 'enclave-llama-*.service' 2>/dev/null || true
+  # Agents run as transient units from enclaved.
+  systemctl stop 'enclave-agent-*' 2>/dev/null || true
+}
+
+block_logins() {
+  local msg=$1
+  printf '%s\n' "$msg" > /run/nologin   # pam_nologin: only root may sign in
+  install -d /run/issue.d
+  printf '\n  *** %s ***\n\n' "$msg" > /run/issue.d/50-enclave-lock.issue
+  # End sessions of everyone but root.
+  for uid in $(loginctl list-users --no-legend 2>/dev/null | awk '$1 >= 1000 {print $1}'); do
+    loginctl terminate-user "$uid" 2>/dev/null || true
+  done
+}
+
+case ${1:-} in
+  lock)
+    msg=${2:-This machine was locked by your administrator.}
+    install -d -m 0750 /var/lib/enclave
+    printf '%s\n%s\n' "$msg" "$(date -u +%FT%TZ)" > "$lockfile"
+    stop_ai; block_logins "$msg"
+    say "locked: $msg" ;;
+  reapply)
+    [[ -f $lockfile ]] || exit 0
+    stop_ai; block_logins "$(head -n1 "$lockfile")"
+    say "still locked" ;;
+  unlock)
+    rm -f "$lockfile" /run/nologin /run/issue.d/50-enclave-lock.issue
+    systemctl restart enclave-hwdetect.service 2>/dev/null || true   # starts the inference engine again
+    systemctl start enclave-gateway.service cockpit.socket 2>/dev/null || true
+    say "unlocked" ;;
+  wipe)
+    say "WIPE: destroying keys and data on this machine"
+    stop_ai; block_logins "This machine has been wiped by its administrator."
+    systemctl stop enclave-backup.timer sssd.service 2>/dev/null || true
+    # 1. Encrypted disks: erase every LUKS keyslot, so the data is unreadable at once.
+    while read -r dev type; do
+      [[ $type == crypto_LUKS ]] && cryptsetup luksErase -q "$dev" && say "erased LUKS keys on $dev"
+    done < <(lsblk -rpno NAME,FSTYPE 2>/dev/null)
+    # 2. Sealed secrets: provider API keys, backup key, the host credential key.
+    rm -rf /etc/credstore.encrypted /etc/credstore /var/lib/systemd/credential.secret /etc/krb5.keytab
+    # 3. TPM: clear it so anything sealed to it can never be unsealed (best effort;
+    #    needs the TPM's lockout auth to be unset, which is the default).
+    command -v tpm2_clear >/dev/null && tpm2_clear -c p 2>/dev/null && say "TPM cleared"
+    # 4. Data: models, agent work, audit copies, fleet identity, backups, home folders.
+    for d in /var/lib/enclave /var/lib/enclave-gateway /var/lib/enclave-fleet /var/lib/enclave-fleetd \
+             /var/lib/private/enclave-gateway /var/home /var/roothome/.ssh /var/lib/sss; do
+      [[ -e $d ]] || continue
+      find "$d" -xdev -type f -size -64M -exec shred -u -n 1 {} + 2>/dev/null
+      rm -rf "$d"
+    done
+    install -d -m 0750 /var/lib/enclave
+    printf 'This machine has been wiped by its administrator.\n%s\n' "$(date -u +%FT%TZ)" > "$lockfile"
+    sync; fstrim -a 2>/dev/null || true
+    say "wipe complete; powering off"
+    systemctl poweroff ;;
+  *) echo "usage: lockdown lock [message] | unlock | reapply | wipe" >&2; exit 2 ;;
+esac

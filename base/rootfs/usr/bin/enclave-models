@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Local models: what this machine can run, and downloading the recommended one.
+#   enclave-models status     what enclave-hwdetect measured and picked
+#   enclave-models pull [ID]  download the recommended model (or tier ID), then switch to it
+set -euo pipefail
+hw=/run/enclave/hardware.env
+cat=/usr/share/enclave/models.json
+dir=/var/lib/enclave/models
+[[ -f $hw ]] || { echo "run enclave-hwdetect first" >&2; exit 1; }
+# shellcheck disable=SC1090
+source "$hw"
+case ${1:-status} in
+  status)
+    echo "Engine:       ${ENCLAVE_ACCEL}"
+    echo "Memory:       ${ENCLAVE_RAM_GB:-?} GB RAM, ${ENCLAVE_VRAM_GB:-0} GB GPU; model budget ${ENCLAVE_MODEL_BUDGET_GB:-?} GB"
+    echo "Recommended:  ${ENCLAVE_MODEL_RECOMMENDED:-?}$([[ ${ENCLAVE_MODEL_MISSING:-false} == true ]] && echo ' (not downloaded)')"
+    echo "Running:      ${ENCLAVE_MODEL:-none} (context ${ENCLAVE_CTX:-?})"
+    echo "Why:          ${ENCLAVE_MODEL_REASON:-}"
+    echo; echo "On disk:"; ls -lh "$dir" 2>/dev/null | awk 'NR>1 {print "  " $5 "  " $9}' ;;
+  pull)
+    if [[ -n ${2:-} ]]; then
+      file=$(jq -r --arg id "$2" '.models[] | select(.id==$id) | .file' "$cat"); url=$(jq -r --arg id "$2" '.models[] | select(.id==$id) | .url' "$cat")
+    else file=$ENCLAVE_MODEL_RECOMMENDED; url=$ENCLAVE_MODEL_URL; fi
+    [[ -n $file && -n $url && $url != null ]] || { echo "unknown model" >&2; exit 1; }
+    [[ $file == */* ]] && { echo "bad file name" >&2; exit 1; }
+    if [[ -s $dir/$file ]]; then echo "$file is already here"; else
+      echo "downloading $file"
+      curl -fL --retry 5 -C - -o "$dir/$file.part" "$url"
+      mv "$dir/$file.part" "$dir/$file"
+    fi
+    systemctl restart enclave-hwdetect.service
+    sed -n 's/^ENCLAVE_MODEL=/now running: /p' "$hw" ;;
+  *) echo "usage: enclave-models status | pull [ID]" >&2; exit 2 ;;
+esac

@@ -12,13 +12,35 @@
     "anthropic": true,
     "openai": true
   },
-  "cloud_allowed_for": [
-    "public"
-  ],
+  "policy_pack": "baseline",
+  "_policy_packs": "baseline | hipaa-lockdown | airgapped (see /usr/share/enclave/policy-packs)",
   "harness_bundle": null,
   "fleet": {
     "mode": "onprem",
     "control_plane": "http://fleet.pilot.internal:8443",
-    "_modes": "hosted | onprem | airgapped"
+    "_modes": "hosted | onprem | airgapped",
+    "offline_lock_days": 0
+  },
+  "sso": null,
+  "_sso_example": {
+    "login": {
+      "provider": "ad",
+      "domain": "corp.example.com",
+      "allowed_groups": [
+        "Enclave Users"
+      ],
+      "admin_groups": [
+        "Enclave Admins"
+      ]
+    },
+    "web": {
+      "provider": "entra",
+      "tenant": "example.com",
+      "client_id": "…",
+      "redirect_url": "https://fleet.example.com/auth/callback",
+      "allowed_domains": [
+        "example.com"
+      ]
+    }
   }
 }

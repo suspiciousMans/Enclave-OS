@@ -1,0 +1,9 @@
+{
+  "name": "airgapped",
+  "title": "Air-gapped",
+  "description": "For sites with no internet. Nothing goes to cloud models and there is no fleet connection; updates arrive on USB, so USB drives stay allowed. Every agent runs in gVisor.",
+  "gateway": { "cloud_allowed_for": [], "default_data_class": "local-only", "require_sign_in": "remote" },
+  "device": { "usb_storage": "allow", "ssh": "keys-only", "screen_lock_minutes": 10, "idle_logout_minutes": 30 },
+  "agents": { "isolation": "gvisor" },
+  "require": { "tpm": true, "secure_boot": true, "disk_encryption": false, "backup": true, "directory_login": false, "fleet": false }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "baseline",
+  "title": "Baseline",
+  "description": "Sensible defaults for any office. Only data marked public may use cloud models; everything else stays on the machine. SSH takes keys only.",
+  "gateway": { "cloud_allowed_for": ["public"], "default_data_class": "local-only", "require_sign_in": "remote" },
+  "device": { "usb_storage": "allow", "ssh": "keys-only", "screen_lock_minutes": 15 },
+  "agents": {},
+  "require": { "tpm": false, "secure_boot": false, "disk_encryption": false, "backup": false, "directory_login": false, "fleet": false }
+}

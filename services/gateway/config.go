@@ -7,6 +7,8 @@ import (
 	"path"
 	"slices"
 	"strings"
+
+	"github.com/suspiciousMans/enclave-os/services/oidc"
 )
 
 // Data classes, from most to least restricted. A request's class decides
@@ -37,6 +39,17 @@ type Config struct {
 	FallbackModel    string             `json:"fallback_model,omitempty"` // local model used when cloud is refused
 	Backends         map[string]Backend `json:"backends"`
 	Routes           []Route            `json:"routes"`
+	Auth             *Auth              `json:"auth,omitempty"`
+}
+
+// Auth puts single sign-on in front of the gateway: people (e.g. the Harness
+// on their laptop) send their ID token as "Authorization: Bearer <token>", and
+// the audit log records who asked.
+type Auth struct {
+	OIDC oidc.Config `json:"oidc"`
+	// Require: "none" (record users who sign in), "remote" (anything not from
+	// this machine must sign in; the default) or "all".
+	Require string `json:"require"`
 }
 
 func LoadConfig(p string) (*Config, error) {
@@ -53,6 +66,15 @@ func LoadConfig(p string) (*Config, error) {
 	}
 	if c.DefaultDataClass == "" {
 		c.DefaultDataClass = ClassLocalOnly
+	}
+	if c.Auth != nil {
+		switch c.Auth.Require {
+		case "":
+			c.Auth.Require = "remote"
+		case "none", "remote", "all":
+		default:
+			return nil, fmt.Errorf("auth.require: none | remote | all")
+		}
 	}
 	for i, r := range c.Routes {
 		if _, ok := c.Backends[r.Backend]; !ok {

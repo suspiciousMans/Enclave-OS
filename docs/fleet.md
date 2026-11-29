@@ -33,4 +33,11 @@ enclave-fleetd enroll-token acme          # prints a one-time enroll token
 curl -H "Authorization: Bearer $ADMIN" -d '{"channel":"stable","image":"ghcr.io/…:2026-12-01","percent":10}' https://fleet/admin/release
 ```
 
+## Dashboard
+
+`/` lists every machine with its state (healthy, needs attention, offline after 15 min, locked, wiped) and why, CPU, memory,
+disk, GPU memory, model and policy pack; filter by state or client. Each machine has a page with 24 h charts, services, GPUs,
+backups held here, and lock/wipe. Admins sign in with the admin token or SSO (`-sso`, see [admin.md](admin.md)).
+`enclave-fleetd -data DIR seed-demo` fills an empty store with made-up machines to try it.
+
 TODO: signed airgapped bundles, mTLS device certs from the TPM.
