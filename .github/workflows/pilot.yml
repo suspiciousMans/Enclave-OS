@@ -52,7 +52,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf swtpm swtpm-tools >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf swtpm swtpm-tools skopeo >/dev/null
 
       - name: Build base, pilot client image, and the next pilot release
         run: |
@@ -63,10 +63,11 @@ jobs:
           docker buildx build --progress=plain --load -f clients/pilot/Containerfile \
             --build-arg BASE_IMAGE="$IMG" -t "$PILOT" clients/pilot 2>&1 | tail -n 20 | tee -a "$OUT/build-tail.log"
           printf 'FROM %s\nRUN echo next > /usr/share/enclave/release\n' "$PILOT" | docker buildx build --load -t "$NEXT" -
-          docker save "$PILOT" "$NEXT" | sudo podman load
+          docker save "$PILOT" | sudo podman load
+          docker save -o work/next.docker.tar "$NEXT"
           docker system prune -af >/dev/null; docker buildx prune -af >/dev/null
-          sudo podman save --format oci-archive -o work/next.oci.tar "$NEXT" && sudo chown "$USER" work/next.oci.tar
-          sudo podman rmi "$NEXT"; df -h /mnt
+          skopeo copy "docker-archive:work/next.docker.tar" "oci-archive:work/next.oci.tar:$NEXT" && rm work/next.docker.tar
+          sudo podman image exists "$PILOT"; df -h /mnt
 
       - name: Install pilot image to disk
         run: |
