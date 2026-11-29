@@ -5,10 +5,10 @@ FROM ${BASE_IMAGE}
 COPY client.json /usr/share/enclave/client.json
 COPY rootfs/ /
 # Fleet agent config comes from the client.json fleet block.
-RUN jq '{mode: .fleet.mode, control_plane: .fleet.control_plane, client: .client,
-         enroll_token_file: "/var/lib/enclave-fleet/enroll-token",
-         state_dir: "/var/lib/enclave-fleet", offline_dir: "/var/lib/enclave-fleet/offline",
-         audit_logs: ["/var/lib/enclave-gateway/audit.jsonl", "/var/lib/enclave/audit.jsonl"]}' \
+RUN jq '{mode: .fleet.mode, control_plane: .fleet.control_plane, client: .client, \
+      enroll_token_file: "/var/lib/enclave-fleet/enroll-token", state_dir: "/var/lib/enclave-fleet", \
+      offline_dir: "/var/lib/enclave-fleet/offline", \
+      audit_logs: ["/var/lib/enclave-gateway/audit.jsonl", "/var/lib/enclave/audit.jsonl"]}' \
       /usr/share/enclave/client.json > /etc/enclave/fleet.json
 # Client models are pulled at first boot by enclave-models (signed OCI artifacts),
 # not baked in, so images stay small. List them in client.json.

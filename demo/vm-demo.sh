@@ -63,6 +63,12 @@ for iso in container gvisor; do
   echo "exit code: ${PIPESTATUS[0]}"
 done
 
+step "Agent network path (bridge, listener, reachability)"
+ip -br addr | grep -E 'podman|veth' || echo "no podman bridge"
+ss -ltnH 'sport = :8088' | awk '{print "gateway listening on", $4}'
+podman run --rm --network enclave-agents docker.io/curlimages/curl:8.11.1 -sS -m 5 -o /dev/null -w 'container -> 10.89.7.1:8088/healthz HTTP %{http_code}\n' http://10.89.7.1:8088/healthz 2>&1 | tail -n 1
+networkctl list --no-legend 2>/dev/null | awk '{print "networkd:", $2, $3, $4}'
+
 step "Agent runs in the audit log"
 podman network inspect enclave-agents --format '{{range .Subnets}}network {{.Subnet}} gateway {{.Gateway}}{{end}}' 2>/dev/null
 tail -n 4 /var/lib/enclave/audit.jsonl | jq -c '{seq,actor,action,agent:.data.agent,isolation:.data.isolation,error:.data.error}'

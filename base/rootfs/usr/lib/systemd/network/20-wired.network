@@ -1,5 +1,7 @@
 [Match]
-Type=ether
+# Physical NICs only; leave podman veths and bridges to netavark.
+Name=en* eth* wl*
+Type=ether wlan
 
 [Network]
 DHCP=yes
