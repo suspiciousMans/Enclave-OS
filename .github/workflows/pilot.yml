@@ -122,6 +122,8 @@ jobs:
           true
 
       - name: Pilot checks (client config, local model, policy, Harness, cloud)
+        id: checks
+        continue-on-error: true
         run: |
           ssh $SSHOPTS -p 2222 root@localhost \
             "ANTHROPIC_MODEL='${{ inputs.anthropic_model }}' OPENAI_MODEL='${{ inputs.openai_model }}' bash /tmp/pilot-check.sh boot" 2>&1 | tee "$OUT/transcript.txt"
@@ -151,6 +153,10 @@ jobs:
           curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq '.devices[0] | {booted: .last_heartbeat.booted_image, failed: .last_heartbeat.failed_units}' | tee -a "$OUT/fleet-device.json"
           tail -n 3 "$OUT/transcript.txt" | grep -q '^RESULT: PASS'
           curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq -e '.devices[0].last_heartbeat.booted_image == "oci-archive:/var/tmp/next.oci.tar"'
+
+      - name: Pilot checks result
+        if: steps.checks.outcome == 'failure'
+        run: grep -E '^(FAIL|RESULT)' "$OUT/transcript.txt"; exit 1
 
       - name: Commit output
         if: always()
