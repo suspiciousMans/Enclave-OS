@@ -1,8 +1,8 @@
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-[    0.179112] virt/tdx: TDX not supported by the host platform
+[    0.130114] virt/tdx: TDX not supported by the host platform
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
-]3008;start=6721a48122704376b1c95fd15c589279;user=root;hostname=cachyos;machineid=1203e1b25e89465ebfc9f5854794e7af;bootid=6949fba7076e4d1096214a6b7e64e5bd;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
+]3008;start=4a515b91b12a48cbae835d488063c76a;user=root;hostname=cachyos;machineid=a83c9aba774541e19b7a8a38a0fba41e;bootid=3f464e29edb942b7ac5c24a2a0e47b57;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
 [[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
          Expecting device [0;1;39m/dev/gpt-auto-root[0m...
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
@@ -23,15 +23,15 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
+         Starting [0;1;39mApply Kernel Variables[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
          Starting [0;1;39mdracut cmdline hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
-         Starting [0;1;39mApply Kernel Variables[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
          Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
@@ -39,9 +39,9 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
          Starting [0;1;39mCreate System Files and Directories[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut cmdline hook[0m.
          Starting [0;1;39mdracut pre-udev hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut pre-udev hook[0m.
          Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
 [[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
@@ -51,31 +51,31 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mColdplug All udev Devices[0m...
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
-         Expecting device [0;1;39m/dev/tpm0[0m...
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
          Starting [0;1;39mdracut initqueue hook[0m...
+         Expecting device [0;1;39m/dev/tpm0[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Stopping [0;1;39mVirtual Console Setup[0m...
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
          Mounting [0;1;39mKernel Configuration File System[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
          Starting [0;1;39mdracut pre-mount hook[0m...
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut pre-mount hook[0m.
          Starting [0;1;39mFile System Check on /dev/gpt-auto-root[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Stopping [0;1;39mVirtual Console Setup[0m...
-         Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/gpt-auto-root[0m.
          Mounting [0;1;39mRoot Partition[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mRoot Partition[0m.
          Starting [0;1;39mbootc setup root[0m...
          Starting [0;1;39mValidate File System Mount Constraints of /sysroot[0m...
@@ -139,9 +139,9 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
 [0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
 
-]3008;start=49d949bdc75847e6bc0f438720ed8592;user=root;hostname=enclave;machineid=38b11d4cb4a5465eb0ad00b6f13c409b;bootid=6949fba7076e4d1096214a6b7e64e5bd;pid=1;pidfdid=1;comm=systemd;type=boot\[    6.052810] systemd-imds-generator[461]: Failed to open hwdb: No such file or directory
-[    6.088771] (generato[448]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
-[[0;1;31m SKIP [0m] Ordering cycle found, skipping [0;1;39mCockpit Web Service Socket[0m
+]3008;start=806f4cbd6e634ab38f9134c7c9bd3c14;user=root;hostname=enclave;machineid=1acb985e6b1546fdac707541e07861b0;bootid=3f464e29edb942b7ac5c24a2a0e47b57;pid=1;pidfdid=1;comm=systemd;type=boot\[    5.009088] systemd-imds-generator[457]: Failed to open hwdb: No such file or directory
+[    5.123875] (generato[444]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
+[[0;1;31m SKIP [0m] Ordering cycle found, skipping [0;1;39mSocket Units[0m
 [[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
@@ -215,6 +215,7 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mColdplug All udev Devices[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mHuge Pages File System[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mPOSIX Message Queue File System[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mKernel Trace File System[0m.
@@ -223,7 +224,6 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Mounted [0;1;39mFUSE Control File System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
          Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
@@ -233,22 +233,20 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
          Starting [0;1;39mUser Database Manager[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
          Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
 [[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
          Starting [0;1;39mLoad Kernel Module tun[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module tun[0m.
          Starting [0;1;39mNamespace Resource Manager[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
-[[0m[0;31m*     [0m] (1 of 5) A start job is running for… Device Initialization (5s / 3min)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for… Device Initialization (6s / 3min)
-M[K[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
-[K[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
-         Starting [0;1;39mLoad/Save OS Random Seed[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
          Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
+         Starting [0;1;39mLoad/Save OS Random Seed[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mFirst Boot Complete[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
@@ -275,6 +273,10 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
          Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mVirtual Machines and Containers[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader Control Service Socket[0m.
@@ -288,616 +290,31 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mCreate System Files and Directories[0m...
          Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
          Starting [0;1;39mListen Kernel Core Dump Socket[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSave Transient machine-id to Disk[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
          Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Stopping [0;1;39mVirtual Console Setup[0m...
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSave Transient machine-id to Disk[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
+[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
+         Starting [0;1;39mKernel Core Pattern Register[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
          Starting [0;1;39mSecurity Audit Logging Service[0m...
          Starting [0;1;39mRebuild Dynamic Linker Cache[0m...
          Starting [0;1;39mRebuild Journal Catalog[0m...
-[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
-         Starting [0;1;39mKernel Core Pattern Register[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
 [[0;32m  OK  [0m] Started [0;1;39mSecurity Audit Logging Service[0m.
          Starting [0;1;39mLoad Audit Rules[0m...
          Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Journal Catalog[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
-         Mounting [0;1;39mEFI System Partition Automount[0m...
-[[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
-         Starting [0;1;39mUpdate is Completed[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mUpdate is Completed[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
-[[0;32m  OK  [0m] Started [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
-[[0;32m  OK  [0m] Started [0;1;39mNightly Enclave backup[0m.
-[[0;32m  OK  [0m] Started [0;1;39mHourly policy pack check[0m.
-[[0;32m  OK  [0m] Started [0;1;39mPodman auto-update timer[0m.
-[[0;32m  OK  [0m] Started [0;1;39mDaily verification of password and group files[0m.
-[[0;32m  OK  [0m] Started [0;1;39mDaily Cleanup of Temporary Directories[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPath Units[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mD-Bus System Message Bus Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG network certifi…ent daemon for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a… browsers) for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…estricted) for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…emulation) for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…rase cache for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG public key mana…nt service for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mAuthorization Manager Agent Helper[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mOpenSSH Server Socket…temd-ssh-generator, AF_UNIX Local)[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mUser Login Management Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mVirtual Machine and C…tainer Registration Service Socket[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
-         Starting [0;1;39mD-Bus System Message Bus[0m...
-[[0;32m  OK  [0m] Started [0;1;39mD-Bus System Message Bus[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mRestore /run/initramfs on shutdown[0m.
-         Starting [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m...
-         Starting [0;1;39mNetfilter Tables[0m...
-         Starting [0;1;39mSSH Key Generation[0m...
-         Starting [0;1;39mHome Area Manager[0m...
-         Starting [0;1;39mUser Login Management[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
-[[0;32m  OK  [0m] Started [0;1;39mHome Area Manager[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mHome Area Activation[0m.
-[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mNetfilter Tables[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
-         Starting [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
-         Starting [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
-         Starting [0;1;39mWait for Network to be Online[0m...
-         Starting [0;1;39mPermit User Sessions[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mPermit User Sessions[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mWait for Network to be Online[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mNetwork is Online[0m.
-         Starting [0;1;39mCockpit issue updater service[0m...
-         Starting [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
-         Starting [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
-[[0;32m  OK  [0m] Started [0;1;39mEnclave first-boot setup w…port 8090; off once setup is done)[0m.
-[[0;32m  OK  [0m] Started [0;1;39mGetty on tty1[0m.
-[[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS0[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCockpit issue updater service[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
-         Starting [0;1;39mOpenSSH Daemon[0m...
-[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
-[[0;32m  OK  [0m] Started [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-         Starting [0;1;39mPost-update health check;…to the previous image on failure[0m...
-[[0;32m  OK  [0m] Created slice [0;1;39mUser Slice of UID 0[0m.
-         Starting [0;1;39mUser Runtime Directory /run/user/0[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mUser Runtime Directory /run/user/0[0m.
-         Starting [0;1;39mUser Manager for UID 0[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mPost-update health check;…k to the previous image on failure[0m.
-[[0;32m  OK  [0m] Started [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mMulti-User System[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mGraphical Interface[0m.
-[[0;32m  OK  [0m] Started [0;1;39mUser Manager for UID 0[0m.
-[[0;32m  OK  [0m] Started [0;1;39mSession 1 of User root[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=d92a267f0e5c44dcbda8cab923b7a0a3;user=root;hostname=enclave;machineid=38b11d4cb4a5465eb0ad00b6f13c409b;bootid=6949fba7076e4d1096214a6b7e64e5bd;pid=860;pidfdid=8434;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=bdd873efc00c4d1da02a0803db0e36cc;type=service\P+q6E616D65\
-CachyOS 7.3.6-3-cachyos (ttyS0)
-
-
-  Set up this machine: on a computer on the same network, open
-    http://10.0.2.15:8090
-  and enter PIN 798405
-
-Activate the web console with: systemctl enable --now cockpit.socket
-
-DEMO BUILD: login enclave / enclave-demo
-enclave login: [  171.011664] audit: backlog limit exceeded
-[  171.011706] audit: backlog limit exceeded
-
-CachyOS 7.3.6-3-cachyos (ttyS0)
-
-
-  Set up this machine: on a computer on the same network, open
-    http://10.0.2.15:8090
-  and enter PIN 798405
-
-Web console: https://localhost:9090/ or https://10.0.2.15:9090/
-
-DEMO BUILD: login enclave / enclave-demo
-enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-creds[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-validatefs[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mGraphical Interface[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mMulti-User System[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLogin Prompts[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mVirtual Machines and Containers[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mHost and Network Name Lookups[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Integrity Protected Volumes[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Verity Protected Volumes[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSSH Access Available[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mTimer Units[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mNightly Enclave backup[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mHourly policy pack check[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mPodman auto-update timer[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDaily verification of password and group files[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDaily Cleanup of Temporary Directories[0m.
-[         Stopping [0;1;39mOpenSSH Daemon[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mSave Transient machine-id to Disk[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mFirst Boot Complete[0m.
-         Stopping [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad udev Rules from Credentials[0m.
-         Stopping [0;1;39mUser Manager for UID 0[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mGetty on tty1[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mSerial Getty on ttyS0[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[[0;32m  OK  [0m] Stopped [0;1;39mOpenSSH Daemon[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mUser Manager for UID 0[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRestore /run/initramfs on shutdown[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/getty[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/serial-getty[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
-         Stopping [0;1;39mPermit User Sessions[0m...
-         Stopping [0;1;39mUser Runtime Directory /run/user/0[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/run/user/0[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mPermit User Sessions[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mUser Runtime Directory /run/user/0[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mUser Slice of UID 0[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote File Systems[0m.
-         Stopping [0;1;39mHome Area Activation[0m...
-         Stopping [0;1;39mUser Login Management[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad JSON user/group Records from Credentials[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mUser Login Management[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Activation[0m.
-         Stopping [0;1;39mHome Area Manager[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Manager[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…600e614d05cb7814535b4/userdata/shm[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…86032839640c77f55f863a60f64/merged[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/storage/overlay[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork is Online[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPath Units[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSlice Units[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mUser and Session Slice[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSocket Units[0m.
-         Stopping [0;1;39mCockpit Web Service Socket[0m...
-[[0;32m  OK  [0m] Closed [0;1;39mGnuPG network certificate m…ent daemon for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/dirmngr[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a… browsers) for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent-browser[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a…estricted) for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent-extra[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent (…emulation) for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent-ssh[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a…rase cache for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mGnuPG public key management service for /etc/pacman.d/gnupg[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/keyboxd[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mAuthorization Manager Agent Helper[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mOpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local)[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mHostname Service Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mDisk Image Download Service Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mUser Login Management Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mVirtual Machine and Container Registration Service Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mDDI File System Mounter Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mConsole Output Muting Service Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mDisk Repartitioning Service Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mCGroup Report Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mReport Files Metrics Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mReport Signing Socket (Local Software Key)[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mSystem Install Tool[0m.
-         Stopping [0;1;39mComposefs Finalize Staged Deployment[0m...
-         Stopping [0;1;39mD-Bus System Message Bus[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mWait for Network to be Online[0m.
-         Stopping [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Closed [0;1;39mCockpit Web Service Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mD-Bus System Message Bus[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mD-Bus System Message Bus Socket[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSystem Initialization[0m.
-[[0;32m  OK  [0m] Unset automount [0;1;39mArbitrary Executab…ormats File System Automount Point[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal dm-clone Devices[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mForward Password Requests to Wall Directory Watch[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mImage Downloads[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Integrity Protected Volumes[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Verity Protected Volumes[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mUpdate Boot Loader Random Seed[0m.
-         Stopping [0;1;39mKernel Core Pattern Register[0m...
-         Stopping [0;1;39mNamespace Resource Manager[0m...
-         Stopping [0;1;39mLoad/Save OS Random Seed[0m...
-         Stopping [0;1;39mNetwork Time Synchronization[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mUpdate is Completed[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRebuild Dynamic Linker Cache[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mAutomatic Boot Loader Update[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRebuild Hardware Database[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRebuild Journal Catalog[0m.
-         Stopping [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mNamespace Resource Manager[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Time Synchronization[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mKernel Core Pattern Register[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad/Save OS Random Seed[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Metrics Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Netlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNamespace Resource Manager Socket[0m.
-         Stopping [0;1;39mSecurity Audit Logging Service[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate /var/lib/systemd for early boot services[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-         Stopping [0;1;39mNetwork Name Resolution[0m...
-         Stopping [0;1;39mListen Kernel Core Dump Socket[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Name Resolution[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mListen Kernel Core Dump Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mResolve Monitor Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mResolve Service Varlink Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mApply Kernel Variables[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mProcess Core Dump Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad Kernel Modules[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mSecurity Audit Logging Service[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate System Files and Directories[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mComposefs Finalize Staged Deployment[0m.
-         Stopping [0;1;39mHold /boot Open for Composefs Finalize Staged Deployment[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mHold /boot Open for Composefs Finalize Staged Deployment[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal File Systems[0m.
-         Unmounting [0;1;39mEFI System Partition Automount[0m...
-         Unmounting [0;1;39m/sysroot[0m...
-         Unmounting [0;1;39mTemporary Directory /tmp[0m...
-         Unmounting [0;1;39m/var[0m...
-[[0;1;31mFAILED[0m] Failed unmounting [0;1;39m/var[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39m/sysroot[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39mEFI System Partition Automount[0m.
-[[0;32m  OK  [0m] Unmounted [0;1;39mTemporary Directory /tmp[0m.
-[[0;32m  OK  [0m] Unset automount [0;1;39mEFI System Partition Automount[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSwaps[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mUnmount All Filesystems[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-fsck[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Local File Systems[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate System Users[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRemount Root and Kernel File Systems[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mFile System Check on Root Device[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Shutdown[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mLate Shutdown Services[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSystem Reboot[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Reboot[0m.
-]3008;end=49d949bdc75847e6bc0f438720ed8592\[  329.320906] watchdog: watchdog0: watchdog did not stop!
-[  329.434454] (sd-umount)[2010]: Failed to unmount /run/shutdown/mounts/b7a3a0e5dbda5d23: Device or resource busy
-[  329.436398] watchdog: watchdog0: watchdog did not stop!
-[  329.454031] systemd-shutdown[1]: Unable to finalize remaining file systems, ignoring.
-[  329.506638] reboot: Restarting system
-[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
-[    0.368764] virt/tdx: TDX not supported by the host platform
-P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
-]3008;start=f1ca66b68b21413d8aa4d6cce54b5fb1;user=root;hostname=cachyos;machineid=948ded60f9194e4b85730b012447b475;bootid=c78316bb00c549d2b766753b56266c1f;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
-[[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
-         Expecting device [0;1;39m/dev/gpt-auto-root[0m...
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPath Units[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Socket (/dev/log)[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Sockets[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Netlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mudev Kernel Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mudev Varlink Socket[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
-         Starting [0;1;39mCreate List of Static Device Nodes[0m...
-         Starting [0;1;39mJournal Service[0m...
-         Starting [0;1;39mLoad Kernel Modules[0m...
-         Starting [0;1;39mGenerate Network Units from Kernel Command Line[0m...
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
-         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
-         Starting [0;1;39mdracut cmdline hook[0m...
-         Starting [0;1;39mApply Kernel Variables[0m...
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
-         Starting [0;1;39mCreate System Files and Directories[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut cmdline hook[0m.
-         Starting [0;1;39mdracut pre-udev hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-udev hook[0m.
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
-         Starting [0;1;39mdracut pre-trigger hook[0m...
-         Starting [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-trigger hook[0m.
-         Starting [0;1;39mColdplug All udev Devices[0m...
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
-         Starting [0;1;39mdracut initqueue hook[0m...
-         Expecting device [0;1;39m/dev/tpm0[0m...
-         Mounting [0;1;39mKernel Configuration File System[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
-         Starting [0;1;39mdracut pre-mount hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-mount hook[0m.
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
-         Starting [0;1;39mFile System Check on /dev/gpt-auto-root[0m...
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/gpt-auto-root[0m.
-         Mounting [0;1;39mRoot Partition[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Stopping [0;1;39mVirtual Console Setup[0m...
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Mounted [0;1;39mRoot Partition[0m.
-         Starting [0;1;39mbootc setup root[0m...
-         Starting [0;1;39mValidate File System Mount Constraints of /sysroot[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mbootc setup root[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root File System[0m.
-         Starting [0;1;39mMountpoints Configured in the Real Root[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mMountpoints Configured in the Real Root[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Default Target[0m.
-         Starting [0;1;39mdracut pre-pivot and cleanup hook[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-pivot and cleanup hook[0m.
-         Starting [0;1;39mCleaning Up and Shutting Down Daemons[0m...
-[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mTimer Units[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mTrusted Platform Module[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-pivot and cleanup hook[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Default Target[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Root Device[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd /usr File System[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote File Systems[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Remote File Systems[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-mount hook[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPath Units[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSlice Units[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSocket Units[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSystem Initialization[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSwaps[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mdracut initqueue hook[0m.
-         Stopping [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate System Files and Directories[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mLocal File Systems[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Local File Systems[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mColdplug All udev Devices[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-trigger hook[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Netlink Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mApply Kernel Variables[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad Kernel Modules[0m.
-         Stopping [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCleaning Up and Shutting Down Daemons[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRule-based Manager for Device Events and Files[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mudev Varlink Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-udev hook[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mdracut cmdline hook[0m.
-         Starting [0;1;39mCleanup udev Database[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mCreate List of Static Device Nodes[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCleanup udev Database[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSwitch Root[0m.
-         Starting [0;1;39mSwitch Root[0m...
-P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
-[0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
-
-]3008;start=0f74a421cd0a46a4a85add611f779dae;user=root;hostname=enclave;machineid=38b11d4cb4a5465eb0ad00b6f13c409b;bootid=c78316bb00c549d2b766753b56266c1f;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;1;31m SKIP [0m] Ordering cycle found, skipping [0;1;39mSocket Units[0m
-[[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-browser[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-extra[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-ssh[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/keyboxd[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/serial-getty[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mUser and Session Slice[0m.
-[[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
-[[0;32m  OK  [0m] Started [0;1;39mForward Password Requests to Wall Directory Watch[0m.
-[[0;32m  OK  [0m] Set up automount [0;1;39mArbitrary Executa…ormats File System Automount Point[0m.
-         Expecting device [0;1;39m/dev/ttyS0[0m...
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal dm-clone Devices[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mImage Downloads[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSwitch Root[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd File Systems[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Root File System[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal Integrity Protected Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote Integrity Protected Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mRemote Verity Protected Volumes[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal Verity Protected Volumes[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mDevice-mapper event daemon FIFOs[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mQuery the User Interactively for a Password[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mProcess Core Dump Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mCredential Encryption/Decryption[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mDisk Encryption Enrollment Service Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mFactory Reset Management[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mHostname Service Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Audit Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mDDI File System Mounter Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mConsole Output Muting Service Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Metrics Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Netlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mNamespace Resource Manager Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mDisk Repartitioning Service Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mReport System Basic Metrics Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mCGroup Report Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mReport Files Metrics Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mReport Signing Socket (Local Software Key)[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSystem Report Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mResolve Monitor Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mResolve Service Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSimple Block Device Backed Storage Provider[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSimple File System Backed Storage Provider[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSystem Install Tool[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSystem Updates[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mudev Varlink Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mUser Database Manager Socket[0m.
-         Mounting [0;1;39mHuge Pages File System[0m...
-         Mounting [0;1;39mPOSIX Message Queue File System[0m...
-         Mounting [0;1;39mKernel Debug File System[0m...
-         Mounting [0;1;39mKernel Trace File System[0m...
-         Mounting [0;1;39mTemporary Directory /tmp[0m...
-         Starting [0;1;39mLoad AppArmor profiles[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mbootc setup root[0m.
-         Starting [0;1;39mCreate List of Static Device Nodes[0m...
-         Mounting [0;1;39mFUSE Control File System[0m...
-         Starting [0;1;39mJournal Service[0m...
-         Starting [0;1;39mLoad Kernel Modules[0m...
-         Starting [0;1;39mGenerate Network Units from Kernel Command Line[0m...
-         Starting [0;1;39mRemount Root and Kernel File Systems[0m...
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
-         Starting [0;1;39mLoad udev Rules from Credentials[0m...
-         Starting [0;1;39mColdplug All udev Devices[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mHuge Pages File System[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mPOSIX Message Queue File System[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mKernel Trace File System[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mTemporary Directory /tmp[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mFUSE Control File System[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
-         Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
-         Starting [0;1;39mRebuild Hardware Database[0m...
-         Starting [0;1;39mFlush Journal to Persistent Storage[0m...
-         Starting [0;1;39mApply Kernel Variables[0m...
-         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
-         Starting [0;1;39mUser Database Manager[0m...
-[[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
-         Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
-         Starting [0;1;39mLoad Kernel Module tun[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module tun[0m.
-         Starting [0;1;39mNamespace Resource Manager[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
-[[0m[0;31m*     [0m] (1 of 5) A start job is running for…vice Initialization (5s / 3min 1s)
-M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for…vice Initialization (6s / 3min 1s)
-M[K[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
-[K[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-         Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
-         Starting [0;1;39mLoad/Save OS Random Seed[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
-         Starting [0;1;39mCreate System Users[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate System Users[0m.
-         Starting [0;1;39mJournal Metrics Report Socket[0m...
-         Starting [0;1;39mJournal Log Access Socket[0m...
-         Starting [0;1;39mNetwork Name Resolution[0m...
-         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mJournal Log Access Socket[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
-[[0;32m  OK  [0m] Set up automount [0;1;39mEFI System Partition Automount[0m.
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
-[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
-         Expecting device [0;1;39m/dev/tpm0[0m...
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mVirtual Machines and Containers[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader Control Service Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mDisk Image Download Service Socket[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension Image Management[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader UKI Auto-Link on Completed System Update[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension and …Refresh on Completed System Update[0m.
-         Starting [0;1;39mUpdate Boot Loader Random Seed[0m...
-         Starting [0;1;39mAutomatic Boot Loader Update[0m...
-         Starting [0;1;39mCreate System Files and Directories[0m...
-         Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
-         Starting [0;1;39mListen Kernel Core Dump Socket[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
-         Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m...
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
-         Starting [0;1;39mKernel Core Pattern Register[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
-         Starting [0;1;39mSecurity Audit Logging Service[0m...
-         Starting [0;1;39mRebuild Dynamic Linker Cache[0m...
-[[0;32m  OK  [0m] Started [0;1;39mSecurity Audit Logging Service[0m.
-         Starting [0;1;39mLoad Audit Rules[0m...
-         Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
          Mounting [0;1;39mEFI System Partition Automount[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
          Starting [0;1;39mUpdate is Completed[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mUpdate is Completed[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
 [[0;32m  OK  [0m] Started [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
 [[0;32m  OK  [0m] Started [0;1;39mNightly Enclave backup[0m.
@@ -925,17 +342,583 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mCockpit Web Service Socket[0m...
          Starting [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m...
          Starting [0;1;39mNetfilter Tables[0m...
+         Starting [0;1;39mSSH Key Generation[0m...
+         Starting [0;1;39mHome Area Manager[0m...
+         Starting [0;1;39mUser Login Management[0m...
+[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mNetfilter Tables[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mCockpit Web Service Socket[0m.
+[[0;32m  OK  [0m] Started [0;1;39mHome Area Manager[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mHome Area Activation[0m.
+         Starting [0;1;39mNetwork Management[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
+         Starting [0;1;39mOpenSSH Daemon[0m...
+         Starting [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
+         Starting [0;1;39mWait for Network to be Online[0m...
+         Starting [0;1;39mPermit User Sessions[0m...
+[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for Network to be Online[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mNetwork is Online[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
+         Starting [0;1;39mCockpit issue updater service[0m...
+         Starting [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
+         Starting [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
+[[0;32m  OK  [0m] Started [0;1;39mEnclave first-boot setup w…port 8090; off once setup is done)[0m.
+[[0;32m  OK  [0m] Started [0;1;39mGetty on tty1[0m.
+[[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCockpit issue updater service[0m.
+[[0;32m  OK  [0m] Started [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
+         Starting [0;1;39mPost-update health check;…to the previous image on failure[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mPost-update health check;…k to the previous image on failure[0m.
+[[0;32m  OK  [0m] Started [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mMulti-User System[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mGraphical Interface[0m.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=cc89257dbe38428892c317bc993afb63;user=root;hostname=enclave;machineid=1acb985e6b1546fdac707541e07861b0;bootid=3f464e29edb942b7ac5c24a2a0e47b57;pid=876;pidfdid=4228;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a48327fdf5e84973ae6359ac08381b24;type=service\P+q6E616D65\
+CachyOS 7.3.6-3-cachyos (ttyS0)
+
+
+  Set up this machine: on a computer on the same network, open
+    http://10.0.2.15:8090
+  and enter PIN 687743
+
+Web console: https://localhost:9090/ or https://10.0.2.15:9090/
+
+DEMO BUILD: login enclave / enclave-demo
+enclave login: [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-creds[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-validatefs[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mGraphical Interface[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mMulti-User System[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLogin Prompts[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mVirtual Machines and Containers[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mHost and Network Name Lookups[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Verity Protected Volumes[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSSH Access Available[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mTimer Units[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNightly Enclave backup[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mHourly policy pack check[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mPodman auto-update timer[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mDaily verification of password and group files[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mDaily Cleanup of Temporary Directories[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSystem Time Set[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mTrusted Platform Module[0m.
+         Stopping [0;1;39mCockpit Web Service Socket[0m...
+[[0;32m  OK  [0m] Closed [0;1;39mGnuPG network certificate m…ent daemon for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/dirmngr[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a… browsers) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent-browser[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a…estricted) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent-extra[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent (…emulation) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent-ssh[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a…rase cache for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/gpg-agent[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mGnuPG public key management service for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/keyboxd[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mAuthorization Manager Agent Helper[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mOpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local)[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mHostname Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mDisk Image Download Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mVirtual Machine and Container Registration Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mDDI File System Mounter Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mConsole Output Muting Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mDisk Repartitioning Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mCGroup Report Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mReport Files Metrics Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mReport Signing Socket (Local Software Key)[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mSystem Install Tool[0m.
+         Stopping [0;1;39mRestore /run/initramfs on shutdown[0m...
+         Stopping [0;1;39mEnclave fleet agent (enro…alth, ship audit, apply updates)[0m...
+         Stopping [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
+         Stopping [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
+         Stopping [0;1;39mGetty on tty1[0m...
+         Stopping [0;1;39mSerial Getty on ttyS0[0m...
+         Stopping [0;1;39mOpenSSH Daemon[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mSave Transient machine-id to Disk[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mFirst Boot Complete[0m.
+         Stopping [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad udev Rules from Credentials[0m.
+         Stopping [0;1;39mUser Manager for UID 0[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mOpenSSH Daemon[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mGetty on tty1[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mSerial Getty on ttyS0[0m.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=cc89257dbe38428892c317bc993afb63\[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…8c61b353d14223e626ac809e463/merged[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/stor…958130f1b8ce7065f392c/userdata/shm[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39m/var/lib/containers/storage/overlay[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mUser Manager for UID 0[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mCockpit Web Service Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRestore /run/initramfs on shutdown[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/getty[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/serial-getty[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
+         Stopping [0;1;39mPermit User Sessions[0m...
+         Stopping [0;1;39mUser Runtime Directory /run/user/0[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39m/run/user/0[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mUser Runtime Directory /run/user/0[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mUser Slice of UID 0[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork is Online[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote File Systems[0m.
+         Stopping [0;1;39mHome Area Activation[0m...
+         Stopping [0;1;39mUser Login Management[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mWait for Network to be Online[0m.
+         Stopping [0;1;39mNetwork Management[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mUser Login Management[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Activation[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mUser Login Management Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Metrics Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Netlink Socket[0m.
+         Stopping [0;1;39mHome Area Manager[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Manager[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPath Units[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSlice Units[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mUser and Session Slice[0m.
+         Stopping [0;1;39mComposefs Finalize Staged Deployment[0m...
+         Stopping [0;1;39mD-Bus System Message Bus[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mD-Bus System Message Bus[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mD-Bus System Message Bus Socket[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSystem Initialization[0m.
+[[0;32m  OK  [0m] Unset automount [0;1;39mArbitrary Executab…ormats File System Automount Point[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal dm-clone Devices[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mForward Password Requests to Wall Directory Watch[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mImage Downloads[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Verity Protected Volumes[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mUpdate Boot Loader Random Seed[0m.
+         Stopping [0;1;39mKernel Core Pattern Register[0m...
+         Stopping [0;1;39mNamespace Resource Manager[0m...
+         Stopping [0;1;39mLoad/Save OS Random Seed[0m...
+         Stopping [0;1;39mNetwork Time Synchronization[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mUpdate is Completed[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRebuild Dynamic Linker Cache[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mAutomatic Boot Loader Update[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRebuild Hardware Database[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRebuild Journal Catalog[0m.
+         Stopping [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mNamespace Resource Manager[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Time Synchronization[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mKernel Core Pattern Register[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad/Save OS Random Seed[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNamespace Resource Manager Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate /var/lib/systemd for early boot services[0m.
+         Stopping [0;1;39mNetwork Name Resolution[0m...
+         Stopping [0;1;39mListen Kernel Core Dump Socket[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mListen Kernel Core Dump Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Name Resolution[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mResolve Monitor Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mResolve Service Varlink Socket[0m.
+         Stopping [0;1;39mSecurity Audit Logging Service[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mProcess Core Dump Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad Kernel Modules[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mSecurity Audit Logging Service[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate System Files and Directories[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mComposefs Finalize Staged Deployment[0m.
+         Stopping [0;1;39mHold /boot Open for Composefs Finalize Staged Deployment[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mHold /boot Open for Composefs Finalize Staged Deployment[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal File Systems[0m.
+         Unmounting [0;1;39mEFI System Partition Automount[0m...
+         Unmounting [0;1;39m/sysroot[0m...
+         Unmounting [0;1;39mTemporary Directory /tmp[0m...
+         Unmounting [0;1;39m/var[0m...
+[[0;32m  OK  [0m] Unmounted [0;1;39m/sysroot[0m.
+[[0;1;31mFAILED[0m] Failed unmounting [0;1;39m/var[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39mTemporary Directory /tmp[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSwaps[0m.
+[[0;32m  OK  [0m] Unmounted [0;1;39mEFI System Partition Automount[0m.
+[[0;32m  OK  [0m] Unset automount [0;1;39mEFI System Partition Automount[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mUnmount All Filesystems[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-fsck[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Local File Systems[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate System Users[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRemount Root and Kernel File Systems[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mFile System Check on Root Device[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Shutdown[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLate Shutdown Services[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSystem Reboot[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Reboot[0m.
+]3008;end=806f4cbd6e634ab38f913[  136.773460] watchdog: watchdog0: watchdog did not stop!
+4c7c9bd3c14\[  136.846870] (sd-umount)[1854]: Failed to unmount /run/shutdown/mounts/0f8e7f8b49c1a5d7: Device or resource busy
+[  136.847661] watchdog: watchdog0: watchdog did not stop!
+[  136.858004] systemd-shutdown[1]: Unable to finalize remaining file systems, ignoring.
+[  136.866499] reboot: Restarting system
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
+[    0.120582] virt/tdx: TDX not supported by the host platform
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
+]3008;start=a781f096ff024211a7b27870091434de;user=root;hostname=cachyos;machineid=c4cf2a3bb4ab4f82b6b8a97e3be4fdae;bootid=74651aa09c914a6f86c4c2e154c43c56;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
+         Expecting device [0;1;39m/dev/gpt-auto-root[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPath Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Socket (/dev/log)[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Sockets[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Netlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Kernel Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Varlink Socket[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
+         Starting [0;1;39mCreate List of Static Device Nodes[0m...
+         Starting [0;1;39mJournal Service[0m...
+         Starting [0;1;39mLoad Kernel Modules[0m...
+         Starting [0;1;39mGenerate Network Units from Kernel Command Line[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
+         Starting [0;1;39mApply Kernel Variables[0m...
+         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+         Starting [0;1;39mdracut cmdline hook[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
+         Starting [0;1;39mCreate System Files and Directories[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mdracut cmdline hook[0m.
+         Starting [0;1;39mdracut pre-udev hook[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-udev hook[0m.
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
+[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
+         Starting [0;1;39mdracut pre-trigger hook[0m...
+         Starting [0;1;39mNetwork Management[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-trigger hook[0m.
+         Starting [0;1;39mColdplug All udev Devices[0m...
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
+         Starting [0;1;39mdracut initqueue hook[0m...
+         Expecting device [0;1;39m/dev/tpm0[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/gpt-auto-root[0m.
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root Device[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Stopping [0;1;39mVirtual Console Setup[0m...
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+         Mounting [0;1;39mKernel Configuration File System[0m...
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
+         Starting [0;1;39mdracut pre-mount hook[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-mount hook[0m.
+         Starting [0;1;39mFile System Check on /dev/gpt-auto-root[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/gpt-auto-root[0m.
+         Mounting [0;1;39mRoot Partition[0m...
+[[0;32m  OK  [0m] Mounted [0;1;39mRoot Partition[0m.
+         Starting [0;1;39mbootc setup root[0m...
+         Starting [0;1;39mValidate File System Mount Constraints of /sysroot[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mbootc setup root[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Root File System[0m.
+         Starting [0;1;39mMountpoints Configured in the Real Root[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mMountpoints Configured in the Real Root[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mInitrd Default Target[0m.
+         Starting [0;1;39mdracut pre-pivot and cleanup hook[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mdracut pre-pivot and cleanup hook[0m.
+         Starting [0;1;39mCleaning Up and Shutting Down Daemons[0m...
+[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mTimer Units[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mTrusted Platform Module[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-pivot and cleanup hook[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Default Target[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Root Device[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd /usr File System[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Remote File Systems[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-mount hook[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPath Units[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSlice Units[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSocket Units[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSystem Initialization[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSwaps[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut initqueue hook[0m.
+         Stopping [0;1;39mNetwork Management[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate System Files and Directories[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mLocal File Systems[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Local File Systems[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mColdplug All udev Devices[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-trigger hook[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCleaning Up and Shutting Down Daemons[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Netlink Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad Kernel Modules[0m.
+         Stopping [0;1;39mRule-based Manager for Device Events and Files[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mRule-based Manager for Device Events and Files[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mudev Varlink Socket[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-udev hook[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mdracut cmdline hook[0m.
+         Starting [0;1;39mCleanup udev Database[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mCreate List of Static Device Nodes[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCleanup udev Database[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSwitch Root[0m.
+         Starting [0;1;39mSwitch Root[0m...
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
+[0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
+
+]3008;start=2821693ff2a348c0a2136e1237c1450b;user=root;hostname=enclave;machineid=1acb985e6b1546fdac707541e07861b0;bootid=74651aa09c914a6f86c4c2e154c43c56;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;1;31m SKIP [0m] Ordering cycle found, skipping [0;1;39mCockpit Web Service Socket[0m
+[[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-browser[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-extra[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-ssh[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/keyboxd[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/serial-getty[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mUser and Session Slice[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
+[[0;32m  OK  [0m] Started [0;1;39mForward Password Requests to Wall Directory Watch[0m.
+[[0;32m  OK  [0m] Set up automount [0;1;39mArbitrary Executa…ormats File System Automount Point[0m.
+         Expecting device [0;1;39m/dev/ttyS0[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal dm-clone Devices[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mImage Downloads[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSwitch Root[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd File Systems[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Root File System[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Verity Protected Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Verity Protected Volumes[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDevice-mapper event daemon FIFOs[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mQuery the User Interactively for a Password[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mProcess Core Dump Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mCredential Encryption/Decryption[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDisk Encryption Enrollment Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mFactory Reset Management[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mHostname Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Audit Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDDI File System Mounter Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mConsole Output Muting Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Metrics Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Netlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNamespace Resource Manager Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDisk Repartitioning Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mReport System Basic Metrics Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mCGroup Report Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mReport Files Metrics Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mReport Signing Socket (Local Software Key)[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Report Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mResolve Monitor Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mResolve Service Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSimple Block Device Backed Storage Provider[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSimple File System Backed Storage Provider[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Install Tool[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Updates[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mUser Database Manager Socket[0m.
+         Mounting [0;1;39mHuge Pages File System[0m...
+         Mounting [0;1;39mPOSIX Message Queue File System[0m...
+         Mounting [0;1;39mKernel Debug File System[0m...
+         Mounting [0;1;39mKernel Trace File System[0m...
+         Mounting [0;1;39mTemporary Directory /tmp[0m...
+         Starting [0;1;39mLoad AppArmor profiles[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mbootc setup root[0m.
+         Starting [0;1;39mCreate List of Static Device Nodes[0m...
+         Mounting [0;1;39mFUSE Control File System[0m...
+         Starting [0;1;39mJournal Service[0m...
+         Starting [0;1;39mLoad Kernel Modules[0m...
+         Starting [0;1;39mGenerate Network Units from Kernel Command Line[0m...
+         Starting [0;1;39mRemount Root and Kernel File Systems[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
+         Starting [0;1;39mLoad udev Rules from Credentials[0m...
+         Starting [0;1;39mColdplug All udev Devices[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mHuge Pages File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mPOSIX Message Queue File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Trace File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mTemporary Directory /tmp[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mFUSE Control File System[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
+         Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
+         Starting [0;1;39mRebuild Hardware Database[0m...
+         Starting [0;1;39mFlush Journal to Persistent Storage[0m...
+         Starting [0;1;39mApply Kernel Variables[0m...
+         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
+         Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
+         Starting [0;1;39mUser Database Manager[0m...
+[[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
+         Starting [0;1;39mLoad Kernel Module tun[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module tun[0m.
+         Starting [0;1;39mNamespace Resource Manager[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+         Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
+         Starting [0;1;39mLoad/Save OS Random Seed[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
+         Starting [0;1;39mCreate System Users[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Users[0m.
+         Starting [0;1;39mJournal Metrics Report Socket[0m...
+         Starting [0;1;39mJournal Log Access Socket[0m...
+         Starting [0;1;39mNetwork Name Resolution[0m...
+         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Log Access Socket[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
+[[0;32m  OK  [0m] Set up automount [0;1;39mEFI System Partition Automount[0m.
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
+         Starting [0;1;39mNetwork Time Synchronization[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
+[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
+         Expecting device [0;1;39m/dev/tpm0[0m...
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mVirtual Machines and Containers[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader Control Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDisk Image Download Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension Image Management[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader UKI Auto-Link on Completed System Update[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension and …Refresh on Completed System Update[0m.
+         Starting [0;1;39mUpdate Boot Loader Random Seed[0m...
+         Starting [0;1;39mAutomatic Boot Loader Update[0m...
+         Starting [0;1;39mCreate System Files and Directories[0m...
+         Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
+         Starting [0;1;39mListen Kernel Core Dump Socket[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
+         Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/1-part2[0m.
+         Mounting [0;1;39mEFI System Partition Automount[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
+         Starting [0;1;39mSecurity Audit Logging Service[0m...
+         Starting [0;1;39mRebuild Dynamic Linker Cache[0m...
+[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
+         Starting [0;1;39mKernel Core Pattern Register[0m...
+[[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
+[[0;32m  OK  [0m] Started [0;1;39mSecurity Audit Logging Service[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
+         Starting [0;1;39mLoad Audit Rules[0m...
+         Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
+         Starting [0;1;39mUpdate is Completed[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mUpdate is Completed[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
+[[0;32m  OK  [0m] Started [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNightly Enclave backup[0m.
+[[0;32m  OK  [0m] Started [0;1;39mHourly policy pack check[0m.
+[[0;32m  OK  [0m] Started [0;1;39mPodman auto-update timer[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaily verification of password and group files[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaily Cleanup of Temporary Directories[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPath Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mD-Bus System Message Bus Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG network certifi…ent daemon for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a… browsers) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…estricted) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…emulation) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…rase cache for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG public key mana…nt service for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mAuthorization Manager Agent Helper[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mOpenSSH Server Socket…temd-ssh-generator, AF_UNIX Local)[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mUser Login Management Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mVirtual Machine and C…tainer Registration Service Socket[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
+         Starting [0;1;39mD-Bus System Message Bus[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
+[[0;32m  OK  [0m] Started [0;1;39mD-Bus System Message Bus[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRestore /run/initramfs on shutdown[0m.
+         Starting [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m...
+         Starting [0;1;39mNetfilter Tables[0m...
          Starting [0;1;39mHome Area Manager[0m...
          Starting [0;1;39mUser Login Management[0m...
 [[0;32m  OK  [0m] Started [0;1;39mHome Area Manager[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mHome Area Activation[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mCockpit Web Service Socket[0m.
+[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mNetfilter Tables[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
          Starting [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
          Starting [0;1;39mOpenSSH Daemon[0m...
@@ -946,8 +929,8 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
 [[0;32m  OK  [0m] Started [0;1;39mGetty on tty1[0m.
 [[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS0[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
 [[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mWait for Network to be Online[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork is Online[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
@@ -956,24 +939,24 @@ BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x3,0x0)
          Starting [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
 [[0;32m  OK  [0m] Started [0;1;39mEnclave first-boot setup w…port 8090; off once setup is done)[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-creds[0m.
-[[0;32m  OK  [0m] Started [0;1;39mCredential Encryption/Decryption (PID 866/UID 0)[0m.
+[[0;32m  OK  [0m] Started [0;1;39mCredential Encryption/Decryption (PID 845/UID 0)[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCockpit issue updater service[0m.
 [[0;32m  OK  [0m] Started [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
          Starting [0;1;39mPost-update health check;…to the previous image on failure[0m...
+[[0;32m  OK  [0m] Started [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mPost-update health check;…k to the previous image on failure[0m.
 [[0;32m  OK  [0m] Started [0;1;39mEnclave fleet agent (enrol…health, ship audit, apply updates)[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mMulti-User System[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mGraphical Interface[0m.
-[[0;32m  OK  [0m] Started [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=e3b23f07c35b4a7695810fd6b61ed882;user=root;hostname=enclave;machineid=38b11d4cb4a5465eb0ad00b6f13c409b;bootid=c78316bb00c549d2b766753b56266c1f;pid=862;pidfdid=4304;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=3c289bd8390c4cdeb8810b87157289d0;type=service\P+q6E616D65\
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=950ea8bd723f44c7906df41ea9164055;user=root;hostname=enclave;machineid=1acb985e6b1546fdac707541e07861b0;bootid=74651aa09c914a6f86c4c2e154c43c56;pid=841;pidfdid=4276;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=6408d436151b4f598624619a280f36a7;type=service\P+q6E616D65\
 CachyOS 7.3.6-3-cachyos (ttyS0)
 
 
   Set up this machine: on a computer on the same network, open
     http://10.0.2.15:8090
-  and enter PIN 442425
+  and enter PIN 014565
 
-Web console: https://localhost:9090/ or https://10.0.2.15:9090/
+Activate the web console with: systemctl enable --now cockpit.socket
 
 DEMO BUILD: login enclave / enclave-demo
 enclave login: 

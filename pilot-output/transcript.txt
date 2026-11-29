@@ -18,8 +18,8 @@ Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hos
 PASS  fleet config generated from client.json
 
 == Local model
-HTTP 502 
-FAIL  local model answers
+HTTP 200 Hello, how can I help you today?
+PASS  local model answers
 
 == Model sizing
 ENCLAVE_ACCEL=cpu
@@ -63,15 +63,15 @@ PASS  setup wizard is up on first boot
 
 
 == Encrypted backup and restore
-Backup key created (id 94836c03ec98).
+Backup key created (id b7253312ab0f).
 
 Recovery code. Write it down and keep it somewhere safe, away from this machine.
 You need it to restore onto a new machine. It is not shown again.
 
 
-backed up 12 files to /var/tmp/bk/enclave-enclave-20261129-181556.ebk
-2026-11-29 18:15  enclave-enclave-20261129-181556.ebk  host=enclave key=94836c03ec98  0.0 MB
-backup OK: 12 files from enclave, made 2026-11-29T18:15:56Z
+backed up 12 files to /var/tmp/bk/enclave-enclave-20261129-192905.ebk
+2026-11-29 19:29  enclave-enclave-20261129-192905.ebk  host=enclave key=b7253312ab0f  0.0 MB
+backup OK: 12 files from enclave, made 2026-11-29T19:29:05Z
 PASS  backup verifies
 PASS  backup is encrypted
 PASS  restore dry run lists files
@@ -81,24 +81,17 @@ X-Enclave-Backend: local
 X-Enclave-Rerouted: true
 PASS  internal request to a cloud model is kept local
 
-== Enclave Harness CLI -> OS gateway
-gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
-Hello! How can I assist you today?
-
-── 0 in · 0 out · 0 tools · 41.3s
-PASS
-PASS  Harness end to end script
-PASS  gateway audit shows the Harness
+SKIP  Harness (no binary provided)
 SKIP  anthropic (no key provided)
 SKIP  openai (no key provided)
 
 == Audit
-audit log OK: 3 entries, hash chain intact
+audit log OK: 2 entries, hash chain intact
 
 == Units
 PASS  no failed units
 
-RESULT: FAIL
+RESULT: PASS
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
 
 == After fleet update
@@ -121,8 +114,8 @@ status:
         image: /var/lib/enclave-fleet/updates/next.oci.tar
         transport: oci-archive
       version: null
-      timestamp: 2026-11-29T18:01:11.972729750Z
-      imageDigest: sha256:134da48854300c42e033a66ab8e2f8b484b0c1214ba50bda510e30a7e485e25e
+      timestamp: 2026-11-29T19:22:35.836949092Z
+      imageDigest: sha256:b3764c35ab8985ae4c65b8b7d07c69dfb949348afccc895e122d89c9053b30e2
       architecture: amd64
     cachedUpdate: null
     incompatible: false

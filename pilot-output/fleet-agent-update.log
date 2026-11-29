@@ -1,81 +1,81 @@
-Nov 29 18:16:40 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:16:40 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:16:40 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:16:40 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:16:40 enclave enclave-fleet-agent[1300]: 2026/11/29 18:16:40 enrolled as dev-c5b73873456b for client pilot
-Nov 29 18:16:40 enclave enclave-fleet-agent[1300]: 2026/11/29 18:16:40 up to date
-Nov 29 18:17:00 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:17:00 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:17:00 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:00 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:01 enclave enclave-lockdown[1435]: locked: Locked by the pilot test
-Nov 29 18:17:01 enclave enclave-fleet-agent[1361]: 2026/11/29 18:17:01 command cmd-9c746ec19be2 lock: ok=true
-Nov 29 18:17:01 enclave enclave-fleet-agent[1361]: 2026/11/29 18:17:01 up to date
-Nov 29 18:17:16 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:17:16 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:17:16 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:16 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:16 enclave enclave-fleet-agent[1484]: 2026/11/29 18:17:16 up to date
-Nov 29 18:17:27 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:17:27 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:17:27 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:27 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:28 enclave enclave-lockdown[1632]: unlocked
-Nov 29 18:17:28 enclave enclave-fleet-agent[1536]: 2026/11/29 18:17:28 command cmd-ae9b2792009e unlock: ok=true
-Nov 29 18:17:28 enclave enclave-fleet-agent[1536]: 2026/11/29 18:17:28 up to date
-Nov 29 18:18:44 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:18:44 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:18:44 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:18:44 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:18:45 enclave bootc[1726]: Starting composefs switch operation
-Nov 29 18:20:03 enclave bootc[1726]: Pulling composefs image oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
-Nov 29 18:20:03 enclave bootc[1726]: Direct pull: fetching oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar into composefs repository
-Nov 29 18:20:12 enclave bootc[1726]: Pulled image into composefs repository
-Nov 29 18:20:17 enclave bootc[1726]: Starting composefs garbage collection
-Nov 29 18:20:18 enclave enclave-fleet-agent[1691]: 2026/11/29 18:20:18 staged oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
-Nov 29 18:20:18 enclave enclave-fleet-agent[1691]: 2026/11/29 18:20:18 rebooting into oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
-Nov 29 18:20:18 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:20:19 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:20:19 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:20:19 enclave systemd[1]: enclave-fleet-agent.service: Consumed 1min 18.002s CPU time over 1min 34.307s wall clock time, 2.9G memory peak.
-Nov 29 18:16:40 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:16:40 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:16:40 enclave enclave-fleet-agent[1300]: 2026/11/29 18:16:40 enrolled as dev-c5b73873456b for client pilot
-Nov 29 18:16:40 enclave enclave-fleet-agent[1300]: 2026/11/29 18:16:40 up to date
-Nov 29 18:17:00 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:17:00 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:17:00 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:00 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:01 enclave enclave-lockdown[1435]: locked: Locked by the pilot test
-Nov 29 18:17:01 enclave enclave-fleet-agent[1361]: 2026/11/29 18:17:01 command cmd-9c746ec19be2 lock: ok=true
-Nov 29 18:17:01 enclave enclave-fleet-agent[1361]: 2026/11/29 18:17:01 up to date
-Nov 29 18:17:16 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:17:16 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:17:16 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:16 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:16 enclave enclave-fleet-agent[1484]: 2026/11/29 18:17:16 up to date
-Nov 29 18:17:27 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:17:27 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:17:27 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:27 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:17:28 enclave enclave-lockdown[1632]: unlocked
-Nov 29 18:17:28 enclave enclave-fleet-agent[1536]: 2026/11/29 18:17:28 command cmd-ae9b2792009e unlock: ok=true
-Nov 29 18:17:28 enclave enclave-fleet-agent[1536]: 2026/11/29 18:17:28 up to date
-Nov 29 18:18:44 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:18:44 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:18:44 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:18:44 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:18:45 enclave bootc[1726]: Starting composefs switch operation
-Nov 29 18:20:03 enclave bootc[1726]: Pulling composefs image oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
-Nov 29 18:20:03 enclave bootc[1726]: Direct pull: fetching oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar into composefs repository
-Nov 29 18:20:12 enclave bootc[1726]: Pulled image into composefs repository
-Nov 29 18:20:17 enclave bootc[1726]: Starting composefs garbage collection
-Nov 29 18:20:18 enclave enclave-fleet-agent[1691]: 2026/11/29 18:20:18 staged oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
-Nov 29 18:20:18 enclave enclave-fleet-agent[1691]: 2026/11/29 18:20:18 rebooting into oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
-Nov 29 18:20:18 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
-Nov 29 18:20:19 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
-Nov 29 18:20:19 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:20:19 enclave systemd[1]: enclave-fleet-agent.service: Consumed 1min 18.002s CPU time over 1min 34.307s wall clock time, 2.9G memory peak.
--- Boot c78316bb00c549d2b766753b56266c1f --
-Nov 29 18:20:48 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
-Nov 29 18:20:51 enclave enclave-fleet-agent[930]: 2026/11/29 18:20:51 up to date
+Nov 29 19:28:41 enclave enclave-fleet-agent[924]: 2026/11/29 19:28:41 cycle failed: not enrolled and no enroll token: open /var/lib/enclave-fleet/enroll-token: no such file or directory
+Nov 29 19:29:06 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:06 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:06 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:06 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:06 enclave enclave-fleet-agent[1219]: 2026/11/29 19:29:06 enrolled as dev-96efb79fb0b4 for client pilot
+Nov 29 19:29:06 enclave enclave-fleet-agent[1219]: 2026/11/29 19:29:06 up to date
+Nov 29 19:29:26 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:26 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:26 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:26 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:27 enclave enclave-fleet-agent[1284]: 2026/11/29 19:29:27 command cmd-697904370d93 lock: ok=true
+Nov 29 19:29:27 enclave enclave-fleet-agent[1284]: 2026/11/29 19:29:27 up to date
+Nov 29 19:29:42 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:42 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:42 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:42 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:42 enclave enclave-fleet-agent[1409]: 2026/11/29 19:29:42 up to date
+Nov 29 19:29:52 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:52 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:52 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:52 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:52 enclave enclave-lockdown[1557]: unlocked
+Nov 29 19:29:52 enclave enclave-fleet-agent[1461]: 2026/11/29 19:29:52 command cmd-be572a0cc1e9 unlock: ok=true
+Nov 29 19:29:52 enclave enclave-fleet-agent[1461]: 2026/11/29 19:29:52 up to date
+Nov 29 19:30:26 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:30:26 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:30:26 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:30:26 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:30:26 enclave bootc[1639]: Starting composefs switch operation
+Nov 29 19:30:31 enclave bootc[1639]: Pulling composefs image oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
+Nov 29 19:30:31 enclave bootc[1639]: Direct pull: fetching oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar into composefs repository
+Nov 29 19:30:43 enclave bootc[1639]: Pulled image into composefs repository
+Nov 29 19:30:46 enclave bootc[1639]: Starting composefs garbage collection
+Nov 29 19:30:46 enclave enclave-fleet-agent[1609]: 2026/11/29 19:30:46 staged oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
+Nov 29 19:30:46 enclave enclave-fleet-agent[1609]: 2026/11/29 19:30:46 rebooting into oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
+Nov 29 19:30:46 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:30:47 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:30:47 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:30:47 enclave systemd[1]: enclave-fleet-agent.service: Consumed 6.221s CPU time over 20.397s wall clock time, 2.9G memory peak.
+Nov 29 19:29:06 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:06 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:06 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:06 enclave enclave-fleet-agent[1219]: 2026/11/29 19:29:06 enrolled as dev-96efb79fb0b4 for client pilot
+Nov 29 19:29:06 enclave enclave-fleet-agent[1219]: 2026/11/29 19:29:06 up to date
+Nov 29 19:29:26 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:26 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:26 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:26 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:27 enclave enclave-fleet-agent[1284]: 2026/11/29 19:29:27 command cmd-697904370d93 lock: ok=true
+Nov 29 19:29:27 enclave enclave-fleet-agent[1284]: 2026/11/29 19:29:27 up to date
+Nov 29 19:29:42 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:42 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:42 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:42 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:42 enclave enclave-fleet-agent[1409]: 2026/11/29 19:29:42 up to date
+Nov 29 19:29:52 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:29:52 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:29:52 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:52 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:29:52 enclave enclave-lockdown[1557]: unlocked
+Nov 29 19:29:52 enclave enclave-fleet-agent[1461]: 2026/11/29 19:29:52 command cmd-be572a0cc1e9 unlock: ok=true
+Nov 29 19:29:52 enclave enclave-fleet-agent[1461]: 2026/11/29 19:29:52 up to date
+Nov 29 19:30:26 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:30:26 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:30:26 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:30:26 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:30:26 enclave bootc[1639]: Starting composefs switch operation
+Nov 29 19:30:31 enclave bootc[1639]: Pulling composefs image oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
+Nov 29 19:30:31 enclave bootc[1639]: Direct pull: fetching oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar into composefs repository
+Nov 29 19:30:43 enclave bootc[1639]: Pulled image into composefs repository
+Nov 29 19:30:46 enclave bootc[1639]: Starting composefs garbage collection
+Nov 29 19:30:46 enclave enclave-fleet-agent[1609]: 2026/11/29 19:30:46 staged oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
+Nov 29 19:30:46 enclave enclave-fleet-agent[1609]: 2026/11/29 19:30:46 rebooting into oci-archive:/var/lib/enclave-fleet/updates/next.oci.tar
+Nov 29 19:30:46 enclave systemd[1]: Stopping Enclave fleet agent (enroll, report health, ship audit, apply updates)...
+Nov 29 19:30:47 enclave systemd[1]: enclave-fleet-agent.service: Deactivated successfully.
+Nov 29 19:30:47 enclave systemd[1]: Stopped Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:30:47 enclave systemd[1]: enclave-fleet-agent.service: Consumed 6.221s CPU time over 20.397s wall clock time, 2.9G memory peak.
+-- Boot 74651aa09c914a6f86c4c2e154c43c56 --
+Nov 29 19:31:00 enclave systemd[1]: Started Enclave fleet agent (enroll, report health, ship audit, apply updates).
+Nov 29 19:31:01 enclave enclave-fleet-agent[917]: 2026/11/29 19:31:01 up to date

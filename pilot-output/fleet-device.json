@@ -1,8 +1,8 @@
 {
-  "id": "dev-c5b73873456b",
+  "id": "dev-96efb79fb0b4",
   "client": "pilot",
   "channel": "stable",
-  "audit_entries": 3,
+  "audit_entries": 2,
   "booted": "localhost/enclave-os-pilot:1",
   "hw": {
     "ENCLAVE_ACCEL": "cpu",
@@ -26,7 +26,7 @@
   "health": {
     "cpus": 4,
     "mem_total_mb": 7925,
-    "disk_free_gb": 17.6,
+    "disk_free_gb": 17.3,
     "gateway_ok": true,
     "model_ok": true,
     "model": "default.gguf",
