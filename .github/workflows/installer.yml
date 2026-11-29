@@ -59,14 +59,16 @@ jobs:
       - name: Seal it (signed systemd-boot + signed UKI with composefs digest)
         run: |
           set -o pipefail
-          docker buildx build --progress=plain --load -f build/seal/Containerfile --build-arg IMAGE="$IMG" \
+          docker save "$IMG" | sudo podman load
+          docker system prune -af >/dev/null; docker buildx prune -af >/dev/null
+          # Build in podman storage: the digest bootc checks at install must be
+          # computed on exactly the layers bootc will read, with no re-export.
+          sudo podman build -f build/seal/Containerfile --build-arg IMAGE="$IMG" \
             --build-context keys=work/sb-public \
             --secret id=sb_key,src=work/sb/db.key --secret id=sb_cert,src=work/sb/db.crt \
-            -t "$SEALED" . 2>&1 | tee work/seal.log | grep -E '^#[0-9]+ (\[|DONE|ERROR)|Signature|error' || true
+            -t "$SEALED" . 2>&1 | tee work/seal.log | grep -E '^STEP|Signature|rror' || true
           tail -n 60 work/seal.log > "$OUT/seal-tail.log"
-          docker image inspect "$SEALED" >/dev/null
-          docker save "$SEALED" | sudo podman load
-          docker system prune -af >/dev/null; docker buildx prune -af >/dev/null
+          sudo podman image exists "$SEALED"
           df -h /mnt
 
       - name: Make installer USB image
