@@ -86,14 +86,14 @@ jobs:
           echo "::add-mask::$ADMIN"
           "$RUNNER_TEMP/enclave-fleetd" -data work/fleet enroll-token pilot > work/enroll-token
           ENCLAVE_FLEET_ADMIN_TOKEN=$ADMIN nohup "$RUNNER_TEMP/enclave-fleetd" -listen :8443 -data work/fleet > "$OUT/fleetd.log" 2>&1 &
-          mkdir -p work/tpm
-          swtpm socket --tpmstate dir=work/tpm --ctrl type=unixio,path=work/tpm/sock --tpm2 --daemon
+          mkdir -p /tmp/enclave-tpm
+          swtpm socket --tpmstate dir=/tmp/enclave-tpm --ctrl type=unixio,path=/tmp/enclave-tpm/sock --tpm2 --daemon
           cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars.fd
           sudo qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35 \
             -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
             -drive if=pflash,format=raw,file=work/vars.fd \
             -drive file=work/pilot.img,format=raw,if=virtio \
-            -chardev socket,id=chrtpm,path=work/tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
+            -chardev socket,id=chrtpm,path=/tmp/enclave-tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
             -netdev user,id=n0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=n0 \
             -display none -serial file:"$OUT/serial.log" -daemonize
           for i in $(seq 1 60); do ssh $SSHOPTS -p 2222 root@localhost true 2>/dev/null && { echo "SSH up after $((i*5))s"; break; }; sleep 5; done
