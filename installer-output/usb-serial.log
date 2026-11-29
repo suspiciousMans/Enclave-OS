@@ -1,8 +1,12 @@
 [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
 BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
- [1m[37m[40m[0m[37m[40m[2J[01;01H[15;32H[1m[30m[47m[0m[30m[47m              Arch Linux              [16;32H[1m[37m[40m[0m[37m[40m    Reboot Into Firmware Interface    [17;32H[1m[37m[40m[0m[37m[40m   Enroll Secure Boot keys: enclave   [19;01H[1m[37m[40m[0m[37m[40m                                            Boot in 3s.                                            [18;29H[1m[37m[40m[0m[37m[40m────────────────────────────────────────────[19;01H[1m[37m[40m[0m[37m[40m                                            Boot in 2s.                                            [18;29H[1m[37m[40m[0m[37m[40m────────────────────────────────────────────[19;01H[1m[37m[40m[0m[37m[40m                                            Boot in 1s.                                            [18;29H[1m[37m[40m[0m[37m[40m────────────────────────────────────────────[1m[37m[40m[0m[37m[40m[2J[01;01H[    0.289594] virt/tdx: TDX not supported by the host platform
+[1m[37m[40m[0m[37m[40m[2J[01;01HEnrolling secure boot keys from directory: \loader\keys\auto
+[1m[37m[40m[0m[37m[40mCustom Secure Boot keys successfully enrolled, rebooting the system now!
+[1m[37m[40m[0m[37m[40m[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
+ [1m[37m[40m[0m[37m[40m[2J[01;01H[15;33H[1m[30m[47m[0m[30m[47m             Arch Linux             [16;33H[1m[37m[40m[0m[37m[40m   Reboot Into Firmware Interface   [18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 3s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 2s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 1s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[1m[37m[40m[0m[37m[40m[2J[01;01H[    0.323187] virt/tdx: TDX not supported by the host platform
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
-]3008;start=5cdbe31a28ae4bba8024450613a43fea;user=root;hostname=cachyos;machineid=d0a75ebf8d524bdc816b896f42fbc33a;bootid=8dfd67a8edef4677b676e0c94fdfaae0;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
+]3008;start=74011f79f437455284ce3dd3bdf0268f;user=root;hostname=cachyos;machineid=87cc711b5f954f3ba3ad56f44a5629b9;bootid=24d0a41aa68a4da0a45b2011fc62f5ad;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
 [[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
          Expecting device [0;1;39m/dev/gpt-auto-root[0m...
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
@@ -22,18 +26,18 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
-         Starting [0;1;39mdracut cmdline hook[0m...
          Starting [0;1;39mApply Kernel Variables[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+         Starting [0;1;39mdracut cmdline hook[0m...
+         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
          Starting [0;1;39mCreate System Files and Directories[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut cmdline hook[0m.
          Starting [0;1;39mdracut pre-udev hook[0m...
@@ -122,44 +126,11 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
 [0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
 
-]3008;start=b2df5d2a5252425c905e6c74464e22ad;user=root;hostname=enclave;machineid=da67fbec49ef470cb06e64c2d340cf89;bootid=8dfd67a8edef4677b676e0c94fdfaae0;pid=1;pidfdid=1;comm=systemd;type=boot\[    8.260985] systemd-imds-generator[428]: Failed to open hwdb: No such file or directory
-[    9.202504] (generato[415]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
-[    9.510256] systemd[1]: Failed to preset all unit /etc/systemd/system/autovt@.service: Read-only file system
-[    9.510354] systemd[1]: Failed to preset all unit: Unit /etc/systemd/system/getty.target.wants/getty@tty1.service does not exist
-[    9.510384] systemd[1]: Failed to preset all unit /etc/systemd/system/multi-user.target.wants/machines.target: Read-only file system
-[    9.510410] systemd[1]: Failed to preset all unit /etc/systemd/system/ctrl-alt-del.target: Read-only file system
-[    9.510433] systemd[1]: Failed to preset all unit /etc/systemd/system/multi-user.target.wants/remote-cryptsetup.target: Read-only file system
-[    9.510461] systemd[1]: Failed to preset all unit /etc/systemd/system/multi-user.target.wants/remote-fs.target: Read-only file system
-[    9.510485] systemd[1]: Failed to preset all unit /etc/systemd/system/multi-user.target.wants/remote-integritysetup.target: Read-only file system
-[    9.510510] systemd[1]: Failed to preset all unit /etc/systemd/system/multi-user.target.wants/remote-veritysetup.target: Read-only file system
-[    9.510554] systemd[1]: Failed to preset all unit /etc/systemd/system/sysinit.target.wants/systemd-boot-clear-sysfail.service: Read-only file system
-[    9.510581] systemd[1]: Failed to preset all unit /etc/systemd/system/sysinit.target.wants/systemd-boot-update.service: Read-only file system
-[    9.510606] systemd[1]: Failed to preset all unit /etc/systemd/system/sysinit.target.wants/systemd-confext.service: Read-only file system
-[    9.510631] systemd[1]: Failed to preset all unit /etc/systemd/system/sysinit.target.wants/systemd-coredumpd.service: Read-only file system
-[    9.510657] systemd[1]: Failed to preset all unit: Unit /etc/systemd/system/systemd-homed.service.wants/systemd-homed-activate.service does not exist
-[    9.510683] systemd[1]: Failed to preset all unit /etc/systemd/system/dbus-org.freedesktop.home1.service: Read-only file system
-[    9.510708] systemd[1]: Failed to preset all unit /etc/systemd/system/multi-user.target.wants/systemd-homed.service: Read-only file system
-[    9.510764] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-journalctl-metrics.socket: Read-only file system
-[    9.510792] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-journald-audit.socket: Read-only file system
-[    9.510819] systemd[1]: Failed to preset all unit: Unit /etc/systemd/system/systemd-journald.service.wants/systemd-journald-audit.socket does not exist
-[    9.510850] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-mountfsd.socket: Read-only file system
-[    9.510875] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-nsresourced.socket: Read-only file system
-[    9.510902] systemd[1]: Failed to preset all unit /etc/systemd/system/sysinit.target.wants/systemd-pstore.service: Read-only file system
-[    9.510928] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report-basic.socket: Read-only file system
-[    9.510969] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report-cgroup.socket: Read-only file system
-[    9.510995] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report-files.socket: Read-only file system
-[    9.511020] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report-sign-plain.socket: Read-only file system
-[    9.511046] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report-sign-tpm2.socket: Read-only file system
-[    9.511072] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report-sign-tsm.socket: Read-only file system
-[    9.511098] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-report.socket: Read-only file system
-[    9.511123] systemd[1]: Failed to preset all unit /etc/systemd/system/sysinit.target.wants/systemd-sysext.service: Read-only file system
-[    9.511148] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-sysupdate-notify-bootctl.socket: Read-only file system
-[    9.512815] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-sysupdate-notify-pcrlock.socket: Read-only file system
-[    9.512845] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-sysupdate-notify-sysext.socket: Read-only file system
-[    9.512892] systemd[1]: Failed to preset all unit: Unit /etc/systemd/system/factory-reset.target.wants/systemd-tpm2-clear.service does not exist
-[    9.512918] systemd[1]: Failed to preset all unit /etc/systemd/system/sockets.target.wants/systemd-userdbd.socket: Read-only file system
+]3008;start=05e41df834734d70a8a76f8107b5af3f;user=root;hostname=enclave;machineid=b4b28054ad614316ba459f9c8733223b;bootid=24d0a41aa68a4da0a45b2011fc62f5ad;pid=1;pidfdid=1;comm=systemd;type=boot\[    7.666199] systemd-imds-generator[433]: Failed to open hwdb: No such file or directory
+[    8.770727] (generato[420]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
 [[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-browser[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-extra[0m.
@@ -177,6 +148,10 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Stopped target [0;1;39mInitrd File Systems[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mInitrd Root File System[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote Verity Protected Volumes[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal Verity Protected Volumes[0m.
@@ -187,11 +162,19 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Listening on [0;1;39mDisk Encryption Enrollment Service Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mFactory Reset Management[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mHostname Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Audit Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDDI File System Mounter Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mConsole Output Muting Service Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Metrics Varlink Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Varlink Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Netlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mNamespace Resource Manager Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mDisk Repartitioning Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mReport System Basic Metrics Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mCGroup Report Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mReport Files Metrics Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mReport Signing Socket (Local Software Key)[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Report Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mResolve Monitor Varlink Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mResolve Service Varlink Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mSimple Block Device Backed Storage Provider[0m.
@@ -199,6 +182,7 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Listening on [0;1;39mSystem Install Tool[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mSystem Updates[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mudev Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mUser Database Manager Socket[0m.
          Mounting [0;1;39mHuge Pages File System[0m...
          Mounting [0;1;39mPOSIX Message Queue File System[0m...
          Mounting [0;1;39mKernel Debug File System[0m...
@@ -216,9 +200,13 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
          Starting [0;1;39mLoad udev Rules from Credentials[0m...
          Starting [0;1;39mColdplug All udev Devices[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mValidate File System Mount Constraints of /sysroot[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
+         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
          Starting [0;1;39mApply Kernel Variables[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
+         Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
+         Starting [0;1;39mRebuild Hardware Database[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mHuge Pages File System[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mPOSIX Message Queue File System[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
@@ -226,97 +214,94 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Mounted [0;1;39mTemporary Directory /tmp[0m.
 [[0;32m  OK  [0m] Mounted [0;1;39mFUSE Control File System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+         Starting [0;1;39mFlush Journal to Persistent Storage[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
          Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
-         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mRemount Root and Kernel File Systems[0m.
-See 'systemctl status systemd-remount-fs.service' for details.
-         Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
-         Starting [0;1;39mFlush Journal to Persistent Storage[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+         Starting [0;1;39mUser Database Manager[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
+[[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
+         Starting [0;1;39mLoad Kernel Module tun[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module tun[0m.
+         Starting [0;1;39mNamespace Resource Manager[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Hardware Database[0m.
+[[0m[0;31m*     [0m] (1 of 5) A start job is running for…e Resource Manager (4s / 1min 30s)
+M[K[[0;32m  OK  [0m] Started [0;1;39mNamespace Resource Manager[0m.
+[K[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate /var/lib/systemd for early boot services[0m.
+         Starting [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m...
          Starting [0;1;39mLoad/Save OS Random Seed[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mFirst Boot Complete[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSync /etc/shadow and /etc/gshadow before systemd-sysusers[0m.
+         Starting [0;1;39mCreate System Users[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Users[0m.
+         Starting [0;1;39mJournal Metrics Report Socket[0m...
          Starting [0;1;39mJournal Log Access Socket[0m...
          Starting [0;1;39mNetwork Name Resolution[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
 [[0;32m  OK  [0m] Listening on [0;1;39mJournal Log Access Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Metrics Report Socket[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Set up automount [0;1;39mEFI System Partition Automount[0m.
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
+         Starting [0;1;39mNetwork Time Synchronization[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
+[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mVirtual Machines and Containers[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader Control Service Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mDisk Image Download Service Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension Image Management[0m.
-         Starting [0;1;39mCreate System Files and Directories[0m...
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mLoad/Save OS Random Seed[0m.
-See 'systemctl status systemd-random-seed.service' for details.
-[[0;32m  OK  [0m] Reached target [0;1;39mFirst Boot Complete[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader UKI Auto-Link on Completed System Update[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension and …Refresh on Completed System Update[0m.
          Starting [0;1;39mUpdate Boot Loader Random Seed[0m...
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mNetwork Time Synchronization[0m.
-See 'systemctl status systemd-timesyncd.service' for details.
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mNetwork Time Synchronization[0m.
-See 'systemctl status systemd-timesyncd.service' for details.
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mNetwork Time Synchronization[0m.
-See 'systemctl status systemd-timesyncd.service' for details.
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mNetwork Time Synchronization[0m.
-See 'systemctl status systemd-timesyncd.service' for details.
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mNetwork Time Synchronization[0m.
-See 'systemctl status systemd-timesyncd.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mNetwork Time Synchronization[0m.
-See 'systemctl status systemd-timesyncd.service' for details.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
-[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
-         Expecting device [0;1;39m/dev/disk/by-diskseq/4-part2[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad AppArmor profiles[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
-         Starting [0;1;39mSecurity Audit Logging Service[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSecurity Audit Logging Service[0m.
-See 'systemctl status auditd.service' for details.
-         Starting [0;1;39mLoad Audit Rules[0m...
-         Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
-[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
-         Starting [0;1;39mSecurity Audit Logging Service[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSecurity Audit Logging Service[0m.
-See 'systemctl status auditd.service' for details.
-         Starting [0;1;39mSecurity Audit Logging Service[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSecurity Audit Logging Service[0m.
-See 'systemctl status auditd.service' for details.
+         Starting [0;1;39mAutomatic Boot Loader Update[0m...
+         Starting [0;1;39mSave Transient machine-id to Disk[0m...
+         Starting [0;1;39mCreate System Files and Directories[0m...
+         Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
+         Starting [0;1;39mListen Kernel Core Dump Socket[0m...
          Starting [0;1;39mVirtual Console Setup[0m...
-         Starting [0;1;39mSecurity Audit Logging Service[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSecurity Audit Logging Service[0m.
-See 'systemctl status auditd.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mLoad Audit Rules[0m.
-See 'systemctl status audit-rules.service' for details.
-         Starting [0;1;39mSecurity Audit Logging Service[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSecurity Audit Logging Service[0m.
-See 'systemctl status auditd.service' for details.
-         Starting [0;1;39mLoad Audit Rules[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mLoad Audit Rules[0m.
-See 'systemctl status audit-rules.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSecurity Audit Logging Service[0m.
-See 'systemctl status auditd.service' for details.
 [[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
          Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
+         Expecting device [0;1;39m/dev/disk/by-diskseq/4-part2[0m...
          Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/4-part2[0m...
+[[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
+         Starting [0;1;39mKernel Core Pattern Register[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/4-part2[0m.
          Mounting [0;1;39mEFI System Partition Automount[0m...
 [[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
+         Starting [0;1;39mSecurity Audit Logging Service[0m...
+         Starting [0;1;39mRebuild Dynamic Linker Cache[0m...
+         Starting [0;1;39mRebuild Journal Catalog[0m...
+[[0;32m  OK  [0m] Started [0;1;39mSecurity Audit Logging Service[0m.
+         Starting [0;1;39mLoad Audit Rules[0m...
+         Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRebuild Journal Catalog[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mSave Transient machine-id to Disk[0m.
+[[0;1;31m*[0m[0;31m*    [0m] A start job is running for Rebuild …amic Linker Cache (13s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] A start job is running for Rebuild …amic Linker Cache (13s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] A start job is running for Rebuild …amic Linker Cache (14s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
+[K         Starting [0;1;39mUpdate is Completed[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mUpdate is Completed[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
 [[0;32m  OK  [0m] Started [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
 [[0;32m  OK  [0m] Started [0;1;39mPodman auto-update timer[0m.
@@ -326,120 +311,113 @@ See 'systemctl status auditd.service' for details.
 [[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
          Starting [0;1;39mCockpit Web Service Socket[0m...
 [[0;32m  OK  [0m] Listening on [0;1;39mD-Bus System Message Bus Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG network certifi…ent daemon for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a… browsers) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…estricted) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…emulation) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…rase cache for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG public key mana…nt service for /etc/pacman.d/gnupg[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mAuthorization Manager Agent Helper[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mOpenSSH Server Socket…temd-ssh-generator, AF_UNIX Local)[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mUser Login Management Varlink Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mVirtual Machine and C…tainer Registration Service Socket[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
+         Starting [0;1;39mD-Bus System Message Bus[0m...
 [[0;32m  OK  [0m] Listening on [0;1;39mCockpit Web Service Socket[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
+[[0;32m  OK  [0m] Started [0;1;39mD-Bus System Message Bus[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRestore /run/initramfs on shutdown[0m.
          Starting [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m...
          Starting [0;1;39mEnclave OS installer (only on an installer USB)[0m...
          Starting [0;1;39mNetfilter Tables[0m...
          Starting [0;1;39mSSH Key Generation[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mUser Login Management[0m.
-See 'systemctl status systemd-logind.service' for details.
-[[0;32m  OK  [0m] Listening on [0;1;39mD-Bus System Message Bus Socket[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mUser Login Management[0m.
-See 'systemctl status systemd-logind.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mUser Login Management[0m.
-See 'systemctl status systemd-logind.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mUser Login Management[0m.
-See 'systemctl status systemd-logind.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mUser Login Management[0m.
-See 'systemctl status systemd-logind.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mUser Login Management[0m.
-See 'systemctl status systemd-logind.service' for details.
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
+         Starting [0;1;39mHome Area Manager[0m...
+         Starting [0;1;39mUser Login Management[0m...
+[[0;32m  OK  [0m] Started [0;1;39mHome Area Manager[0m.
+[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mHome Area Activation[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mNetfilter Tables[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
          Starting [0;1;39mNetwork Management[0m...
-enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
-[   16.434894] installer[804]: enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
-enclave-installer: power off within 15 seconds to cancel
-[   16.440159] installer[806]: enclave-installer: power off within 15 seconds to cancel
+[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mD-Bus System Message Bus[0m.
-See 'systemctl status dbus-broker.service' for details.
+enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
+[   27.685915] installer[858]: enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
+enclave-installer: power off within 15 seconds to cancel
+[   27.696992] installer[860]: enclave-installer: power off within 15 seconds to cancel
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
          Starting [0;1;39mOpenSSH Daemon[0m...
          Starting [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
          Starting [0;1;39mWait for Network to be Online[0m...
          Starting [0;1;39mPermit User Sessions[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
-See 'systemctl status systemd-networkd-persistent-storage.service' for details.
+[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Started [0;1;39mGetty on tty1[0m.
 [[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS0[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mOpenSSH Daemon[0m.
-See 'systemctl status sshd.service' for details.
+[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
-         Starting [0;1;39mSSH Key Generation[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
-         Starting [0;1;39mOpenSSH Daemon[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mOpenSSH Daemon[0m.
-See 'systemctl status sshd.service' for details.
-         Starting [0;1;39mSSH Key Generation[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
-         Starting [0;1;39mOpenSSH Daemon[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mOpenSSH Daemon[0m.
-See 'systemctl status sshd.service' for details.
-         Starting [0;1;39mSSH Key Generation[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
-         Starting [0;1;39mOpenSSH Daemon[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mOpenSSH Daemon[0m.
-See 'systemctl status sshd.service' for details.
 [[0;32m  OK  [0m] Finished [0;1;39mWait for Network to be Online[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork is Online[0m.
          Starting [0;1;39mCockpit issue updater service[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-See 'systemctl status enclave-gateway.service' for details.
-         Starting [0;1;39mPost-update health check;…to the previous image on failure[0m...
+         Starting [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
          Starting [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
-         Starting [0;1;39mSSH Key Generation[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCockpit issue updater service[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
-         Starting [0;1;39mOpenSSH Daemon[0m...
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-See 'systemctl status enclave-gateway.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mOpenSSH Daemon[0m.
-See 'systemctl status sshd.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-See 'systemctl status enclave-gateway.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mSSH Key Generation[0m.
-See 'systemctl status sshdgenkeys.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mOpenSSH Daemon[0m.
-See 'systemctl status sshd.service' for details.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSSH Access Available[0m.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-See 'systemctl status enclave-gateway.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-See 'systemctl status enclave-gateway.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-See 'systemctl status enclave-gateway.service' for details.
-[[0;1;31mFAILED[0m] Failed to start [0;1;39mLocal inference en…CPU). Started by enclave-hwdetect.[0m.
-See 'systemctl status enclave-llama-cpu.service' for details.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=ae5cb818f5a14747aa51ca4ea5be0ceb;user=root;hostname=enclave;machineid=da67fbec49ef470cb06e64c2d340cf89;bootid=8dfd67a8edef4677b676e0c94fdfaae0;pid=821;pidfdid=8430;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=d34472dad0a74b99a6f0b1e7c128c354;type=service\P+q6E616D65\
+[[0;32m  OK  [0m] Started [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
+         Starting [0;1;39mPost-update health check;…to the previous image on failure[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mPost-update health check;…k to the previous image on failure[0m.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=cd484ec982284ab190f9febd63ed857b;user=root;hostname=enclave;machineid=b4b28054ad614316ba459f9c8733223b;bootid=24d0a41aa68a4da0a45b2011fc62f5ad;pid=871;pidfdid=12494;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=35baae249be24d34bfb9584d96e85036;type=service\P+q6E616D65\
 CachyOS 7.3.6-3-cachyos (ttyS0)
 
 Web console: https://localhost:9090/
 
 DEMO BUILD: login enclave / enclave-demo
-enclave login: Error: creating runtime static files directory "/var/lib/containers/storage/libpod": mkdir /var/lib: read-only file system
-[   31.487949] installer[923]: Error: creating runtime static files directory "/var/lib/containers/storage/libpod": mkdir /var/lib: read-only file system
+enclave login: Getting image source signatures
+[  279.358871] installer[958]: Getting image source signatures
+Copying blob sha256:f0b72c05aba488a318d7ae05bde1d0bfe08e0e209081abf55d8b09799282ecdc
+[  279.368325] installer[958]: Copying blob sha256:f0b72c05aba488a318d7ae05bde1d0bfe08e0e209081abf55d8b09799282ecdc
+Copying blob sha256:24cf44f3fb6f47cccd65e16930a2fd95438928ad49b316ef9dc816af7c27f382
+[  354.357394] installer[958]: Copying blob sha256:24cf44f3fb6f47cccd65e16930a2fd95438928ad49b316ef9dc816af7c27f382
+Copying blob sha256:bb8bb133fab2e4b88d350cde7b9aba7848e50d5222a134202f211e703417a916
+[  377.563913] installer[958]: Copying blob sha256:bb8bb133fab2e4b88d350cde7b9aba7848e50d5222a134202f211e703417a916
+Copying blob sha256:d501c930d55456ca2632d149a1b43ecafd81717ff44438cf277f6edd06b60f14
+[  379.214407] installer[958]: Copying blob sha256:d501c930d55456ca2632d149a1b43ecafd81717ff44438cf277f6edd06b60f14
+Copying blob sha256:73d0aba551406868fbfe84bf9746d6617082420482dff1bbc68e192316acdce9
+[  566.214245] installer[958]: Copying blob sha256:73d0aba551406868fbfe84bf9746d6617082420482dff1bbc68e192316acdce9
+Copying blob sha256:1dc41a3221c0dfc598683b38fa9959b29a37073db1558711e9cda8177882597f
+[  567.860873] installer[958]: Copying blob sha256:1dc41a3221c0dfc598683b38fa9959b29a37073db1558711e9cda8177882597f
+Copying blob sha256:ee63ae2d0eec1cfde9818b0296ee1ed032dc0b6e872ecf0c711743a5dd02ceb8
+[  568.312358] installer[958]: Copying blob sha256:ee63ae2d0eec1cfde9818b0296ee1ed032dc0b6e872ecf0c711743a5dd02ceb8
+Copying blob sha256:9e8429847feef81f8245f42ca811a6d357ae8f2130e58f22499982e342ed1b7f
+[  568.372095] installer[958]: Copying blob sha256:9e8429847feef81f8245f42ca811a6d357ae8f2130e58f22499982e342ed1b7f
+Copying blob sha256:ac6c84083bd7ba3eb37429d988d8e816b130128618d207e44a41e4b7c771ba4a
+[  568.538461] installer[958]: Copying blob sha256:ac6c84083bd7ba3eb37429d988d8e816b130128618d207e44a41e4b7c771ba4a
+Copying blob sha256:e044e546b083bb44b87f5c7d14ec972ffe6d30e79ed08d15836258a7fab4688c
+[  570.404374] installer[958]: Copying blob sha256:e044e546b083bb44b87f5c7d14ec972ffe6d30e79ed08d15836258a7fab4688c
+Copying blob sha256:bd9ddc54bea929a22b334e73e026d4136e5b73f5cc29942896c72e4ece69b13d
+[  570.473252] installer[958]: Copying blob sha256:bd9ddc54bea929a22b334e73e026d4136e5b73f5cc29942896c72e4ece69b13d
+Copying blob sha256:9d07037086accbe0f506c987acb8a2501bc77f636ed60eb069ef5d25a9bf4a9e
+[  570.530988] installer[958]: Copying blob sha256:9d07037086accbe0f506c987acb8a2501bc77f636ed60eb069ef5d25a9bf4a9e
+Copying blob sha256:18da88484e72c97518cc338acfa9edeccd3790a3a8870a9eb9a0b505ff29693b
+[  570.572284] installer[958]: Copying blob sha256:18da88484e72c97518cc338acfa9edeccd3790a3a8870a9eb9a0b505ff29693b
+Copying blob sha256:312de624f0079ce89e308dbec0add7bc12289de7aa92f08248f79e9faa7f081e
+[  570.617326] installer[958]: Copying blob sha256:312de624f0079ce89e308dbec0add7bc12289de7aa92f08248f79e9faa7f081e
+Copying blob sha256:406926c1f761aa43072d7706fd8622ee1a62818f40aaf6e6ce2f6a232de5140e
+[  570.661207] installer[958]: Copying blob sha256:406926c1f761aa43072d7706fd8622ee1a62818f40aaf6e6ce2f6a232de5140e
+Copying blob sha256:e45007eda2f0f94b13c4ac8e425ef24bf12df31e6b42b5ae9d6811d92716c1c7
+[  570.697211] installer[958]: Copying blob sha256:e45007eda2f0f94b13c4ac8e425ef24bf12df31e6b42b5ae9d6811d92716c1c7
+[  570.760941] installer[958]: Copying blob sha256:d3f9d5ebe6b7d8cc91342da0f9640d05819ff9491fee2407516365b40d7e34dd
+Copying blob sha256:d3f9d5ebe6b7d8cc91342da0f9640d05819ff9491fee2407516365b40d7e34dd
+Copying blob sha256:539a8db6b1085c17b2e0abc3e3a6997ef4a2065db9aeefa130277c6d81ba53ba
+[  570.924932] installer[958]: Copying blob sha256:539a8db6b1085c17b2e0abc3e3a6997ef4a2065db9aeefa130277c6d81ba53ba
+Copying blob sha256:9282e2afe35a3475990d766c6a8cdb49707d612e12ae445094beae6d7709a294
+[  570.977954] installer[958]: Copying blob sha256:9282e2afe35a3475990d766c6a8cdb49707d612e12ae445094beae6d7709a294
+Copying blob sha256:eb275e7b68400e8e9d5edb408645753e86a4f4acce5eaf907c12e5d431377a2a
+[  572.403473] installer[958]: Copying blob sha256:eb275e7b68400e8e9d5edb408645753e86a4f4acce5eaf907c12e5d431377a2a
+Error: unable to perform copy: unable to copy from source oci-archive:/run/enclave-payload/image.oci.tar:: writing blob: adding layer with blob "sha256:d501c930d55456ca2632d149a1b43ecafd81717ff44438cf277f6edd06b60f14"/""/"sha256:cb43c2e9fca3af59cbe92c903f4bc1e894770d35c3c41b2ca4e2107f7211fbfa": unpacking failed (error: exit status 2; output: )
+exhausting input failed (error: write /var/lib/containers/storage/overlay-layers/tmp/temp-dir-1411747809/0-addition: no space left on device)
+[  591.883447] installer[958]: Error: unable to perform copy: unable to copy from source oci-archive:/run/enclave-payload/image.oci.tar:: writing blob: adding layer with blob "sha256:d501c930d55456ca2632d149a1b43ecafd81717ff44438cf277f6edd06b60f14"/""/"sha256:cb43c2e9fca3af59cbe92c903f4bc1e894770d35c3c41b2ca4e2107f7211fbfa": unpacking failed (error: exit status 2; output: )
+[  591.885855] installer[958]: exhausting input failed (error: write /var/lib/containers/storage/overlay-layers/tmp/temp-dir-1411747809/0-addition: no space left on device)

@@ -1,17 +1,17 @@
 Calling ioctl() to re-read partition table.
 Syncing disks.
 Creating root filesystem (ext4) on device /dev/loop0p3 (size=19.3 GB)
-> mkfs.ext4 -U 7cde15ba-fb1f-4a98-b391-83840a0c8f42 -L root -O verity /dev/loop0p3
+> mkfs.ext4 -U d2139239-f9b4-4608-ac1e-3deacefed056 -L root -O verity /dev/loop0p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
 > mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
-Wrote Secure Boot key: /tmp/.tmp7BySHG/boot/loader/keys/enclave/KEK.auth
-Wrote Secure Boot key: /tmp/.tmp7BySHG/boot/loader/keys/enclave/PK.auth
-Wrote Secure Boot key: /tmp/.tmp7BySHG/boot/loader/keys/enclave/db.auth
+Wrote Secure Boot key: /tmp/.tmpYrEfCX/boot/loader/keys/auto/KEK.auth
+Wrote Secure Boot key: /tmp/.tmpYrEfCX/boot/loader/keys/auto/PK.auth
+Wrote Secure Boot key: /tmp/.tmpYrEfCX/boot/loader/keys/auto/db.auth
 Trimming root
-.: 10.4 GiB (11214774272 bytes) trimmed
+.: 10.5 GiB (11224309760 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
@@ -20,13 +20,13 @@ The new table will be used at the next reboot or after you
 run partprobe(8) or kpartx(8)
 The operation has completed successfully.
 total 4020412
--rw-r--r-- 1 root root        102 Nov 29 02:56 authorized_keys
--rw-r--r-- 1 root root 4116869632 Nov 29 02:51 image.oci.tar
--rw-r--r-- 1 root root        109 Nov 29 02:56 install.json
-drwx------ 2 root root      16384 Nov 29 02:55 lost+found
+-rw-r--r-- 1 root root        102 Nov 29 04:33 authorized_keys
+-rw-r--r-- 1 root root 4116871168 Nov 29 04:28 image.oci.tar
+-rw-r--r-- 1 root root        109 Nov 29 04:33 install.json
+drwx------ 2 root root      16384 Nov 29 04:32 lost+found
 Disk work/usb.img: 52080640 sectors, 24.8 GiB
 Sector size (logical): 512 bytes
-Disk identifier (GUID): FD99D205-4D67-4C49-8813-ABC57B6414D6
+Disk identifier (GUID): BF99909C-EE7B-496A-8334-B144B7F99AA5
 Partition table holds up to 128 entries
 Main partition table begins at sector 2 and ends at sector 33
 First usable sector is 2048, last usable sector is 52078592
