@@ -78,6 +78,7 @@ var funcs = template.FuncMap{
 		}
 		return out
 	},
+	"model":   func(f string) string { return strings.TrimSuffix(strings.TrimSuffix(f, ".gguf"), "-instruct-q4_k_m") },
 	"join":    strings.Join,
 	"mb":      func(b int64) float64 { return float64(b) / 1e6 },
 	"loadpct": func(l float64, cpus int) float64 { return 100 * l / float64(max(cpus, 1)) },
@@ -98,15 +99,15 @@ var overviewTmpl = template.Must(template.New("o").Funcs(funcs).Parse(`{{head "E
 <h2>Machines</h2>
 <div class="filters"><a href="/" {{if eq .Filter ""}}class="on"{{end}}>All</a>{{range .States}}<a href="/?state={{.}}" {{if eq $.Filter .}}class="on"{{end}}>{{.}}</a>{{end}}{{range .Clients}}<a href="/?client={{.}}" {{if eq $.ClientF .}}class="on"{{end}}>{{.}}</a>{{end}}</div>
 <div class="wrap"><table><tr><th>Machine</th><th>Status</th><th>CPU load</th><th>Memory</th><th>Disk</th><th class="hide-sm">GPU</th><th class="hide-sm">Model</th><th class="hide-sm">Policy</th><th>Seen</th></tr>
-{{range .Rows}}<tr><td><a href="/devices/{{.ID}}">{{or .Last.Hostname .ID}}</a><div class="why mono">{{.ID}} · {{.Client}}</div></td>
+{{range .Rows}}<tr><td><a href="/devices/{{.ID}}">{{or .Last.Hostname .ID}}</a><div class="why">{{.Client}}</div></td>
 <td><span class="st {{.State}}">{{.State}}</span>{{range .Reasons}}<div class="why">{{.}}</div>{{end}}</td>
 {{with .Last.Health}}<td>{{if .CPUs}}{{meter (loadpct .Load1 .CPUs)}}{{end}}<span class="data">{{printf "%.2f" .Load1}} / {{.CPUs}} cpu</span></td>
 <td>{{meter .MemUsedPct}}</td><td>{{meter .DiskUsedPct}}</td>
 <td class="hide-sm">{{if .GPUs}}{{range .GPUs}}<div class="data">{{.Name}}</div>{{end}}{{meter .VRAMUsedPct}}{{else}}<span class="mute">none</span>{{end}}</td>
-<td class="hide-sm data">{{or .Model "–"}}</td>
+<td class="hide-sm data">{{or (model .Model) "–"}}</td>
 <td class="hide-sm">{{with .Policy}}<span class="data">{{.Pack}} {{.Passed}}/{{.Total}}</span>{{else}}<span class="mute">–</span>{{end}}</td>
 {{else}}<td colspan="6" class="mute">no health report yet</td>{{end}}
-<td class="data">{{ago .LastSeen}}</td></tr>{{else}}<tr><td colspan="9" class="mute">No machines{{if .Filter}} in this view{{end}}. Make an enroll token with <code>enclave-fleetd enroll-token &lt;client&gt;</code>.</td></tr>{{end}}
+<td class="data" style="white-space:nowrap">{{ago .LastSeen}}</td></tr>{{else}}<tr><td colspan="9" class="mute">No machines{{if .Filter}} in this view{{end}}. Make an enroll token with <code>enclave-fleetd enroll-token &lt;client&gt;</code>.</td></tr>{{end}}
 </table></div>
 <h2>Release channels</h2>
 <div class="wrap"><table><tr><th>Channel</th><th>Image</th><th>Rollout</th><th>Fallback</th></tr>

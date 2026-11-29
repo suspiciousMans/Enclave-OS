@@ -34,6 +34,11 @@ build/build.sh acme                  # builds base -> desktop -> client image
 | `services/gateway/` | `enclave-gateway`: OpenAI-compatible model router (local vs provider, by data class) with hash-chained audit log |
 | `services/hwdetect/` | `enclave-hwdetect`: picks the inference engine for the GPUs/NPUs present |
 | `services/enclaved/` | `enclaved`: agent runtime (manifests to sandboxed systemd/Podman runs) |
+| `services/fleet*` | Fleet control plane and agent: dashboard with machine health, staged updates, remote lock/wipe ([docs/fleet.md](docs/fleet.md)) |
+| `services/enclave-setup` | First-boot setup wizard ([docs/admin.md](docs/admin.md)) |
+| `services/enclave-backup` | Encrypted backup and restore |
+| `services/enclave-sso`, `services/oidc` | Staff sign-in: Active Directory / Google, OIDC for web |
+| `services/enclave-policy` | Policy packs (baseline, HIPAA-style lockdown, air-gapped) |
 | `build/` | Build and scaffolding scripts; [snapshot.md](build/snapshot.md) explains how rolling repos are pinned |
 
 ## Develop

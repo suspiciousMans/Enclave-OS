@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"time"
 
 	"github.com/suspiciousMans/enclave-os/services/fleet"
 )
@@ -32,6 +33,11 @@ func main() {
 	st, err := fleet.OpenStore(filepath.Join(*dataDir, "fleet.json"))
 	if err != nil {
 		log.Fatal(err)
+	}
+	if flag.Arg(0) == "seed-demo" {
+		st.SeedDemo(time.Now())
+		fmt.Println("added demo machines")
+		return
 	}
 	if flag.Arg(0) == "enroll-token" && flag.Arg(1) != "" {
 		t, err := st.AddEnrollToken(flag.Arg(1))

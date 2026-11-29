@@ -142,6 +142,23 @@ jobs:
           jq -e '(.devices | length) == 1 and .devices[0].client == "pilot" and .devices[0].audit_entries > 0' work/devices.json
           echo "DEVICE=$(jq -r '.devices[0].id' work/devices.json)" >> "$GITHUB_ENV"
 
+      - name: Fleet - health report, remote lock and unlock
+        run: |
+          SSH="ssh $SSHOPTS -p 2222 root@localhost"
+          api() { curl -fsS -H "Authorization: Bearer $ADMIN" "$@"; }
+          api localhost:8443/admin/devices/$DEVICE | jq '{state, reasons, health: .device.last_heartbeat.health | {cpus, mem_total_mb, disk_free_gb, gateway_ok, model_ok, model, policy}}' | tee -a "$OUT/fleet-device.json"
+          api localhost:8443/admin/devices/$DEVICE | jq -e '.device.last_heartbeat.health.gateway_ok and .device.last_heartbeat.health.policy.pack == "baseline"'
+          api -d '{"action":"lock","message":"Locked by the pilot test"}' localhost:8443/admin/devices/$DEVICE/command
+          $SSH systemctl restart enclave-fleet-agent; sleep 15
+          $SSH 'cat /var/lib/enclave/lock; systemctl is-active enclave-gateway || true; cat /run/nologin' | tee "$OUT/lock.txt"
+          $SSH 'test -f /var/lib/enclave/lock && ! systemctl is-active -q enclave-gateway'
+          $SSH systemctl restart enclave-fleet-agent; sleep 10
+          api localhost:8443/admin/devices/$DEVICE | jq -e '.state == "locked"'
+          api -d '{"action":"unlock"}' localhost:8443/admin/devices/$DEVICE/command
+          $SSH systemctl restart enclave-fleet-agent; sleep 15
+          $SSH 'test ! -f /var/lib/enclave/lock && systemctl is-active enclave-gateway' | tee -a "$OUT/lock.txt"
+          curl -fsS "localhost:8443/devices/$DEVICE?token=$ADMIN" > "$OUT/dashboard-device.html"
+
       - name: Fleet - ship an update to the box and watch it reboot into it
         run: |
           SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"

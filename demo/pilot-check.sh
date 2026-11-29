@@ -20,6 +20,25 @@ if [[ $phase == boot ]]; then
   for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1 && break; sleep 5; done
   code=$(ask local/default internal "Say hello in five words."); echo "HTTP $code $(jq -r '.choices[0].message.content' /tmp/b 2>/dev/null)"
   check "local model answers" '[[ $code == 200 ]]'
+  step "Model sizing"
+  cat /run/enclave/hardware.env; cat /run/enclave/llama.env
+  check "hwdetect sized a model" 'grep -q "^ENCLAVE_MODEL_REASON=" /run/enclave/hardware.env && grep -q "^LLAMA_ARG_MODEL=/models/" /run/enclave/llama.env'
+  enclave-models status
+  step "Policy pack"
+  enclave-policy check; rc=$?
+  check "policy pack checks pass" '[[ $rc == 0 ]]'
+  check "policy result written for the fleet" 'jq -e ".pack == \"baseline\"" /run/enclave/policy-check.json >/dev/null'
+  step "First-boot setup wizard"
+  code=$(curl -s -o /tmp/setup.html -w '%{http_code}' -L http://127.0.0.1:8090/step/welcome)
+  check "setup wizard is up on first boot" '[[ $code == 200 ]] && grep -q "set up this machine" /tmp/setup.html'
+  grep -A3 "Set up this machine" /run/issue.d/40-enclave-setup.issue 2>/dev/null | sed 's/PIN [0-9]*/PIN ******/'
+  step "Encrypted backup and restore"
+  enclave-backup init | grep -v -- '-.*-.*-' ; rm -rf /var/tmp/bk
+  enclave-backup create -to /var/tmp/bk && enclave-backup list /var/tmp/bk
+  f=$(ls /var/tmp/bk/*.ebk | head -1)
+  check "backup verifies" 'enclave-backup verify "$f"'
+  check "backup is encrypted" '! grep -q "fleet.pilot.internal" "$f"'
+  check "restore dry run lists files" 'enclave-backup restore -dry-run "$f" | grep -q etc/enclave/gateway.json'
   step "Cloud policy: internal data may not leave the box"
   code=$(ask claude-haiku-5-5 internal "hi"); grep -i '^x-enclave' /tmp/h
   check "internal request to a cloud model is kept local" 'grep -qi "x-enclave-rerouted: true" /tmp/h && grep -qi "x-enclave-backend: local" /tmp/h'

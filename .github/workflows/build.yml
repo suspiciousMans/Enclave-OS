@@ -18,7 +18,24 @@ jobs:
       - uses: actions/setup-go@v5
         with: { go-version: "1.24" }
       - run: cd services && go vet ./... && go test ./...
-      - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check
+      - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check base/rootfs/usr/libexec/enclave/lockdown base/rootfs/usr/bin/enclave-models base/rootfs/usr/bin/enclave-set-key
+
+  ui:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - name: Screenshots of the fleet dashboard and setup wizard
+        run: |
+          npm i --silent --no-save playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          mkdir -p demo/node_modules && ln -sfn "$PWD/node_modules/playwright" demo/node_modules/playwright
+          demo/ui-demo.sh ui-output
+      - uses: actions/upload-artifact@v4
+        with: { name: ui-output, path: ui-output }
 
   image:
     needs: test

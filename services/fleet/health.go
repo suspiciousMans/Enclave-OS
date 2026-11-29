@@ -3,6 +3,7 @@ package fleet
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -114,7 +115,14 @@ func (d Device) Assess(now time.Time) (string, []string) {
 		return StateNew, nil
 	}
 	if now.Sub(d.LastSeen) > OfflineAfter {
-		return StateOffline, []string{"no heartbeat for " + now.Sub(d.LastSeen).Round(time.Minute).String()}
+		off := now.Sub(d.LastSeen)
+		txt := fmt.Sprintf("%d min", int(off.Minutes()))
+		if off >= 48*time.Hour {
+			txt = fmt.Sprintf("%d days", int(off.Hours()/24))
+		} else if off >= 2*time.Hour {
+			txt = fmt.Sprintf("%d hours", int(off.Hours()))
+		}
+		return StateOffline, []string{"no report for " + txt}
 	}
 	if d.Last.Locked {
 		return StateLocked, []string{"locked: " + d.Last.LockReason}
