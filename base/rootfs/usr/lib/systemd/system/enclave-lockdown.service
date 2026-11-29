@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep a remotely locked Enclave box locked across reboots
+ConditionPathExists=/var/lib/enclave/lock
+After=local-fs.target
+Before=enclave-gateway.service enclave-hwdetect.service cockpit.socket systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/enclave/lockdown reapply
+
+[Install]
+WantedBy=multi-user.target

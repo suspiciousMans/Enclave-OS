@@ -24,7 +24,35 @@ type Heartbeat struct {
 	AuditSeq     uint64            `json:"audit_seq"` // last audit entry shipped
 	AgentVersion string            `json:"agent_version"`
 	Time         time.Time         `json:"time"`
+	Health       *Health           `json:"health,omitempty"`
+	Locked       bool              `json:"locked,omitempty"`
+	LockReason   string            `json:"lock_reason,omitempty"`
+	Acks         []CommandResult   `json:"acks,omitempty"` // results of commands run since the last heartbeat
 }
+
+// Command is a one-off instruction for one box: lock, unlock or wipe.
+// The box runs each command ID once and reports a CommandResult.
+type Command struct {
+	ID      string    `json:"id"`
+	Action  string    `json:"action"`            // lock | unlock | wipe
+	Message string    `json:"message,omitempty"` // shown on the locked console
+	Issued  time.Time `json:"issued"`
+	By      string    `json:"by,omitempty"`
+}
+
+type CommandResult struct {
+	ID     string    `json:"id"`
+	Action string    `json:"action"`
+	OK     bool      `json:"ok"`
+	Detail string    `json:"detail,omitempty"`
+	Time   time.Time `json:"time"`
+}
+
+const (
+	ActionLock   = "lock"
+	ActionUnlock = "unlock"
+	ActionWipe   = "wipe"
+)
 
 // Desired is what the control plane wants a box to run.
 type Desired struct {
@@ -33,6 +61,7 @@ type Desired struct {
 	WindowStart  string `json:"window_start,omitempty"`  // "02:00" local time; empty = any time
 	WindowEnd    string `json:"window_end,omitempty"`    // "05:00"
 	RebootPolicy string `json:"reboot_policy,omitempty"` // "window" (default) | "never" | "now"
+	Commands     []Command `json:"commands,omitempty"`
 }
 
 // Channel holds one release track. A rollout reaches devices in waves:

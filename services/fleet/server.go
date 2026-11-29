@@ -1,12 +1,13 @@
 package fleet
 
 import (
+	"context"
+	"net/url"
 	"bufio"
 	"bytes"
 	"crypto/subtle"
 	"encoding/json"
 	"fmt"
-	"html/template"
 	"io"
 	"net/http"
 	"os"
@@ -21,6 +22,25 @@ type Server struct {
 	Store      *Store
 	AdminToken string
 	AuditDir   string
+	SSO        *AdminSSO // optional single sign-on for the dashboard
+	Now        func() time.Time
+}
+
+func (s *Server) now() time.Time {
+	if s.Now != nil {
+		return s.Now()
+	}
+	return time.Now()
+}
+
+type ctxKey struct{}
+
+// adminName is who made an admin request (an SSO email, or "admin-token").
+func adminName(r *http.Request) string {
+	if v, ok := r.Context().Value(ctxKey{}).(string); ok {
+		return v
+	}
+	return "admin-token"
 }
 
 var idRe = regexp.MustCompile(`^dev-[0-9a-f]{12}$`)
@@ -35,7 +55,17 @@ func (s *Server) Handler() http.Handler {
 	m.HandleFunc("POST /admin/devices/{id}", s.admin(s.setDevice))
 	m.HandleFunc("POST /admin/window", s.admin(s.setWindow))
 	m.HandleFunc("GET /admin/devices", s.admin(s.listDevices))
+	m.HandleFunc("GET /admin/devices/{id}", s.admin(s.getDevice))
+	m.HandleFunc("POST /admin/devices/{id}/command", s.admin(s.command))
+	m.HandleFunc("GET /admin/summary", s.admin(s.summary))
 	m.HandleFunc("GET /{$}", s.admin(s.dashboard))
+	m.HandleFunc("GET /devices/{id}", s.admin(s.devicePage))
+	m.HandleFunc("POST /devices/{id}/command", s.admin(s.commandForm))
+	if s.SSO != nil {
+		m.HandleFunc("GET /login", s.SSO.login)
+		m.HandleFunc("GET /auth/callback", s.SSO.callback)
+		m.HandleFunc("POST /logout", s.SSO.logout)
+	}
 	m.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "ok\n") })
 	return m
 }
@@ -60,11 +90,21 @@ func (s *Server) admin(h http.HandlerFunc) http.HandlerFunc {
 			http.SetCookie(w, &http.Cookie{Name: "enclave_admin", Value: q, HttpOnly: true, SameSite: http.SameSiteStrictMode, Path: "/"})
 			tok = q
 		}
-		if s.AdminToken == "" || subtle.ConstantTimeCompare([]byte(tok), []byte(s.AdminToken)) != 1 {
-			fail(w, http.StatusUnauthorized, "admin token required")
+		if s.AdminToken != "" && tok != "" && subtle.ConstantTimeCompare([]byte(tok), []byte(s.AdminToken)) == 1 {
+			h(w, r)
 			return
 		}
-		h(w, r)
+		if s.SSO != nil {
+			if who := s.SSO.session(r); who != "" {
+				h(w, r.WithContext(context.WithValue(r.Context(), ctxKey{}, who)))
+				return
+			}
+			if r.Method == http.MethodGet && !strings.HasPrefix(r.URL.Path, "/admin/") {
+				http.Redirect(w, r, "/login?next="+url.QueryEscape(r.URL.RequestURI()), http.StatusFound)
+				return
+			}
+		}
+		fail(w, http.StatusUnauthorized, "admin token required")
 	}
 }
 
@@ -208,43 +248,70 @@ func (s *Server) listDevices(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"devices": ds, "channels": cs})
 }
 
-var dash = template.Must(template.New("d").Funcs(template.FuncMap{
-	"ago": func(t time.Time) string {
-		if t.IsZero() {
-			return "never"
-		}
-		return time.Since(t).Round(time.Second).String() + " ago"
-	},
-	"short": func(s string) string {
-		if i := strings.LastIndexAny(s, "/@"); i >= 0 && len(s)-i > 24 {
-			return s[:i+20] + "…"
-		}
-		return s
-	},
-}).Parse(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Enclave Fleet</title><style>
-:root{--bg:#f6f7f9;--fg:#15181d;--mut:#5b6472;--card:#fff;--line:#e3e6ea;--ok:#1a7f37;--bad:#cf222e}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--card:#161b22;--line:#30363d;--ok:#3fb950;--bad:#f85149}}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px}
-h1{font-size:20px;margin:0 0 16px}h2{font-size:15px;margin:24px 0 8px;color:var(--mut)}
-.t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.t th,.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.t th{color:var(--mut);font-weight:500}
-.ok{color:var(--ok)}.bad{color:var(--bad)}code{font-size:12px}.wrap{overflow-x:auto}
-</style></head><body><main><h1>Enclave Fleet</h1>
-<h2>Channels</h2><div class="wrap"><table class="t"><tr><th>Channel</th><th>Image</th><th>Rollout</th><th>Fallback</th></tr>
-{{range .Channels}}<tr><td>{{.Name}}</td><td><code>{{short .Image}}</code></td><td>{{.Percent}}%</td><td><code>{{short .PreviousImage}}</code></td></tr>{{end}}</table></div>
-<h2>Devices ({{len .Devices}})</h2><div class="wrap"><table class="t"><tr><th>Device</th><th>Client</th><th>Channel</th><th>Running</th><th>Hardware</th><th>Health</th><th>Audit</th><th>Seen</th></tr>
-{{range .Devices}}<tr><td>{{.Last.Hostname}}<br><code>{{.ID}}</code></td><td>{{.Client}}</td><td>{{.Channel}}{{if .Pinned}} (pinned){{end}}</td>
-<td><code>{{short .Last.BootedImage}}</code>{{if .Last.StagedImage}}<br>next: <code>{{short .Last.StagedImage}}</code>{{end}}</td>
-<td>{{index .Last.Hardware "ENCLAVE_ACCEL"}}</td>
-<td>{{if .Last.FailedUnits}}<span class="bad">{{len .Last.FailedUnits}} failed</span>{{else}}<span class="ok">healthy</span>{{end}}</td>
-<td>{{.AuditCount}}</td><td>{{ago .LastSeen}}</td></tr>{{end}}</table></div>
-</main></body></html>`))
 
-func (s *Server) dashboard(w http.ResponseWriter, r *http.Request) {
-	ds, cs := s.Store.Snapshot()
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := dash.Execute(w, map[string]any{"Devices": ds, "Channels": cs}); err != nil {
-		fmt.Fprintln(w, err)
+func (s *Server) getDevice(w http.ResponseWriter, r *http.Request) {
+	d, ok := s.Store.Get(r.PathValue("id"))
+	if !ok {
+		fail(w, http.StatusNotFound, "unknown device")
+		return
 	}
+	st, why := d.Assess(s.now())
+	writeJSON(w, http.StatusOK, map[string]any{"device": d, "state": st, "reasons": why})
+}
+
+func (s *Server) summary(w http.ResponseWriter, r *http.Request) {
+	ds, _ := s.Store.Snapshot()
+	counts := map[string]int{}
+	for _, d := range ds {
+		st, _ := d.Assess(s.now())
+		counts[st]++
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"devices": len(ds), "states": counts})
+}
+
+type commandReq struct {
+	Action  string `json:"action"`
+	Message string `json:"message"`
+	Confirm string `json:"confirm"` // wipe: must equal the device id
+}
+
+func (s *Server) queue(r *http.Request, id string, req commandReq) (Command, error) {
+	if req.Action == ActionWipe && req.Confirm != id {
+		return Command{}, fmt.Errorf("to wipe, confirm with the device id %s", id)
+	}
+	return s.Store.Queue(id, req.Action, req.Message, adminName(r))
+}
+
+func (s *Server) command(w http.ResponseWriter, r *http.Request) {
+	var req commandReq
+	if json.NewDecoder(io.LimitReader(r.Body, 1<<16)).Decode(&req) != nil {
+		fail(w, http.StatusBadRequest, "bad json")
+		return
+	}
+	c, err := s.queue(r, r.PathValue("id"), req)
+	if err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, c)
+}
+
+// commandForm is the dashboard's lock/unlock/wipe form. Cookies are
+// SameSite=Strict, and the Origin must be this host, so other sites can't post it.
+func (s *Server) commandForm(w http.ResponseWriter, r *http.Request) {
+	if o := r.Header.Get("Origin"); o != "" {
+		if u, err := url.Parse(o); err != nil || u.Host != r.Host {
+			fail(w, http.StatusForbidden, "cross-site request refused")
+			return
+		}
+	}
+	id := r.PathValue("id")
+	req := commandReq{Action: r.FormValue("action"), Message: r.FormValue("message"), Confirm: strings.TrimSpace(r.FormValue("confirm"))}
+	msg := ""
+	if _, err := s.queue(r, id, req); err != nil {
+		msg = "?error=" + url.QueryEscape(err.Error())
+	} else {
+		msg = "?queued=" + url.QueryEscape(req.Action)
+	}
+	http.Redirect(w, r, "/devices/"+url.PathEscape(id)+msg, http.StatusSeeOther)
 }
