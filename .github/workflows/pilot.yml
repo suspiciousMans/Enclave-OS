@@ -148,6 +148,8 @@ jobs:
           $SSH systemctl restart enclave-fleet-agent
           for i in $(seq 1 120); do $SSH true 2>/dev/null || { echo "box went down for reboot after $((i*5))s"; break; }; sleep 5; done
           for i in $(seq 1 60); do sleep 5; $SSH true 2>/dev/null && { echo "back up"; break; }; done
+          $SSH journalctl -u enclave-fleet-agent --no-pager -n 40 -b -1 2>/dev/null | tee "$OUT/fleet-agent-update.log" || true
+          $SSH journalctl -u enclave-fleet-agent --no-pager -n 40 | tee -a "$OUT/fleet-agent-update.log"
           $SSH bash /tmp/pilot-check.sh updated 2>&1 | tee -a "$OUT/transcript.txt"
           $SSH systemctl restart enclave-fleet-agent; sleep 15
           curl -fsS -H "Authorization: Bearer $ADMIN" localhost:8443/admin/devices | jq '.devices[0] | {booted: .last_heartbeat.booted_image, failed: .last_heartbeat.failed_units}' | tee -a "$OUT/fleet-device.json"

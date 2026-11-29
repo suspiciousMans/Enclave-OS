@@ -18,11 +18,12 @@ RUN --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert \
 # Everything that changes the rootfs happens here, before the digest is taken.
 FROM ${IMAGE} AS rootfs
 COPY --from=tools /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/
-COPY --from=keys PK.auth /usr/lib/bootc/install/secureboot-keys/enclave/PK.auth
-COPY --from=keys KEK.auth /usr/lib/bootc/install/secureboot-keys/enclave/KEK.auth
-COPY --from=keys db.auth /usr/lib/bootc/install/secureboot-keys/enclave/db.auth
+COPY --from=keys PK.auth /usr/lib/bootc/install/secureboot-keys/auto/PK.auth
+COPY --from=keys KEK.auth /usr/lib/bootc/install/secureboot-keys/auto/KEK.auth
+COPY --from=keys db.auth /usr/lib/bootc/install/secureboot-keys/auto/db.auth
 COPY --from=keys db.crt /usr/share/enclave/secureboot/db.crt
 COPY build/seal/loader.conf /usr/lib/bootc/install/systemd-boot/loader.conf
+COPY build/seal/kargs-sealed.toml /usr/lib/bootc/kargs.d/05-sealed.toml
 
 FROM rootfs AS split
 RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel

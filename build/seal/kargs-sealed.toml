@@ -1,0 +1,3 @@
+# The sealed UKI carries only kargs.d + the composefs digest, so say rw here:
+# the composefs root stays read-only, /etc and /var must be writable.
+kargs = ["rw"]
