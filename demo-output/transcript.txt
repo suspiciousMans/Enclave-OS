@@ -34,17 +34,17 @@ ENCLAVE_NPU=false
 
 ━━━ Starting the local model engine picked for this hardware ━━━
 ● enclave-gateway.service - Enclave model gateway (local/provider routing, audit)
-     Active: active (running) since Sat 2026-11-28 23:43:25 UTC; 29s ago
+     Active: active (running) since Sun 2026-11-29 00:26:50 UTC; 33s ago
 ● enclave-llama-cpu.service - Local inference engine (llama.cpp, CPU). Started by enclave-hwdetect.
-     Active: active (running) since Sat 2026-11-28 23:43:49 UTC; 4s ago
+     Active: active (running) since Sun 2026-11-29 00:27:18 UTC; 5s ago
 
 ━━━ 1. Local model, confidential data (never leaves the box) ━━━
 HTTP 200   backend=local
-Businesses often choose custom hardware for AI models because it aligns with their unique requirements and capabilities.
+A business might run AI models on its own hardware to optimize performance and cost-effectively.
 
 ━━━ 2. Agent asks for a cloud model but the data is confidential ━━━
 HTTP 200   backend=local   (rerouted to local)
-Q3 revenue fell 4%, with new hires set to start Monday.
+Q3 revenue decreased by 4%, and new hires are now scheduled for Monday.
 
 ━━━ 3. Public data may use a provider API (no key on this demo box) ━━━
 HTTP 401   backend=anthropic
@@ -55,10 +55,10 @@ HTTP 403   backend=
 no route for model "mystery-model"
 
 ━━━ Tamper-evident audit log (last 4 entries) ━━━
-{"seq":1,"actor":"agent:demo-agent","action":"model.route","model":"local/default","class":"local-only","backend":"local","denied":null,"hash":"cecdb11b7ea7…"}
-{"seq":2,"actor":"agent:demo-agent","action":"model.route","model":"claude-sonnet-4-5","class":"local-only","backend":"local","denied":null,"hash":"a14bcf3a0e5c…"}
-{"seq":3,"actor":"agent:demo-agent","action":"model.route","model":"claude-sonnet-4-5","class":"public","backend":"anthropic","denied":null,"hash":"74cf8b4d9a17…"}
-{"seq":4,"actor":"agent:demo-agent","action":"model.deny","model":"mystery-model","class":"public","backend":"","denied":"no route for model \"mystery-model\"","hash":"66602b38b7d5…"}
+{"seq":1,"actor":"agent:demo-agent","action":"model.route","model":"local/default","class":"local-only","backend":"local","denied":null,"hash":"7a408dfb5421…"}
+{"seq":2,"actor":"agent:demo-agent","action":"model.route","model":"claude-sonnet-4-5","class":"local-only","backend":"local","denied":null,"hash":"7dffce684a03…"}
+{"seq":3,"actor":"agent:demo-agent","action":"model.route","model":"claude-sonnet-4-5","class":"public","backend":"anthropic","denied":null,"hash":"81a1b12cb02a…"}
+{"seq":4,"actor":"agent:demo-agent","action":"model.deny","model":"mystery-model","class":"public","backend":"","denied":"no route for model \"mystery-model\"","hash":"77c97bc32291…"}
 audit log OK: 4 entries, hash chain intact
 
 ━━━ Someone edits the log… ━━━
@@ -76,25 +76,31 @@ example-agent            model=local/default class=local-only isolation=gvisor
 subordinate IDs for agent user namespaces: 1 range(s)
 
 ━━━ Running a real sandboxed agent (isolation: container) ━━━
+Copying blob sha256:fa22e15491beae972c035a481083bbd1552a4063fc35cb36d2ef8c421d4dc46d
 Copying config sha256:7551dbeefe0d9a88a7134dd903f97727315e9fd150b4aefa6da5dcf3a4757f2a
 Writing manifest to image destination
 agent hello-agent running as uid 65534, root fs: Read-only file system
-curl: (7) Failed to connect to gateway.enclave port 8088 after 3063 ms: Could not connect to server
-2026/11/28 23:44:13 exit status 7
-exit code: 1
+model said: Hello, it's great to have you with me.
+exit code: 0
 
 ━━━ Running a real sandboxed agent (isolation: gvisor) ━━━
 agent hello-agent running as uid 65534, root fs: 
-curl: (7) Failed to connect to gateway.enclave port 8088 after 3008 ms: Could not connect to server
-2026/11/28 23:44:17 exit status 7
-exit code: 1
+model said: Hello, team! I'm glad to be here with you all.
+exit code: 0
+
+━━━ Agent network path (bridge, listener, reachability) ━━━
+no podman bridge
+gateway listening on *:8088
+container -> 10.89.7.1:8088/healthz HTTP 200
+networkd: lo loopback carrier
+networkd: enp0s2 ether routable
 
 ━━━ Agent runs in the audit log ━━━
 network 10.89.7.0/24 gateway 10.89.7.1
 {"seq":1,"actor":"enclaved","action":"agent.start","agent":"hello-agent","isolation":"container","error":null}
-{"seq":2,"actor":"enclaved","action":"agent.fail","agent":"hello-agent","isolation":null,"error":"exit status 7"}
+{"seq":2,"actor":"enclaved","action":"agent.done","agent":"hello-agent","isolation":null,"error":null}
 {"seq":3,"actor":"enclaved","action":"agent.start","agent":"hello-agent","isolation":"gvisor","error":null}
-{"seq":4,"actor":"enclaved","action":"agent.fail","agent":"hello-agent","isolation":null,"error":"exit status 7"}
+{"seq":4,"actor":"enclaved","action":"agent.done","agent":"hello-agent","isolation":null,"error":null}
 audit log OK: 4 entries, hash chain intact
 
 ━━━ Gateway port is closed to the outside network ━━━

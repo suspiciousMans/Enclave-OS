@@ -1,40 +1,40 @@
 Checking that no-one is using this disk right now ... OK
 
-Disk /dev/loop0: 20 GiB, 21474836480 bytes, 41943040 sectors
+Disk /dev/loop2: 20 GiB, 21474836480 bytes, 41943040 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 
 >>> Script header accepted.
 >>> Script header accepted.
->>> Created a new GPT disklabel (GUID: 57D191F8-EE9F-4622-87D4-008D674AF60F).
-/dev/loop0p1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
-/dev/loop0p2: Created a new partition 2 of type 'EFI System' and of size 2 GiB.
-/dev/loop0p3: Created a new partition 3 of type 'Linux root (x86-64)' and of size 18 GiB.
-/dev/loop0p4: Done.
+>>> Created a new GPT disklabel (GUID: 380B844B-3F6E-4B0A-855B-114DCD13119F).
+/dev/loop2p1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
+/dev/loop2p2: Created a new partition 2 of type 'EFI System' and of size 2 GiB.
+/dev/loop2p3: Created a new partition 3 of type 'Linux root (x86-64)' and of size 18 GiB.
+/dev/loop2p4: Done.
 
 New situation:
 Disklabel type: gpt
-Disk identifier: 57D191F8-EE9F-4622-87D4-008D674AF60F
+Disk identifier: 380B844B-3F6E-4B0A-855B-114DCD13119F
 
 Device         Start      End  Sectors Size Type
-/dev/loop0p1    2048     4095     2048   1M BIOS boot
-/dev/loop0p2    4096  4198399  4194304   2G EFI System
-/dev/loop0p3 4198400 41940991 37742592  18G Linux root (x86-64)
+/dev/loop2p1    2048     4095     2048   1M BIOS boot
+/dev/loop2p2    4096  4198399  4194304   2G EFI System
+/dev/loop2p3 4198400 41940991 37742592  18G Linux root (x86-64)
 
 The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
-Creating root filesystem (ext4) on device /dev/loop0p3 (size=19.3 GB)
-> mkfs.ext4 -U 687ff833-89af-47c7-a4d8-fb3fd0861522 -L root -O verity /dev/loop0p3
+Creating root filesystem (ext4) on device /dev/loop2p3 (size=19.3 GB)
+> mkfs.ext4 -U 49dd8af8-7d17-4d44-b63c-3831df1412b3 -L root -O verity /dev/loop2p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
-> mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
+> mkfs.fat /dev/loop2p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Trimming root
-.: 10.6 GiB (11416997888 bytes) trimmed
+.: 10.5 GiB (11288137728 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
