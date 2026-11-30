@@ -28,7 +28,8 @@ if ! systemctl is-active -q sssd; then
   echo "-- why: sssd isn't running"
   journalctl -u sssd --no-pager -n 40 | grep -iE "module|load|init fn|dlopen" | head -n 6
   pacman -Qi sssd | grep -E "^(Version|Packager)"; pacman -Q samba smbclient ldb 2>&1
-  systemctl cat sssd.service | grep -E "^(User|Group|ExecStart|CapabilityBoundingSet)"; id sssd 2>&1
+  systemctl show sssd.service -p User -p Group; id sssd 2>&1; getent group sssd
+  ls -ln /usr/libexec/sssd/ | head -n 20; getcap /usr/libexec/sssd/* 2>&1 | head; grep -h sssd /usr/lib/sysusers.d/*.conf 2>/dev/null
   ls -ld /etc/krb5.keytab /etc/sssd /etc/sssd/sssd.conf /var/lib/sss /var/lib/sss/* /var/log/sssd 2>&1
   sed -i 's/^\[domain\/corp.example.test\]$/&\ndebug_level = 6/' /etc/sssd/sssd.conf
   systemctl restart sssd 2>/dev/null; sleep 3
