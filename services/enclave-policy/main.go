@@ -72,13 +72,22 @@ func main() {
 		}
 		fmt.Printf("applied policy pack %q (%s): %s\n", p.Name, p.Title, strings.Join(a.Files, " "))
 	case "check":
+		// check [PACK]: the applied pack, or how this machine fares against another
+		// one (nothing is written then).
 		p := policy.Current(*root)
+		other := flag.Arg(1) != ""
+		if other {
+			var err error
+			if p, err = policy.Load(dir, flag.Arg(1)); err != nil {
+				log.Fatal(err)
+			}
+		}
 		if p == nil {
 			log.Fatal("no policy pack applied on this machine")
 		}
 		rs := policy.Check(p, policy.Probe{Root: *root, Now: time.Now, Run: func(n string, a ...string) ([]byte, error) { return exec.Command(n, a...).Output() }})
 		sum := policy.Summarize(p.Name, rs)
-		if b, err := json.Marshal(sum); err == nil {
+		if b, err := json.Marshal(sum); err == nil && !other {
 			os.MkdirAll(filepath.Join(*root, "run/enclave"), 0o755)
 			os.WriteFile(filepath.Join(*root, "run/enclave/policy-check.json"), b, 0o644)
 		}
@@ -103,7 +112,7 @@ func main() {
 			os.Exit(1)
 		}
 	default:
-		fmt.Fprintln(os.Stderr, "usage: enclave-policy [flags] list | show [PACK] | apply | check")
+		fmt.Fprintln(os.Stderr, "usage: enclave-policy [flags] list | show [PACK] | apply | check [PACK]")
 		os.Exit(2)
 	}
 }

@@ -91,7 +91,7 @@ func TestApplyAndCheckHIPAA(t *testing.T) {
 	// Make the machine compliant.
 	put(t, root, "dev/tpmrm0", "")
 	put(t, root, secureBootVar, "\x06\x00\x00\x00\x01")
-	lsblk = "disk\npart /boot\ncrypt /sysroot /var\n"
+	lsblk = `{"blockdevices":[{"name":"vda","type":"disk","mountpoints":[null],"children":[{"name":"vda1","type":"part","mountpoints":["/boot"]},{"name":"vda2","type":"part","mountpoints":[null],"children":[{"name":"root","type":"crypt","mountpoints":["/sysroot","/var","/etc"]}]}]}]}`
 	put(t, root, "var/lib/enclave/backup/last", "x")
 	put(t, root, "var/lib/enclave-fleet/device.json", "{}")
 	put(t, root, "etc/enclave/agents/a.json", `{"name":"intake","isolation":"gvisor"}`)

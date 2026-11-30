@@ -1,0 +1,54 @@
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+
+== Join the domain
+wrote /etc/sudoers.d/50-enclave-sso
+wrote /etc/nsswitch.conf
+wrote /etc/pam.d/system-auth
+wrote /etc/samba/smb.conf
+wrote /etc/krb5.conf
+wrote /etc/sssd/sssd.conf
+Created symlink '/etc/systemd/system/multi-user.target.wants/sssd.service' → '/usr/lib/systemd/system/sssd.service'.
+Job for sssd.service failed because the control process exited with error code.
+See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
+sssd not running yet (exit status 1); it starts once the machine has joined the directory
+Using short domain name -- CORP
+Joined 'ENCLAVE' to dns domain 'corp.example.test'
+joined corp.example.test; directory users can now sign in
+Join is OK
+PASS  joined CORP.EXAMPLE.TEST
+PASS  machine keytab written
+
+== Directory users and groups
+uid=29001104(alice) gid=29000513(domain users) groups=29000513(domain users),29001102(enclave users)
+uid=29001105(bob) gid=29000513(domain users) groups=29000513(domain users),29001102(enclave users),29001103(enclave admins)
+uid=29001106(carol) gid=29000513(domain users) groups=29000513(domain users)
+PASS  alice resolves, in Enclave Users
+PASS  bob is in Enclave Admins
+
+== Sign-in through PAM (system-auth, the stack enclave-sso writes)
+alice, right password: Password: pam_authenticate for user [alice]: Success
+PASS  alice signs in with her directory password
+alice, wrong password: Password: pam_authenticate for user [alice]: Permission denied
+PASS  a wrong password is refused
+alice, account: pam_acct_mgmt: Success
+PASS  alice (Enclave Users) is allowed on this machine
+carol, account: pam_acct_mgmt: Permission denied
+PASS  carol (no Enclave group) is refused
+
+== sudo for directory admins
+User bob may run the following commands on enclave:
+    (ALL : ALL) ALL
+User alice is not allowed to run sudo on enclave.
+PASS  bob (Enclave Admins) gets sudo
+PASS  alice does not
+
+== Policy check sees directory sign-in
+{"pack":"baseline","passed":2,"total":2}
+computer sign-in: ad corp.example.test
+Join is OK
+active
+
+RESULT: PASS
+== SSH sign-in as directory users
+PASS  alice signs in over SSH (Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts. alice /var/home/alice )
+PASS  carol (not in Enclave Users) is refused

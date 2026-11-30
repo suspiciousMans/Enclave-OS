@@ -27,8 +27,13 @@ during setup only.
   and, with `require: remote`, refuses unsigned requests from other machines (agents on the box are unaffected).
   The gateway port is still closed to the network by the base firewall; a client overlay opens it when it wants LAN users.
 
-Not yet tested against a real AD domain or Google Workspace tenant; the config is unit-tested and the OIDC flow is tested
-against a fake provider.
+If the site's DNS doesn't serve the domain's SRV records, list the domain controllers in `login.servers`
+(`["dc1.corp.acme.com"]`); sssd, Kerberos and the join then use those names.
+
+Tested: the pilot VM test runs a throwaway Samba AD domain controller (`demo/samba-ad`), joins the box, and checks
+that a member of the allowed group signs in (PAM and real SSH with her directory password), a wrong password and a user
+outside the group are refused, and the admin group gets sudo (`demo/ad-check.sh`). Not yet tried against a Windows
+Server DC or a Google Workspace tenant; the OIDC flow is tested against a fake provider.
 
 ## Policy packs (`enclave-policy`, `/usr/share/enclave/policy-packs`)
 
@@ -36,8 +41,18 @@ against a fake provider.
 writes it into config: which data may use cloud models, USB storage, SSH, screen lock, idle logout, offline lock, gVisor for
 every agent (enclaved refuses manifests that don't comply). `enclave-policy check` runs hourly, checks the live machine
 (Secure Boot, TPM, disk encryption, backups, directory sign-in, fleet enrolment and the above) and reports to the dashboard.
-The HIPAA-style pack covers technical safeguards only; it says so on the setup page. Disk encryption isn't done by the
-installer yet, so that check fails on today's installs.
+The HIPAA-style pack covers technical safeguards only; it says so on the setup page. `enclave-policy check PACK` shows how
+the machine would fare against another pack without changing anything.
+
+## Disk encryption (installer, `enclave-disk`)
+
+The USB installer puts the system on LUKS2 when the machine has a TPM 2.0 (`install.json` `encrypt`: `auto`, the default;
+`tpm` to refuse machines without one; `none`). The only key at first is the TPM, bound to the Secure Boot state (PCR 7),
+so the disk opens by itself on that machine and nowhere else. The setup wizard shows a disk recovery key next to the backup
+recovery code and adds it on Finish; that key is what the machine asks for at boot if the TPM can't unlock (motherboard
+replaced, Secure Boot turned off or re-keyed). `enclave-disk status` shows the state; `enclave-disk new-recovery-key`
+replaces the recovery key. If the TPM is off in the firmware, `auto` installs unencrypted and says so on screen, and the
+HIPAA pack's disk check fails. VM images built with `build/disk.sh` are not encrypted.
 
 ## Model sizing (`enclave-hwdetect`, `/usr/share/enclave/models.json`, `enclave-models`)
 
@@ -58,5 +73,6 @@ Provider API keys sealed to the old TPM must be entered again.
 From a machine's page in the dashboard (or `POST /admin/devices/{id}/command`): **lock** stops the AI services, ends staff sessions,
 blocks sign-in (root and the fleet agent still work) and shows a message; it survives reboots; **unlock** undoes it.
 **Wipe** needs the device id typed back; the box reports first, then erases LUKS keyslots (if encrypted), sealed keys and the TPM,
-deletes data, models and home folders, and powers off. Without disk encryption, deleted data may be recoverable from the disk.
+deletes data, models and home folders, and powers off. On an encrypted install that makes the whole disk unreadable at once
+(the installer test checks no key slots are left); without encryption, deleted data may be recoverable from the disk.
 A box can also lock itself after `offline_lock_days` without contact, and unlocks on the next contact.

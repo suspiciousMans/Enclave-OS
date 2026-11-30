@@ -2,8 +2,10 @@ name: installer
 
 # Builds a sealed (Secure Boot signed) Enclave OS image and an installer USB
 # image, then in QEMU with Secure Boot firmware in Setup Mode: boots the USB,
-# lets systemd-boot enroll the keys, installs to a blank disk, boots that disk
-# with Secure Boot enforcing and checks it. Throwaway keys: demo only.
+# lets systemd-boot enroll the keys, installs to a blank disk (encrypted, with
+# a software TPM), boots that disk with Secure Boot enforcing and checks it,
+# then remote-wipes it and checks the disk can no longer be opened.
+# Throwaway keys: demo only.
 on:
   workflow_dispatch:
 
@@ -39,7 +41,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf efitools sbsigntool gdisk zstd >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf efitools sbsigntool gdisk zstd swtpm swtpm-tools cryptsetup-bin >/dev/null
           ls /usr/share/OVMF/
 
       - name: Make throwaway Secure Boot keys
@@ -82,30 +84,55 @@ jobs:
         run: |
           cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars.fd
           truncate -s 24G work/target.img
+          # The machine's TPM: its state lives in /tmp/enclave-tpm across both boots (swtpm's AppArmor profile allows /tmp, not /mnt).
+          mkdir -p /tmp/enclave-tpm
+          swtpm socket --tpmstate dir=/tmp/enclave-tpm --ctrl type=unixio,path=/tmp/enclave-tpm/sock --tpm2 --daemon
           sudo timeout 45m qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
             -global driver=cfi.pflash01,property=secure,value=on \
             -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
             -drive if=pflash,format=raw,file=work/vars.fd \
             -device qemu-xhci -drive if=none,id=usb,format=raw,file=work/usb.img -device usb-storage,drive=usb,removable=on \
             -drive file=work/target.img,format=raw,if=virtio \
+            -chardev socket,id=chrtpm,path=/tmp/enclave-tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
             -netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
             -display none -serial file:"$OUT/usb-serial.log" || echo "qemu exit $?"
-          grep -aE 'enclave-installer|Secure Boot|Enrolling|enroll' "$OUT/usb-serial.log" | tail -n 30
+          grep -aE 'enclave-installer|Secure Boot|Enrolling|enroll|LUKS|TPM' "$OUT/usb-serial.log" | tail -n 30
           grep -aq 'enclave-installer: done' "$OUT/usb-serial.log"
 
       - name: Boot the installed disk with Secure Boot enforcing
         run: |
+          # swtpm exits when QEMU disconnects; start it again on the same state.
+          pgrep -f "swtpm socket --tpmstate dir=/tmp/enclave-tpm" >/dev/null || swtpm socket --tpmstate dir=/tmp/enclave-tpm --ctrl type=unixio,path=/tmp/enclave-tpm/sock --tpm2 --daemon
           sudo qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
             -global driver=cfi.pflash01,property=secure,value=on \
             -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
             -drive if=pflash,format=raw,file=work/vars.fd \
             -drive file=work/target.img,format=raw,if=virtio \
+            -chardev socket,id=chrtpm,path=/tmp/enclave-tpm/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
             -netdev user,id=n0,hostfwd=tcp::2222-:22 -device virtio-net-pci,netdev=n0 \
             -display none -serial file:"$OUT/target-serial.log" -daemonize
           SSH="ssh -i work/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 root@localhost"
           for i in $(seq 1 60); do $SSH true 2>/dev/null && { echo "SSH up after $((i*5))s"; break; }; sleep 5; done
           $SSH bash -s < demo/secureboot-check.sh 2>&1 | tee "$OUT/transcript.txt"
           grep -q '^RESULT: PASS' "$OUT/transcript.txt"
+          echo "SSH=$SSH" >> "$GITHUB_ENV"
+
+      - name: Remote wipe, then check the disk can't be opened
+        run: |
+          cp work/target.img work/target-before-wipe.img --sparse=always
+          echo "== wipe" | tee -a "$OUT/transcript.txt"
+          $SSH /usr/libexec/enclave/lockdown wipe 2>&1 | tail -n 8 | tee -a "$OUT/transcript.txt" || true
+          for i in $(seq 1 60); do pgrep -f "file=work/target.img" >/dev/null || break; sleep 5; done
+          sudo pkill -f "file=work/target.img" || true; sleep 2
+          check() { if eval "$2"; then echo "PASS  $1"; else echo "FAIL  $1"; touch work/wipe-failed; fi | tee -a "$OUT/transcript.txt"; }
+          before=$(sudo losetup -fP --show work/target-before-wipe.img); after=$(sudo losetup -fP --show work/target.img)
+          part() { for p in "$1"p*; do [[ $(sudo blkid -s TYPE -o value "$p") == crypto_LUKS ]] && { echo "$p"; return; }; done; }
+          sudo cryptsetup luksDump "$(part "$before")" | grep -A12 '^Keyslots:' | tee -a "$OUT/transcript.txt"
+          sudo cryptsetup luksDump "$(part "$after")" | grep -A4 '^Keyslots:' | tee -a "$OUT/transcript.txt"
+          check "before the wipe the disk had key slots" 'sudo cryptsetup luksDump "$(part "$before")" | grep -qE "^  [0-9]+: luks2"'
+          check "after the wipe it has none: the data can't be decrypted" '! sudo cryptsetup luksDump "$(part "$after")" | grep -qE "^  [0-9]+: luks2"'
+          sudo losetup -d "$before" "$after"; rm -f work/target-before-wipe.img
+          test ! -e work/wipe-failed
 
       - name: Package USB image
         id: pkg

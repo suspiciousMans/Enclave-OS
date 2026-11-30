@@ -52,7 +52,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf swtpm swtpm-tools skopeo >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf swtpm swtpm-tools skopeo sshpass >/dev/null
 
       - name: Build base, pilot client image, and the next pilot release
         run: |
@@ -158,6 +158,32 @@ jobs:
           $SSH systemctl restart enclave-fleet-agent; sleep 15
           $SSH 'test ! -f /var/lib/enclave/lock && systemctl is-active enclave-gateway' | tee -a "$OUT/lock.txt"
           curl -fsS "localhost:8443/devices/$DEVICE?token=$ADMIN" > "$OUT/dashboard-device.html"
+
+      - name: Directory sign-in against a throwaway Samba AD domain controller
+        run: |
+          SSH="ssh $SSHOPTS -p 2222 root@localhost"; SCP="scp $SSHOPTS -P 2222"
+          # Test-only domain and passwords; the DC lives only for this job.
+          export ADMIN_PASS="Adm1n-$(openssl rand -hex 6)" USER_PASS="Us3r-$(openssl rand -hex 6)"
+          docker build -q -t enclave-test-ad -f demo/samba-ad/Containerfile demo/samba-ad
+          # On Docker's bridge; the VM reaches the container's address through QEMU's
+          # user networking (Docker's port proxy and slirp's 10.0.2.2 loopback both
+          # lose CLDAP, UDP 389). Privileged: provisioning sets NT ACLs on sysvol.
+          docker run -d --name dc1 --hostname dc1 --privileged -e ADMIN_PASS -e USER_PASS enclave-test-ad
+          export DC_IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' dc1); echo "DC at $DC_IP"
+          for i in $(seq 1 60); do docker logs dc1 2>&1 | grep -q 'samba AD DC up' && break; sleep 2; done; sleep 10
+          docker logs dc1 2>&1 | grep -vE 'Address family|ipv6|:::' | tail -n 5
+          $SCP demo/ad-check.sh root@localhost:/tmp/
+          $SSH "DC_IP='$DC_IP' ADMIN_PASS='$ADMIN_PASS' USER_PASS='$USER_PASS' bash /tmp/ad-check.sh" 2>&1 | tee "$OUT/sso-ad.txt"
+          # The real thing: SSH in as a directory user with her AD password. The
+          # baseline pack makes SSH keys-only, so allow passwords just for this test.
+          echo; echo "== SSH sign-in as directory users" | tee -a "$OUT/sso-ad.txt"
+          $SSH "printf 'PasswordAuthentication yes\nKbdInteractiveAuthentication yes\n' > /etc/ssh/sshd_config.d/10-ad-test.conf; systemctl reload sshd"
+          SP="sshpass -e ssh -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no -o ConnectTimeout=10"
+          if out=$(SSHPASS=$USER_PASS $SP alice@localhost 'id -un; pwd' 2>&1); then echo "PASS  alice signs in over SSH ($(echo $out | tr '\n' ' '))"; else echo "FAIL  alice signs in over SSH: $out"; fi | tee -a "$OUT/sso-ad.txt"
+          if SSHPASS=$USER_PASS $SP carol@localhost true 2>/dev/null; then echo "FAIL  carol was let in"; else echo "PASS  carol (not in Enclave Users) is refused"; fi | tee -a "$OUT/sso-ad.txt"
+          $SSH "rm /etc/ssh/sshd_config.d/10-ad-test.conf; systemctl reload sshd"
+          docker logs dc1 > "$OUT/samba-dc.log" 2>&1; docker rm -f dc1 >/dev/null
+          ! grep -q '^FAIL' "$OUT/sso-ad.txt" && grep -q '^RESULT: PASS' "$OUT/sso-ad.txt"
 
       - name: Fleet - ship an update to the box and watch it reboot into it
         run: |

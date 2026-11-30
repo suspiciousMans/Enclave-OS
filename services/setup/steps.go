@@ -135,13 +135,16 @@ func (s *Server) buildSteps() []step {
 			}
 			return nil
 		}},
-		{ID: "backup", Title: "Backups", Show: always, Save: func(r *http.Request) error {
+		{ID: "backup", Title: "Backups and recovery", Show: always, Save: func(r *http.Request) error {
 			a.BackupDest, a.BackupDir = field(r, "dest"), field(r, "dir")
 			a.CodeConfirmed = r.FormValue("confirmed") == "yes"
 			switch a.BackupDest {
 			case "off":
 				if s.mustBackup() {
 					return errors.New("This machine's policy needs backups")
+				}
+				if s.Mach.Disk.Encrypted && !a.CodeConfirmed {
+					return errors.New("Write down the disk recovery key and tick the box")
 				}
 				return nil
 			case "fleet":
@@ -156,6 +159,9 @@ func (s *Server) buildSteps() []step {
 				return errors.New("Choose where backups go")
 			}
 			if !a.CodeConfirmed {
+				if s.Mach.Disk.Encrypted {
+					return errors.New("Write down both codes and tick the box")
+				}
 				return errors.New("Write down the recovery code and tick the box")
 			}
 			return nil
@@ -224,6 +230,7 @@ func (s *Server) summary() [][2]string {
 	}
 	b := map[string]string{"off": "off", "fleet": "nightly, to Enclave (encrypted)", "dir": "nightly, to " + a.BackupDir + " (encrypted)"}[a.BackupDest]
 	out = append(out, [2]string{"Backups", b})
+	out = append(out, [2]string{"Disk", map[bool]string{true: "encrypted, opens with this machine's security chip; recovery key written down", false: "not encrypted"}[s.Mach.Disk.Encrypted]})
 	m := "use what is on the machine"
 	if a.PullModel && s.Mach.Hardware["ENCLAVE_MODEL_MISSING"] == "true" {
 		m = "download " + s.Mach.Hardware["ENCLAVE_MODEL_RECOMMENDED"]

@@ -27,7 +27,7 @@ part=$(lsblk -lnpo NAME "$dev" | tail -1)
 sudo mkfs.ext4 -q -L ENCLAVE-PAYLOAD "$part"
 mkdir -p "$work/mnt" && sudo mount "$part" "$work/mnt"
 sudo mv "$work/image.oci.tar" "$work/mnt/"
-jq -n --arg r "$imgref" '{target:"auto", target_imgref:$r, after:"poweroff"}' | sudo tee "$work/mnt/install.json" >/dev/null
+jq -n --arg r "$imgref" '{target:"auto", target_imgref:$r, after:"poweroff", encrypt:"auto"}' | sudo tee "$work/mnt/install.json" >/dev/null
 [[ -n $keys ]] && sudo cp "$keys" "$work/mnt/authorized_keys"
 ls -l "$work/mnt"; sudo umount "$work/mnt"; sudo losetup -d "$dev"
 sudo sgdisk -p "$out"

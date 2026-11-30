@@ -61,6 +61,12 @@ type Machine struct {
 	}
 	Hardware map[string]string
 	Zones    []string
+	// Disk is `enclave-disk status`: whether the system disk is encrypted.
+	Disk struct {
+		Encrypted    bool `json:"encrypted"`
+		TPM2         bool `json:"tpm2"`
+		RecoveryKeys int  `json:"recovery_keys"`
+	}
 }
 
 type Server struct {
@@ -72,6 +78,7 @@ type Server struct {
 	mu    sync.Mutex
 	ans   Answers
 	key   backup.Key
+	disk  string // disk recovery key shown in the wizard, enrolled at Finish
 	authd map[string]bool
 	steps []step
 	Log   []Result
@@ -117,6 +124,10 @@ func (s *Server) Load() error {
 		}
 	}
 	s.Mach.Zones = zones(s.path("usr/share/zoneinfo"))
+	if b, err := s.Run.Run("", "enclave-disk", "status"); err == nil {
+		json.Unmarshal(b, &s.Mach.Disk)
+	}
+	s.disk = DiskRecoveryKey()
 	s.ans = Answers{Hostname: "enclave", TimeZone: "UTC", SignIn: "local", BackupDest: "off", PullModel: true}
 	if l := s.Mach.SSO.Login; l != nil && l.Provider != "" {
 		s.ans.SignIn = l.Provider
@@ -217,4 +228,24 @@ func (s *Server) checkPIN(w http.ResponseWriter, r *http.Request) bool {
 	s.mu.Unlock()
 	http.SetCookie(w, &http.Cookie{Name: "enclave_setup", Value: id, Path: "/", HttpOnly: true, SameSite: http.SameSiteStrictMode})
 	return true
+}
+
+// DiskRecoveryKey makes a key in the style of systemd-cryptenroll's recovery
+// keys: 256 random bits as 8 groups of 8 "modhex" letters, which read and type
+// the same on any keyboard layout.
+func DiskRecoveryKey() string {
+	const modhex = "cbdefghijklnrtuv"
+	b := make([]byte, 32)
+	if _, err := rand.Read(b); err != nil {
+		panic(err)
+	}
+	var out strings.Builder
+	for i, x := range b {
+		if i > 0 && i%4 == 0 {
+			out.WriteByte('-')
+		}
+		out.WriteByte(modhex[x>>4])
+		out.WriteByte(modhex[x&15])
+	}
+	return out.String()
 }
