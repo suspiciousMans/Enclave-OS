@@ -1,60 +1,60 @@
-#26 0.289 + echo 'd /var/home 0755 root root -'
-#26 0.289 + for d in opt home srv mnt usrlocal
-#26 0.289 + echo 'd /var/srv 0755 root root -'
-#26 0.289 + for d in opt home srv mnt usrlocal
-#26 0.289 + echo 'd /var/mnt 0755 root root -'
-#26 0.289 + for d in opt home srv mnt usrlocal
-#26 0.289 + echo 'd /var/usrlocal 0755 root root -'
-#26 0.289 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
-#26 0.289 + [[ -d /usr/share/enclave/skel-home/enclave ]]
-#26 0.289 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
-#26 0.289 + echo 'Z /var/home/enclave - enclave enclave -'
-#26 0.289 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
+#26 0.272 + echo 'd /var/home 0755 root root -'
+#26 0.272 + for d in opt home srv mnt usrlocal
+#26 0.272 + echo 'd /var/srv 0755 root root -'
+#26 0.272 + for d in opt home srv mnt usrlocal
+#26 0.272 + echo 'd /var/mnt 0755 root root -'
+#26 0.272 + for d in opt home srv mnt usrlocal
+#26 0.272 + echo 'd /var/usrlocal 0755 root root -'
+#26 0.272 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
+#26 0.272 + [[ -d /usr/share/enclave/skel-home/enclave ]]
+#26 0.272 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
+#26 0.272 + echo 'Z /var/home/enclave - enclave enclave -'
+#26 0.272 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
 #26 DONE 0.3s
 
 #27 [system 10/10] RUN bootc container lint
-#27 0.540 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
-#27 0.540   /run/cryptsetup
-#27 0.540   /run/faillock
-#27 0.540   /run/lock
-#27 0.540   /run/log
-#27 0.540   /run/sudo
-#27 0.540   ...and 26 more
-#27 0.540 
-#27 0.540 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
-#27 0.540 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
-#27 0.540   enclave
-#27 0.540 Found /etc/group entry without corresponding systemd sysusers.d:
-#27 0.540   enclave
-#27 0.540 
-#27 0.540 Checks passed: 11
-#27 0.540 Checks skipped: 1
-#27 0.540 Warnings: 3
-#27 DONE 0.6s
+#27 0.466 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
+#27 0.466   /run/cryptsetup
+#27 0.466   /run/faillock
+#27 0.466   /run/lock
+#27 0.466   /run/log
+#27 0.466   /run/sudo
+#27 0.466   ...and 26 more
+#27 0.466 
+#27 0.466 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#27 0.466 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#27 0.466   enclave
+#27 0.466 Found /etc/group entry without corresponding systemd sysusers.d:
+#27 0.466   enclave
+#27 0.466 
+#27 0.466 Checks passed: 11
+#27 0.466 Checks skipped: 1
+#27 0.466 Warnings: 3
+#27 DONE 0.5s
 
 #28 exporting to image
 #28 exporting layers
-#28 exporting layers 22.9s done
-#28 writing image sha256:6d8fcd5949311e8172be12371c081aae7c99da3882c6af24f99a61763d0e20a4 done
-#28 naming to localhost/enclave-os:demo done
-#28 DONE 22.9s
-#10 0.532   /run/sudo
-#10 0.532   ...and 26 more
-#10 0.532 
-#10 0.532 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
-#10 0.532 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
-#10 0.532   enclave
-#10 0.532 Found /etc/group entry without corresponding systemd sysusers.d:
-#10 0.532   enclave
-#10 0.532 
-#10 0.532 Checks passed: 11
-#10 0.532 Checks skipped: 1
-#10 0.532 Warnings: 3
-#10 DONE 0.6s
+#28 exporting layers 19.1s done
+#28 writing image sha256:50ab29fbaa401b3859ff1b1758952f7c7c45b480599264a57fe81e3ad0c01aba done
+#28 naming to localhost/enclave-os:demo 0.0s done
+#28 DONE 19.1s
+#10 0.465   /run/sudo
+#10 0.465   ...and 26 more
+#10 0.465 
+#10 0.465 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#10 0.465 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#10 0.465   enclave
+#10 0.465 Found /etc/group entry without corresponding systemd sysusers.d:
+#10 0.465   enclave
+#10 0.465 
+#10 0.465 Checks passed: 11
+#10 0.465 Checks skipped: 1
+#10 0.465 Warnings: 3
+#10 DONE 0.5s
 
 #11 exporting to image
 #11 exporting layers
-#11 exporting layers 6.7s done
-#11 writing image sha256:93ef9ae09b9fb56c56fa05fd1130aaa2034159301430081faa75ce38203ba0be done
+#11 exporting layers 5.7s done
+#11 writing image sha256:b7c965ad6f907aa2e3789ef936c9a482a9b92a502e334b4e7af8b0d6da0da4d6 done
 #11 naming to localhost/enclave-os-pilot:1 done
-#11 DONE 6.7s
+#11 DONE 5.7s
