@@ -24,6 +24,7 @@ if [[ $rc != 0 ]]; then
   for p in 88 389 445; do timeout 3 bash -c "</dev/tcp/dc1.corp.example.test/$p" && echo "tcp $p open" || echo "tcp $p closed"; done
   net ads info -S dc1.corp.example.test -d 3 2>&1 | grep -iE "cldap|ldap|dc|error|fail" | tail -n 15
 fi
+for i in $(seq 1 20); do systemctl is-active -q sssd && break; sleep 2; done
 if ! systemctl is-active -q sssd; then
   echo "-- why: sssd isn't running"
   journalctl -u sssd --no-pager -n 40 | grep -iE "module|load|init fn|dlopen" | head -n 6
@@ -63,5 +64,13 @@ check "alice does not" '! sudo -l -U alice | grep -q "(ALL"'
 step "Policy check sees directory sign-in"
 enclave-policy check >/dev/null 2>&1; jq -c . /run/enclave/policy-check.json
 enclave-sso status
+
+if [[ $fail != 0 ]]; then
+  step "Diagnostics: sssd"
+  systemctl status sssd --no-pager -n 0 | head -n 6
+  journalctl -u sssd --no-pager | grep -E "\(0x00[1-4]0\)|exited|signal|dumped|Failed" | grep -v "^.*monitor_cleanup" | tail -n 30 | cut -c1-300
+  for l in krb5_child sssd_pam sssd_corp.example.test; do echo "-- $l.log"; grep -E "\(0x00[1-4]0\)" /var/log/sssd/$l.log 2>/dev/null | tail -n 10 | cut -c1-300; done
+  coredumpctl list --no-pager 2>/dev/null | tail -n 3
+fi
 
 echo; [[ $fail == 0 ]] && echo "RESULT: PASS" || echo "RESULT: FAIL"
