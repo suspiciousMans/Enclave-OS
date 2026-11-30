@@ -23,7 +23,16 @@ if [[ $rc != 0 ]]; then
   echo "-- why: can we reach the DC?"
   for p in 88 389 445; do timeout 3 bash -c "</dev/tcp/dc1.corp.example.test/$p" && echo "tcp $p open" || echo "tcp $p closed"; done
   net ads info -S dc1.corp.example.test -d 3 2>&1 | grep -iE "cldap|ldap|dc|error|fail" | tail -n 15
-  journalctl -u sssd --no-pager -n 15
+fi
+if ! systemctl is-active -q sssd; then
+  echo "-- why: sssd isn't running"
+  journalctl -u sssd --no-pager -n 8 | grep -iE "module|load|error" | head -n 6
+  pacman -Q sssd samba smbclient ldb 2>&1
+  for so in /usr/lib/sssd/libsss_ad.so /usr/lib/sssd/libsss_ad_common.so /usr/lib/sssd/libsss_idmap.so*; do
+    [[ -e $so ]] && { echo "$so:"; ldd "$so" 2>&1 | grep -E "not found|=> /" | grep -vE "libc\.so|libm\.so" | head -n 40 | grep -E "not found" || echo "  all libraries found"; }
+  done
+  LD_DEBUG=files sssd -i -d 0 --logger=stderr 2>&1 | grep -iE "error|cannot|undefined" | head -n 10 &
+  sleep 5; pkill -f "sssd -i" 2>/dev/null; wait 2>/dev/null
 fi
 check "machine keytab written" 'klist -k /etc/krb5.keytab | grep -qi "enclave"'
 for i in $(seq 1 20); do id alice >/dev/null 2>&1 && break; sleep 3; done

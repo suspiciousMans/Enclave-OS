@@ -99,8 +99,9 @@ func main() {
 		apply(c, *root) // smb.conf and krb5.conf first; net reads them
 		args := []string{"ads", "join", "-U", user}
 		if len(c.Login.Servers) > 0 {
-			// No AD DNS to register in.
-			args = append(args, "--no-dns-updates")
+			// Talk to the named DC (newer Samba ignores "password server" when
+			// looking for one), and there's no AD DNS to register in.
+			args = append(args, "-S", c.Login.Servers[0], "--no-dns-updates")
 		}
 		if c.Login.OU != "" {
 			args = append(args, "createcomputer="+c.Login.OU)
