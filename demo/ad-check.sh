@@ -26,13 +26,12 @@ if [[ $rc != 0 ]]; then
 fi
 if ! systemctl is-active -q sssd; then
   echo "-- why: sssd isn't running"
-  journalctl -u sssd --no-pager -n 8 | grep -iE "module|load|error" | head -n 6
-  pacman -Q sssd samba smbclient ldb 2>&1
+  journalctl -u sssd --no-pager -n 40 | grep -iE "module|load|init fn|dlopen" | head -n 6
+  pacman -Qi sssd | grep -E "^(Version|Packager)"; pacman -Q samba smbclient ldb 2>&1
+  for f in sssm_ad_init sssm_ad_id_init; do echo "$f in libsss_ad.so: $(grep -ac "$f" /usr/lib/sssd/libsss_ad.so)"; done
   for so in /usr/lib/sssd/libsss_ad.so /usr/lib/sssd/libsss_ad_common.so /usr/lib/sssd/libsss_idmap.so*; do
     [[ -e $so ]] && { echo "$so:"; ldd "$so" 2>&1 | grep -E "not found|=> /" | grep -vE "libc\.so|libm\.so" | head -n 40 | grep -E "not found" || echo "  all libraries found"; }
   done
-  LD_DEBUG=files sssd -i -d 0 --logger=stderr 2>&1 | grep -iE "error|cannot|undefined" | head -n 10 &
-  sleep 5; pkill -f "sssd -i" 2>/dev/null; wait 2>/dev/null
 fi
 check "machine keytab written" 'klist -k /etc/krb5.keytab | grep -qi "enclave"'
 for i in $(seq 1 20); do id alice >/dev/null 2>&1 && break; sleep 3; done

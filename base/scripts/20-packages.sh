@@ -22,6 +22,10 @@ if [[ $compute == full ]]; then
   pkgs+=(opencl-nvidia rocm-hip-runtime rocm-smi-lib hip-runtime-amd intel-compute-runtime level-zero-loader intel-media-driver)
 fi
 pacman -S --noconfirm --needed "${pkgs[@]}"
+# sssd from Arch's own repo: with CachyOS's rebuild, sssd fails to load its AD
+# provider ("Unable to load module ad", ELIBBAD), so directory sign-in can't start.
+pacman -S --noconfirm extra/sssd || echo "WARNING: extra/sssd not installable; keeping $(pacman -Q sssd)"
+pacman -Qi sssd | grep -E '^(Version|Packager)'
 # Drop the stock Arch kernel if the base image had one; linux-cachyos is ours.
 pacman -Q linux >/dev/null 2>&1 && pacman -Rdd --noconfirm linux || true
 pacman -S --clean --noconfirm
