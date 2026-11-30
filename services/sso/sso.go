@@ -84,7 +84,7 @@ func (l *Login) Render() (map[string]string, error) {
 	fmt.Fprintf(&b, "# Written by enclave-sso from /etc/enclave/sso.json. Don't edit; change sso.json and run enclave-sso apply.\n[sssd]\nservices = nss, pam\ndomains = %s\n\n[domain/%s]\n", dom, dom)
 	switch l.Provider {
 	case "ad":
-		fmt.Fprintf(&b, "id_provider = ad\nauth_provider = ad\nchpass_provider = ad\nad_domain = %s\nkrb5_realm = %s\ncache_credentials = true\nkrb5_store_password_if_offline = true\nldap_id_mapping = true\nuse_fully_qualified_names = false\n", dom, strings.ToUpper(dom))
+		fmt.Fprintf(&b, "id_provider = ad\nauth_provider = ad\nchpass_provider = ad\nad_domain = %s\nkrb5_realm = %s\ncache_credentials = true\nkrb5_store_password_if_offline = true\nldap_id_mapping = true\nuse_fully_qualified_names = false\nkrb5_ccname_template = FILE:/tmp/krb5cc_%%U_XXXXXX\n", dom, strings.ToUpper(dom))
 		workgroup := strings.ToUpper(strings.SplitN(dom, ".", 2)[0])
 		if l.Workgroup != "" {
 			workgroup = strings.ToUpper(l.Workgroup)
