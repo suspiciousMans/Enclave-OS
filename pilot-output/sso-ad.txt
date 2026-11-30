@@ -1,19 +1,18 @@
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
 
 == Join the domain
+wrote /etc/samba/smb.conf
 wrote /etc/krb5.conf
 wrote /etc/sssd/sssd.conf
 wrote /etc/sudoers.d/50-enclave-sso
 wrote /etc/nsswitch.conf
 wrote /etc/pam.d/system-auth
-wrote /etc/samba/smb.conf
 Created symlink '/etc/systemd/system/multi-user.target.wants/sssd.service' → '/usr/lib/systemd/system/sssd.service'.
 Job for sssd.service failed because the control process exited with error code.
 See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
 sssd not running yet (exit status 1); it starts once the machine has joined the directory
-directory_create_or_exist: mkdir failed on directory /var/lib/samba/private/msg.sock: No such file or directory
-Unable to initialize messaging context!
-domain join failed: exit status 1
+Failed to join domain: failed to find DC for domain CORP - A domain controller for this domain was not found.
+domain join failed: exit status 255
 FAIL  joined CORP.EXAMPLE.TEST
 klist: Key table file '/etc/krb5.keytab' not found while starting keytab scan
 FAIL  machine keytab written
@@ -48,9 +47,9 @@ PASS  alice does not
 == Policy check sees directory sign-in
 {"pack":"baseline","passed":2,"total":2}
 computer sign-in: ad corp.example.test
-directory_create_or_exist: mkdir failed on directory /var/lib/samba/private/msg.sock: No such file or directory
-Unable to initialize messaging context!
-failed
+net_ads_join_ok: Failed to get machine credentials
+Join to domain is not valid: {Access Denied} A process has requested access to an object but has not been granted those access rights.
+activating
 
 RESULT: FAIL
 == SSH sign-in as directory users
