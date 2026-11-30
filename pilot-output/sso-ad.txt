@@ -1,21 +1,21 @@
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
 
 == Join the domain
+wrote /etc/sudoers.d/50-enclave-sso
+wrote /etc/nsswitch.conf
 wrote /etc/pam.d/system-auth
 wrote /etc/samba/smb.conf
 wrote /etc/krb5.conf
 wrote /etc/sssd/sssd.conf
-wrote /etc/sudoers.d/50-enclave-sso
-wrote /etc/nsswitch.conf
 Created symlink '/etc/systemd/system/multi-user.target.wants/sssd.service' → '/usr/lib/systemd/system/sssd.service'.
 Job for sssd.service failed because the control process exited with error code.
 See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
 sssd not running yet (exit status 1); it starts once the machine has joined the directory
 Using short domain name -- CORP
 Joined 'ENCLAVE' to dns domain 'corp.example.test'
-joined corp.example.test; directory users can now sign in
 Job for sssd.service failed because the control process exited with error code.
 See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
+joined corp.example.test; directory users can now sign in
 Join is OK
 PASS  joined CORP.EXAMPLE.TEST
 -- why: sssd isn't running
@@ -32,65 +32,65 @@ sssd:x:967:
 /usr/lib/sssd/sssd/ldap_child cap_dac_read_search=p
 -rwxr-x--- 1 root sssd 212264 Nov 10 22:48 /usr/lib/sssd/sssd/krb5_child
 /usr/lib/sssd/sssd/krb5_child cap_dac_read_search,cap_setgid,cap_setuid=p
--rw-------  1 root root 1956 Nov 30 03:31 /etc/krb5.keytab
-drwxr-x---  4 root sssd 4096 Nov 30 03:31 /etc/sssd
--rw-r-----  1 root sssd  620 Nov 30 03:31 /etc/sssd/sssd.conf
-drwxrwxr-x 10 sssd sssd 4096 Nov 30 03:29 /var/lib/sss
-drwxrwx---  2 sssd sssd 4096 Nov 30 03:32 /var/lib/sss/db
-drwxrwx--x  2 sssd sssd 4096 Nov 30 03:29 /var/lib/sss/deskprofile
-drwxrwx---  2 sssd sssd 4096 Nov 30 03:29 /var/lib/sss/gpo_cache
-drwxrwx---  2 sssd sssd 4096 Nov 30 03:29 /var/lib/sss/keytabs
-drwxrwxr-x  2 sssd sssd 4096 Nov 30 03:32 /var/lib/sss/mc
-drwxrwxr-x  3 sssd sssd 4096 Nov 30 03:32 /var/lib/sss/pipes
-drwxrwxr-x  3 sssd sssd 4096 Nov 30 03:32 /var/lib/sss/pubconf
-drwxrwx---  2 sssd sssd 4096 Nov 30 03:29 /var/lib/sss/secrets
-drwxrwx---  2 root root 4096 Nov 30 03:29 /var/log/sssd
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sasl_bind_send] (0x0100): [RID#1] Executing sasl bind mech: GSS-SPNEGO, user: ENCLAVE$
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_cli_resolve_and_connect_done] (0x0400): [RID#1] Connection established.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [fo_set_port_status] (0x0100): [RID#1] Marking port 0 of server 'dc1.corp.example.test' as 'working'
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [set_server_common_status] (0x0100): [RID#1] Marking server 'dc1.corp.example.test' as 'working'
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_id_conn_data_start_idle_timer] (0x0100): [RID#1] idle timeout is 900
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_get_generic_ext_step] (0x0400): [RID#1] ldap_search_ext called: server: [172.17.0.2:389] filter: [objectclass=domain] base: [DC=corp,DC=example,DC=test]; msgid = 3
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_run_online_cb] (0x0080): [RID#1] Going online. Running callbacks.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_get_generic_op_finished] (0x0400): [RID#1] Search result: Success(0), no errmsg set
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_domain_info_next_done] (0x0400): [RID#1] Found SID [S-1-5-21-3882600977-1126334414-2499061934].
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_get_generic_ext_step] (0x0400): [RID#1] ldap_search_ext called: server: [172.17.0.2:389] filter: [(&(DnsDomain=corp.example.test)(NtVer=\14\00\00\00))] base: []; msgid = 4
-Nov 30 03:32:32 enclave sssd[1962]: (2026-11-30  3:32:32): [nss] [server_loop] (0x3f7c0): Entering main loop under uid=967 (euid=967) : gid=967 (egid=967) with SECBIT_KEEP_CAPS = 0 and following capabilities:
-Nov 30 03:32:32 enclave sssd[1962]:    (nothing)
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_get_generic_op_finished] (0x0400): [RID#1] Search result: Success(0), no errmsg set
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_domain_info_netlogon_done] (0x0400): [RID#1] Found flat name [CORP].
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_domain_info_netlogon_done] (0x0400): [RID#1] Found site [Default-First-Site-Name].
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_domain_info_netlogon_done] (0x0400): [RID#1] Found forest [corp.example.test].
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_check_gc_usability_send] (0x0400): [RID#1] GC always usable while ID mapping
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_search_bases_ex_next_base] (0x0400): [RID#1] Issuing LDAP lookup with base [DC=corp,DC=example,DC=test]
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_get_generic_ext_step] (0x0400): [RID#1] ldap_search_ext called: server: [172.17.0.2:389] filter: [(&(objectclass=trustedDomain)(trustType=2)(!(msDS-TrustForestTrustInfo=*)))] base: [DC=corp,DC=example,DC=test]; 
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_get_generic_op_finished] (0x0400): [RID#1] Search result: Success(0), no errmsg set
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_search_bases_ex_done] (0x0400): [RID#1] Receiving data from base [DC=corp,DC=example,DC=test]
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_subdomains_refresh_done] (0x0400): [RID#1] Subdomains refreshed.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [dp_req_done] (0x0400): [RID#1] DP Request [Subdomains #1]: Request handler finished [0]: Success
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [_dp_req_recv] (0x0400): [RID#1] DP Request [Subdomains #1]: Receiving request data.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [dp_req_destructor] (0x0400): [RID#1] DP Request [Subdomains #1]: Request removed.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [dp_req_destructor] (0x0400): [RID#1] Number of active DP request: 0
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sbus_issue_request_done] (0x0400): sssd.dataprovider.getDomains on /sssd from sssd.nss: Success
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sbus_issue_request_done] (0x0400): sssd.dataprovider.getDomains on /sssd from sssd.pac: Success
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_ptask_online_cb] (0x0400): [RID#1] Back end is online
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_ptask_enable] (0x0080): [RID#1] Task [Subdomains Refresh]: already enabled
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_ptask_online_cb] (0x0400): [RID#1] Back end is online
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_ptask_enable] (0x0080): [RID#1] Task [SUDO Smart Refresh]: already enabled
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_ptask_online_cb] (0x0400): [RID#1] Back end is online
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [be_ptask_enable] (0x0080): [RID#1] Task [SUDO Full Refresh]: already enabled
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [sdap_sudo_online_cb] (0x0400): [RID#1] We are back online. SUDO host information will be renewed on next refresh.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [delayed_online_authentication_callback] (0x0200): [RID#1] Backend is online, starting delayed online authentication.
-Nov 30 03:32:32 enclave sssd[1960]: (2026-11-30  3:32:32): [be[corp.example.test]] [ad_online_cb] (0x0400): [RID#1] The AD provider is online
-Nov 30 03:32:34 enclave sssd[1967]: (2026-11-30  3:32:34): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
-Nov 30 03:32:34 enclave sssd[1967]: Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
-Nov 30 03:32:34 enclave sssd[1959]: (2026-11-30  3:32:34): [sssd] [svc_child_info] (0x0040): Child [1967] ('pam':'pam') exited with code [1]
+-rw-------  1 root root 1956 Nov 30 03:55 /etc/krb5.keytab
+drwxr-x---  4 root sssd 4096 Nov 30 03:55 /etc/sssd
+-rw-r-----  1 root sssd  670 Nov 30 03:55 /etc/sssd/sssd.conf
+drwxrwxr-x 10 sssd sssd 4096 Nov 30 03:53 /var/lib/sss
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:55 /var/lib/sss/db
+drwxrwx--x  2 sssd sssd 4096 Nov 30 03:53 /var/lib/sss/deskprofile
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:53 /var/lib/sss/gpo_cache
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:53 /var/lib/sss/keytabs
+drwxrwxr-x  2 sssd sssd 4096 Nov 30 03:55 /var/lib/sss/mc
+drwxrwxr-x  3 sssd sssd 4096 Nov 30 03:55 /var/lib/sss/pipes
+drwxrwxr-x  3 sssd sssd 4096 Nov 30 03:55 /var/lib/sss/pubconf
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:53 /var/lib/sss/secrets
+drwxrwx---  2 root root 4096 Nov 30 03:53 /var/log/sssd
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_get_generic_op_finished] (0x0400): [RID#1] Search result: Success(0), no errmsg set
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_domain_info_next_done] (0x0400): [RID#1] Found SID [S-1-5-21-8655696-2725135422-1689450006].
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_get_generic_ext_step] (0x0400): [RID#1] ldap_search_ext called: server: [172.17.0.2:389] filter: [(&(DnsDomain=corp.example.test)(NtVer=\14\00\00\00))] base: []; msgid = 4
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_get_generic_op_finished] (0x0400): [RID#1] Search result: Success(0), no errmsg set
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_domain_info_netlogon_done] (0x0400): [RID#1] Found flat name [CORP].
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_domain_info_netlogon_done] (0x0400): [RID#1] Found site [Default-First-Site-Name].
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_domain_info_netlogon_done] (0x0400): [RID#1] Found forest [corp.example.test].
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_check_gc_usability_send] (0x0400): [RID#1] GC always usable while ID mapping
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_search_bases_ex_next_base] (0x0400): [RID#1] Issuing LDAP lookup with base [DC=corp,DC=example,DC=test]
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_get_generic_ext_step] (0x0400): [RID#1] ldap_search_ext called: server: [172.17.0.2:389] filter: [(&(objectclass=trustedDomain)(trustType=2)(!(msDS-TrustForestTrustInfo=*)))] base: [DC=corp,DC=example,DC=test]; 
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_get_generic_op_finished] (0x0400): [RID#1] Search result: Success(0), no errmsg set
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_search_bases_ex_done] (0x0400): [RID#1] Receiving data from base [DC=corp,DC=example,DC=test]
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_subdomains_refresh_done] (0x0400): [RID#1] Subdomains refreshed.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_req_done] (0x0400): [RID#1] DP Request [Subdomains #1]: Request handler finished [0]: Success
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [_dp_req_recv] (0x0400): [RID#1] DP Request [Subdomains #1]: Receiving request data.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_req_destructor] (0x0400): [RID#1] DP Request [Subdomains #1]: Request removed.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_req_destructor] (0x0400): [RID#1] Number of active DP request: 0
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sbus_issue_request_done] (0x0400): sssd.dataprovider.getDomains on /sssd from sssd.pac: Success
+Nov 30 03:56:30 enclave sssd[2037]: (2026-11-30  3:56:30): [nss] [server_loop] (0x3f7c0): Entering main loop under uid=967 (euid=967) : gid=967 (egid=967) with SECBIT_KEEP_CAPS = 0 and following capabilities:
+Nov 30 03:56:30 enclave sssd[2037]:    (nothing)
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_attach_req] (0x0400): [RID#2] DP Request [Subdomains #2]: REQ_TRACE: New request. Flags [0000].
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_attach_req] (0x0400): [RID#2] Number of active DP request: 1
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_subdomains_handler_send] (0x0400): [RID#2] Subdomains were recently refreshed, nothing to do
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_req_done] (0x0400): [RID#2] DP Request [Subdomains #2]: Request handler finished [0]: Success
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [_dp_req_recv] (0x0400): [RID#2] DP Request [Subdomains #2]: Receiving request data.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_req_destructor] (0x0400): [RID#2] DP Request [Subdomains #2]: Request removed.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [dp_req_destructor] (0x0400): [RID#2] Number of active DP request: 0
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sbus_issue_request_done] (0x0400): sssd.dataprovider.getDomains on /sssd from sssd.nss: Success
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [be_ptask_online_cb] (0x0400): [RID#1] Back end is online
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [be_ptask_enable] (0x0080): [RID#1] Task [Subdomains Refresh]: already enabled
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [be_ptask_online_cb] (0x0400): [RID#1] Back end is online
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [be_ptask_enable] (0x0080): [RID#1] Task [SUDO Smart Refresh]: already enabled
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [be_ptask_online_cb] (0x0400): [RID#1] Back end is online
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [be_ptask_enable] (0x0080): [RID#1] Task [SUDO Full Refresh]: already enabled
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [sdap_sudo_online_cb] (0x0400): [RID#1] We are back online. SUDO host information will be renewed on next refresh.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [delayed_online_authentication_callback] (0x0200): [RID#1] Backend is online, starting delayed online authentication.
+Nov 30 03:56:30 enclave sssd[2035]: (2026-11-30  3:56:30): [be[corp.example.test]] [ad_online_cb] (0x0400): [RID#1] The AD provider is online
+Nov 30 03:56:32 enclave sssd[2042]: (2026-11-30  3:56:32): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:32 enclave sssd[2042]: Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:32 enclave sssd[2034]: (2026-11-30  3:56:32): [sssd] [svc_child_info] (0x0040): Child [2042] ('pam':'pam') exited with code [1]
 PASS  machine keytab written
 
 == Directory users and groups
-uid=1803201104(alice) gid=1803200513(domain users) groups=1803200513(domain users),1803201102(enclave users)
-uid=1803201105(bob) gid=1803200513(domain users) groups=1803200513(domain users),1803201102(enclave users),1803201103(enclave admins)
-uid=1803201106(carol) gid=1803200513(domain users) groups=1803200513(domain users)
+uid=1543201104(alice) gid=1543200513(domain users) groups=1543200513(domain users),1543201102(enclave users)
+uid=1543201105(bob) gid=1543200513(domain users) groups=1543200513(domain users),1543201102(enclave users),1543201103(enclave admins)
+uid=1543201106(carol) gid=1543200513(domain users) groups=1543200513(domain users)
 PASS  alice resolves, in Enclave Users
 PASS  bob is in Enclave Admins
 
@@ -106,10 +106,9 @@ FAIL  carol (no Enclave group) is refused
 
 == sudo for directory admins
 sudo: unknown user bob
-sudo: unknown user alice
+User alice is not allowed to run sudo on enclave.
 sudo: unknown user bob
 FAIL  bob (Enclave Admins) gets sudo
-sudo: unknown user alice
 PASS  alice does not
 
 == Policy check sees directory sign-in
@@ -117,6 +116,47 @@ PASS  alice does not
 computer sign-in: ad corp.example.test
 Join is OK
 failed
+
+== Diagnostics: sssd
+× sssd.service - System Security Services Daemon
+     Loaded: loaded (/usr/lib/systemd/system/sssd.service; enabled; preset: disabled)
+     Active: failed (Result: start-limit-hit) since Mon 2026-11-30 03:56:49 UTC; 241ms ago
+ Invocation: b25dc5299a06416e99830ac233623b83
+    Process: 2101 ExecStartPre=/bin/chown -f -R -H root:sssd /etc/sssd (code=exited, status=0/SUCCESS)
+    Process: 2103 ExecStartPre=/bin/chmod -f -R g+r /etc/sssd (code=exited, status=0/SUCCESS)
+Nov 30 03:56:38 enclave sssd[2098]: (2026-11-30  3:56:38): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:38 enclave sssd[2086]: (2026-11-30  3:56:38): [sssd] [svc_child_info] (0x0040): Child [2098] ('pam':'pam') exited with code [1]
+Nov 30 03:56:42 enclave sssd[2099]: (2026-11-30  3:56:42): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:42 enclave sssd[2086]: (2026-11-30  3:56:42): [sssd] [svc_child_info] (0x0040): Child [2099] ('pam':'pam') exited with code [1]
+Nov 30 03:56:42 enclave sssd[2086]: (2026-11-30  3:56:42): [sssd] [monitor_restart_service] (0x0010): Process [pam], definitely stopped!
+Nov 30 03:56:42 enclave sssd[2086]: (2026-11-30  3:56:42): [sssd] [monitor_quit] (0x3f7c0): Child [pac] exited gracefully
+Nov 30 03:56:42 enclave sssd[2086]: (2026-11-30  3:56:42): [sssd] [monitor_quit] (0x3f7c0): Child [nss] exited gracefully
+Nov 30 03:56:42 enclave sssd[2086]: (2026-11-30  3:56:42): [sssd] [monitor_quit] (0x3f7c0): Child [corp.example.test] exited gracefully
+Nov 30 03:56:42 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=1/FAILURE
+Nov 30 03:56:42 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 03:56:42 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:56:43 enclave sssd[2118]: (2026-11-30  3:56:43): [be[corp.example.test]] [sbus_router_listen] (0x0400): Registering signal listener org.freedesktop.DBus.NameOwnerChanged on path /org/freedesktop/DBus
+Nov 30 03:56:43 enclave sssd[2118]: (2026-11-30  3:56:43): [be[corp.example.test]] [sbus_router_listen] (0x0400): Registering signal listener org.freedesktop.DBus.NameAcquired on path /org/freedesktop/DBus
+Nov 30 03:56:43 enclave sssd[2121]: (2026-11-30  3:56:43): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:43 enclave sssd[2117]: (2026-11-30  3:56:43): [sssd] [svc_child_info] (0x0040): Child [2121] ('pam':'pam') exited with code [1]
+Nov 30 03:56:43 enclave sssd[2123]: (2026-11-30  3:56:43): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:43 enclave sssd[2117]: (2026-11-30  3:56:43): [sssd] [svc_child_info] (0x0040): Child [2123] ('pam':'pam') exited with code [1]
+Nov 30 03:56:45 enclave sssd[2129]: (2026-11-30  3:56:45): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:45 enclave sssd[2117]: (2026-11-30  3:56:45): [sssd] [svc_child_info] (0x0040): Child [2129] ('pam':'pam') exited with code [1]
+Nov 30 03:56:49 enclave sssd[2133]: (2026-11-30  3:56:49): [sssd] [service_startup_handler] (0x0010): Could not exec /usr/lib/sssd/sssd/sssd_pam --logger=stderr, reason: Permission denied
+Nov 30 03:56:49 enclave sssd[2117]: (2026-11-30  3:56:49): [sssd] [svc_child_info] (0x0040): Child [2133] ('pam':'pam') exited with code [1]
+Nov 30 03:56:49 enclave sssd[2117]: (2026-11-30  3:56:49): [sssd] [monitor_restart_service] (0x0010): Process [pam], definitely stopped!
+Nov 30 03:56:49 enclave sssd[2117]: (2026-11-30  3:56:49): [sssd] [monitor_quit] (0x3f7c0): Child [pac] exited gracefully
+Nov 30 03:56:49 enclave sssd[2117]: (2026-11-30  3:56:49): [sssd] [monitor_quit] (0x3f7c0): Child [nss] exited gracefully
+Nov 30 03:56:49 enclave sssd[2117]: (2026-11-30  3:56:49): [sssd] [monitor_quit] (0x3f7c0): Child [corp.example.test] exited gracefully
+Nov 30 03:56:49 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=1/FAILURE
+Nov 30 03:56:49 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 03:56:49 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:56:49 enclave systemd[1]: sssd.service: Failed with result 'start-limit-hit'.
+Nov 30 03:56:49 enclave systemd[1]: Failed to start System Security Services Daemon.
+-- krb5_child.log
+-- sssd_pam.log
+-- sssd_corp.example.test.log
 
 RESULT: FAIL
 == SSH sign-in as directory users
