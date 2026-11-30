@@ -18,8 +18,8 @@ Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hos
 PASS  fleet config generated from client.json
 
 == Local model
-HTTP 200 Hello! How may I assist you today?
-PASS  local model answers
+HTTP 502 
+FAIL  local model answers
 
 == Model sizing
 ENCLAVE_ACCEL=cpu
@@ -63,15 +63,15 @@ PASS  setup wizard is up on first boot
 
 
 == Encrypted backup and restore
-Backup key created (id b0e85153684a).
+Backup key created (id 10f3565408a4).
 
 Recovery code. Write it down and keep it somewhere safe, away from this machine.
 You need it to restore onto a new machine. It is not shown again.
 
 
-backed up 12 files to /var/tmp/bk/enclave-enclave-20261130-015642.ebk
-2026-11-30 01:56  enclave-enclave-20261130-015642.ebk  host=enclave key=b0e85153684a  0.0 MB
-backup OK: 12 files from enclave, made 2026-11-30T01:56:42Z
+backed up 12 files to /var/tmp/bk/enclave-enclave-20261130-022121.ebk
+2026-11-30 02:21  enclave-enclave-20261130-022121.ebk  host=enclave key=10f3565408a4  0.0 MB
+backup OK: 12 files from enclave, made 2026-11-30T02:21:21Z
 PASS  backup verifies
 PASS  backup is encrypted
 PASS  restore dry run lists files
@@ -85,7 +85,7 @@ PASS  internal request to a cloud model is kept local
 gateway=http://127.0.0.1:8088/v1 agent=enclave-harness class=internal
 Hello! How can I assist you today?
 
-── 0 in · 0 out · 0 tools · 11.2s
+── 0 in · 0 out · 0 tools · 18.7s
 PASS
 PASS  Harness end to end script
 PASS  gateway audit shows the Harness
@@ -98,4 +98,4 @@ audit log OK: 3 entries, hash chain intact
 == Units
 PASS  no failed units
 
-RESULT: PASS
+RESULT: FAIL
