@@ -14,6 +14,34 @@ sssd not running yet (exit status 1); it starts once the machine has joined the 
 Failed to join domain: failed to find DC for domain CORP - A domain controller for this domain was not found.
 domain join failed: exit status 255
 FAIL  joined CORP.EXAMPLE.TEST
+-- why: can we reach the DC?
+tcp 88 open
+tcp 389 open
+tcp 445 open
+resolve_hosts: Attempting host lookup for name dc1.corp.example.test<0x20>
+Successfully contacted LDAP server 172.17.0.2
+Successfully contacted LDAP server 172.17.0.2
+Connected to LDAP server dc1.corp.example.test
+LDAP server: 172.17.0.2
+LDAP server name: dc1.corp.example.test
+Bind Path: dc=CORP,dc=EXAMPLE,dc=TEST
+LDAP port: 389
+KDC server: 172.17.0.2
+Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [dp_target_init] (0x0010): Unable to load module ad
+Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [dp_load_targets] (0x0020): Unable to load target [id] [80]: Accessing a corrupted shared library.
+Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [dp_init] (0x0020): Unable to initialize DP targets [1432158209]: Internal Error
+Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [be_process_init] (0x0010): Unable to setup data provider [1432158209]: Internal Error
+Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [main] (0x0010): Could not initialize backend [1432158209]
+Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [svc_child_info] (0x0040): Child [1788] ('corp.example.test':'%BE_corp.example.test') exited with code [3]
+Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [monitor_restart_service] (0x0010): Process [corp.example.test], definitely stopped!
+Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [monitor_quit] (0x3f7c0): Returned with: 1
+Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [monitor_cleanup] (0x0010): Error removing pidfile! (2 [No such file or directory])
+Nov 30 00:47:10 enclave sssd[1781]: Exiting the SSSD. Could not restart critical service [corp.example.test].
+Nov 30 00:47:10 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=1/FAILURE
+Nov 30 00:47:10 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 00:47:10 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 00:47:11 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 1.
+Nov 30 00:47:11 enclave systemd[1]: Starting System Security Services Daemon...
 klist: Key table file '/etc/krb5.keytab' not found while starting keytab scan
 FAIL  machine keytab written
 
@@ -49,10 +77,9 @@ PASS  alice does not
 computer sign-in: ad corp.example.test
 net_ads_join_ok: Failed to get machine credentials
 Join to domain is not valid: {Access Denied} A process has requested access to an object but has not been granted those access rights.
-activating
+failed
 
 RESULT: FAIL
 == SSH sign-in as directory users
 FAIL  alice signs in over SSH: Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
-alice@localhost: Permission denied (publickey).
 PASS  carol (not in Enclave Users) is refused
