@@ -1,48 +1,48 @@
-INFO 2026-11-30 00:46:45,132 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2128: Looking up IPv4 addresses
-INFO 2026-11-30 00:46:45,132 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2145: Looking up IPv6 addresses
-WARNING 2026-11-30 00:46:45,133 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2152: No IPv6 address will be assigned
-INFO 2026-11-30 00:46:45,320 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2318: Setting up share.ldb
-INFO 2026-11-30 00:46:45,324 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2322: Setting up secrets.ldb
-INFO 2026-11-30 00:46:45,330 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2327: Setting up the registry
-INFO 2026-11-30 00:46:45,344 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2330: Setting up the privileges database
-INFO 2026-11-30 00:46:45,351 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2333: Setting up idmap db
-INFO 2026-11-30 00:46:45,356 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2340: Setting up SAM db
-INFO 2026-11-30 00:46:45,357 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #886: Setting up sam.ldb partitions and settings
-INFO 2026-11-30 00:46:45,358 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #898: Setting up sam.ldb rootDSE
-INFO 2026-11-30 00:46:45,359 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1320: Pre-loading the Samba 4 and AD schema
+INFO 2026-11-30 01:08:19,402 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2128: Looking up IPv4 addresses
+INFO 2026-11-30 01:08:19,402 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2145: Looking up IPv6 addresses
+WARNING 2026-11-30 01:08:19,402 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2152: No IPv6 address will be assigned
+INFO 2026-11-30 01:08:19,526 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2318: Setting up share.ldb
+INFO 2026-11-30 01:08:19,530 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2322: Setting up secrets.ldb
+INFO 2026-11-30 01:08:19,533 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2327: Setting up the registry
+INFO 2026-11-30 01:08:19,540 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2330: Setting up the privileges database
+INFO 2026-11-30 01:08:19,543 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2333: Setting up idmap db
+INFO 2026-11-30 01:08:19,546 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2340: Setting up SAM db
+INFO 2026-11-30 01:08:19,547 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #886: Setting up sam.ldb partitions and settings
+INFO 2026-11-30 01:08:19,547 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #898: Setting up sam.ldb rootDSE
+INFO 2026-11-30 01:08:19,548 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1320: Pre-loading the Samba 4 and AD schema
 Unable to determine the DomainSID, can not enforce uniqueness constraint on local domainSIDs
 
-INFO 2026-11-30 00:46:45,368 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1399: Adding DomainDN: DC=corp,DC=example,DC=test
-INFO 2026-11-30 00:46:45,373 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1431: Adding configuration container
-INFO 2026-11-30 00:46:45,378 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1446: Setting up sam.ldb schema
-INFO 2026-11-30 00:46:46,915 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1466: Setting up sam.ldb configuration data
-INFO 2026-11-30 00:46:46,995 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1508: Setting up display specifiers
-INFO 2026-11-30 00:46:48,029 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1516: Modifying display specifiers and extended rights
-INFO 2026-11-30 00:46:48,047 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1523: Adding users container
-INFO 2026-11-30 00:46:48,048 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1529: Modifying users container
-INFO 2026-11-30 00:46:48,048 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1532: Adding computers container
-INFO 2026-11-30 00:46:48,049 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1538: Modifying computers container
-INFO 2026-11-30 00:46:48,049 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1542: Setting up sam.ldb data
-INFO 2026-11-30 00:46:48,118 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1573: Setting up well known security principals
-INFO 2026-11-30 00:46:48,142 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1587: Setting up sam.ldb users and groups
-INFO 2026-11-30 00:46:48,254 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1595: Setting up self join
+INFO 2026-11-30 01:08:19,556 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1399: Adding DomainDN: DC=corp,DC=example,DC=test
+INFO 2026-11-30 01:08:19,560 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1431: Adding configuration container
+INFO 2026-11-30 01:08:19,563 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1446: Setting up sam.ldb schema
+INFO 2026-11-30 01:08:20,808 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1466: Setting up sam.ldb configuration data
+INFO 2026-11-30 01:08:20,859 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1508: Setting up display specifiers
+INFO 2026-11-30 01:08:21,642 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1516: Modifying display specifiers and extended rights
+INFO 2026-11-30 01:08:21,656 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1523: Adding users container
+INFO 2026-11-30 01:08:21,657 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1529: Modifying users container
+INFO 2026-11-30 01:08:21,657 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1532: Adding computers container
+INFO 2026-11-30 01:08:21,658 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1538: Modifying computers container
+INFO 2026-11-30 01:08:21,658 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1542: Setting up sam.ldb data
+INFO 2026-11-30 01:08:21,703 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1573: Setting up well known security principals
+INFO 2026-11-30 01:08:21,722 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1587: Setting up sam.ldb users and groups
+INFO 2026-11-30 01:08:21,807 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #1595: Setting up self join
 check_spn_alias_collision: trying to add SPN 'DNS/dc1.corp.example.test' on 'CN=dns-dc1,CN=Users,DC=corp,DC=example,DC=test' when 'host/dc1.corp.example.test' is on 'CN=DC1,OU=Domain Controllers,DC=corp,DC=example,DC=test'
-Repacking database from v1 to v2 format (first record CN=DIT-Content-Rules,CN=Schema,CN=Configuration,DC=corp,DC=example,DC=test)
+Repacking database from v1 to v2 format (first record CN=ms-TS-Max-Disconnection-Time,CN=Schema,CN=Configuration,DC=corp,DC=example,DC=test)
 Repack: re-packed 10000 records so far
-Repacking database from v1 to v2 format (first record CN=subnet-Display,CN=404,CN=DisplaySpecifiers,CN=Configuration,DC=corp,DC=example,DC=test)
-Repacking database from v1 to v2 format (first record CN=PSPs,CN=System,DC=corp,DC=example,DC=test)
-INFO 2026-11-30 00:46:48,904 pid:8 /usr/lib/python3/dist-packages/samba/provision/sambadns.py #1198: No DNS backend set, not configuring DNS
-INFO 2026-11-30 00:46:48,946 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2032: Setting up sam.ldb rootDSE marking as synchronized
-INFO 2026-11-30 00:46:48,947 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2037: Fixing provision GUIDs
-INFO 2026-11-30 00:46:49,694 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2432: A Kerberos configuration suitable for Samba AD has been generated at /var/lib/samba/private/krb5.conf
-INFO 2026-11-30 00:46:49,694 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2434: Merge the contents of this file with your system krb5.conf or replace it with this one. Do not create a symlink!
-INFO 2026-11-30 00:46:49,742 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2102: Setting up fake yp server settings
-INFO 2026-11-30 00:46:49,775 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #493: Once the above files are installed, your Samba AD server will be ready to use
-INFO 2026-11-30 00:46:49,775 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #498: Server Role:           active directory domain controller
-INFO 2026-11-30 00:46:49,776 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #499: Hostname:              dc1
-INFO 2026-11-30 00:46:49,776 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #500: NetBIOS Domain:        CORP
-INFO 2026-11-30 00:46:49,776 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #501: DNS Domain:            corp.example.test
-INFO 2026-11-30 00:46:49,776 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #502: DOMAIN SID:            S-1-5-21-3793919933-1476455045-2779842603
+Repacking database from v1 to v2 format (first record CN=msCOM-Partition-Display,CN=406,CN=DisplaySpecifiers,CN=Configuration,DC=corp,DC=example,DC=test)
+Repacking database from v1 to v2 format (first record CN={6AC1786C-016F-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=corp,DC=example,DC=test)
+INFO 2026-11-30 01:08:22,245 pid:8 /usr/lib/python3/dist-packages/samba/provision/sambadns.py #1198: No DNS backend set, not configuring DNS
+INFO 2026-11-30 01:08:22,287 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2032: Setting up sam.ldb rootDSE marking as synchronized
+INFO 2026-11-30 01:08:22,287 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2037: Fixing provision GUIDs
+INFO 2026-11-30 01:08:22,739 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2432: A Kerberos configuration suitable for Samba AD has been generated at /var/lib/samba/private/krb5.conf
+INFO 2026-11-30 01:08:22,739 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2434: Merge the contents of this file with your system krb5.conf or replace it with this one. Do not create a symlink!
+INFO 2026-11-30 01:08:22,776 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #2102: Setting up fake yp server settings
+INFO 2026-11-30 01:08:22,800 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #493: Once the above files are installed, your Samba AD server will be ready to use
+INFO 2026-11-30 01:08:22,800 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #498: Server Role:           active directory domain controller
+INFO 2026-11-30 01:08:22,800 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #499: Hostname:              dc1
+INFO 2026-11-30 01:08:22,801 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #500: NetBIOS Domain:        CORP
+INFO 2026-11-30 01:08:22,801 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #501: DNS Domain:            corp.example.test
+INFO 2026-11-30 01:08:22,801 pid:8 /usr/lib/python3/dist-packages/samba/provision/__init__.py #502: DOMAIN SID:            S-1-5-21-3572033881-45634226-1813597131
 provisioned CORP.EXAMPLE.TEST
 samba AD DC up: CORP.EXAMPLE.TEST
 samba version 4.19.5-Ubuntu started.

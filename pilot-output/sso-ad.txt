@@ -1,56 +1,49 @@
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
 
 == Join the domain
-wrote /etc/samba/smb.conf
-wrote /etc/krb5.conf
 wrote /etc/sssd/sssd.conf
 wrote /etc/sudoers.d/50-enclave-sso
 wrote /etc/nsswitch.conf
 wrote /etc/pam.d/system-auth
+wrote /etc/samba/smb.conf
+wrote /etc/krb5.conf
 Created symlink '/etc/systemd/system/multi-user.target.wants/sssd.service' → '/usr/lib/systemd/system/sssd.service'.
 Job for sssd.service failed because the control process exited with error code.
 See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
 sssd not running yet (exit status 1); it starts once the machine has joined the directory
-Failed to join domain: failed to find DC for domain CORP - A domain controller for this domain was not found.
-domain join failed: exit status 255
-FAIL  joined CORP.EXAMPLE.TEST
--- why: can we reach the DC?
-tcp 88 open
-tcp 389 open
-tcp 445 open
-resolve_hosts: Attempting host lookup for name dc1.corp.example.test<0x20>
-Successfully contacted LDAP server 172.17.0.2
-Successfully contacted LDAP server 172.17.0.2
-Connected to LDAP server dc1.corp.example.test
-LDAP server: 172.17.0.2
-LDAP server name: dc1.corp.example.test
-Bind Path: dc=CORP,dc=EXAMPLE,dc=TEST
-LDAP port: 389
-KDC server: 172.17.0.2
-Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [dp_target_init] (0x0010): Unable to load module ad
-Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [dp_load_targets] (0x0020): Unable to load target [id] [80]: Accessing a corrupted shared library.
-Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [dp_init] (0x0020): Unable to initialize DP targets [1432158209]: Internal Error
-Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [be_process_init] (0x0010): Unable to setup data provider [1432158209]: Internal Error
-Nov 30 00:47:10 enclave sssd[1788]: (2026-11-30  0:47:10): [be[corp.example.test]] [main] (0x0010): Could not initialize backend [1432158209]
-Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [svc_child_info] (0x0040): Child [1788] ('corp.example.test':'%BE_corp.example.test') exited with code [3]
-Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [monitor_restart_service] (0x0010): Process [corp.example.test], definitely stopped!
-Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [monitor_quit] (0x3f7c0): Returned with: 1
-Nov 30 00:47:10 enclave sssd[1781]: (2026-11-30  0:47:10): [sssd] [monitor_cleanup] (0x0010): Error removing pidfile! (2 [No such file or directory])
-Nov 30 00:47:10 enclave sssd[1781]: Exiting the SSSD. Could not restart critical service [corp.example.test].
-Nov 30 00:47:10 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=1/FAILURE
-Nov 30 00:47:10 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
-Nov 30 00:47:10 enclave systemd[1]: Failed to start System Security Services Daemon.
-Nov 30 00:47:11 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 1.
-Nov 30 00:47:11 enclave systemd[1]: Starting System Security Services Daemon...
-klist: Key table file '/etc/krb5.keytab' not found while starting keytab scan
-FAIL  machine keytab written
+Using short domain name -- CORP
+Joined 'ENCLAVE' to dns domain 'corp.example.test'
+Job for sssd.service failed because the control process exited with error code.
+See "systemctl status sssd.service" and "journalctl -xeu sssd.service" for details.
+joined corp.example.test; directory users can now sign in
+Join is OK
+PASS  joined CORP.EXAMPLE.TEST
+-- why: sssd isn't running
+Nov 30 01:08:49 enclave sssd[1908]: (2026-11-30  1:08:49): [sssd] [monitor_cleanup] (0x0010): Error removing pidfile! (2 [No such file or directory])
+sssd 2.13.2-1.1
+samba 2:4.25.1-1.1
+smbclient 2:4.25.1-1.1
+ldb 2:4.25.1-1.1
+/usr/lib/sssd/libsss_ad.so:
+  all libraries found
+      1972:	/usr/lib/libsystemd.so.0: error: symbol lookup error: undefined symbol: removexattrat (fatal)
+      1972:	/usr/lib/libsystemd.so.0: error: symbol lookup error: undefined symbol: setxattrat (fatal)
+      1972:	/usr/lib/libsystemd.so.0: error: symbol lookup error: undefined symbol: fchmodat2 (fatal)
+      1972:	/usr/lib/libsystemd.so.0: error: symbol lookup error: undefined symbol: rt_tgsigqueueinfo (fatal)
+      1972:	/usr/lib/libsystemd.so.0: error: symbol lookup error: undefined symbol: open_tree_attr (fatal)
+      1972:	/usr/lib/libsystemd.so.0: error: symbol lookup error: undefined symbol: kcmp (fatal)
+      1972:	file=libsamba-errors.so.1 [0];  needed by /usr/lib/samba/libsamba-security-private-samba.so [0]
+      1972:	file=libsamba-errors.so.1 [0];  generating link map
+      1972:	calling init: /usr/lib/libsamba-errors.so.1
+      1972:	file=libgpg-error.so.0 [0];  needed by /usr/lib/libgpgme.so.45 [0]
+PASS  machine keytab written
 
 == Directory users and groups
 id: 'alice': no such user
 id: 'bob': no such user
 id: 'carol': no such user
-id: 'alice': no such user
 FAIL  alice resolves, in Enclave Users
+id: 'alice': no such user
 id: 'bob': no such user
 FAIL  bob is in Enclave Admins
 
@@ -75,8 +68,7 @@ PASS  alice does not
 == Policy check sees directory sign-in
 {"pack":"baseline","passed":2,"total":2}
 computer sign-in: ad corp.example.test
-net_ads_join_ok: Failed to get machine credentials
-Join to domain is not valid: {Access Denied} A process has requested access to an object but has not been granted those access rights.
+Join is OK
 failed
 
 RESULT: FAIL
