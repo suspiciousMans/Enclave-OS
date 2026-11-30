@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs inside the pilot VM, as root: joins the throwaway Samba AD domain that
 # the workflow runs on the host (demo/samba-ad) and checks directory sign-in.
+#   DC_IP                   the domain controller's address
 #   ADMIN_PASS, USER_PASS   from the workflow (test-only passwords)
 fail=0
 step() { echo; echo "== $*"; }
@@ -10,7 +11,7 @@ pam() { # user password action -> the sssctl result line
 }
 
 step "Join the domain"
-grep -q dc1.corp.example.test /etc/hosts || echo '10.0.2.2 dc1.corp.example.test dc1' >> /etc/hosts
+grep -q dc1.corp.example.test /etc/hosts || echo "${DC_IP:-10.0.2.2} dc1.corp.example.test dc1" >> /etc/hosts
 cp /etc/enclave/sso.json /var/tmp/sso.json.before 2>/dev/null || true
 cat > /etc/enclave/sso.json <<'J'
 {"login": {"provider": "ad", "domain": "corp.example.test", "servers": ["dc1.corp.example.test"],
@@ -18,6 +19,12 @@ cat > /etc/enclave/sso.json <<'J'
 J
 printf '%s\n' "$ADMIN_PASS" | enclave-sso join-ad Administrator; rc=$?
 check "joined CORP.EXAMPLE.TEST" '[[ $rc == 0 ]] && net ads testjoin'
+if [[ $rc != 0 ]]; then
+  echo "-- why: can we reach the DC?"
+  for p in 88 389 445; do timeout 3 bash -c "</dev/tcp/dc1.corp.example.test/$p" && echo "tcp $p open" || echo "tcp $p closed"; done
+  net ads info -S dc1.corp.example.test -d 3 2>&1 | grep -iE "cldap|ldap|dc|error|fail" | tail -n 15
+  journalctl -u sssd --no-pager -n 15
+fi
 check "machine keytab written" 'klist -k /etc/krb5.keytab | grep -qi "enclave"'
 for i in $(seq 1 20); do id alice >/dev/null 2>&1 && break; sleep 3; done
 
