@@ -29,7 +29,7 @@ if ! systemctl is-active -q sssd; then
   journalctl -u sssd --no-pager -n 40 | grep -iE "module|load|init fn|dlopen" | head -n 6
   pacman -Qi sssd | grep -E "^(Version|Packager)"; pacman -Q samba smbclient ldb 2>&1
   systemctl show sssd.service -p User -p Group; id sssd 2>&1; getent group sssd
-  for f in $(find /usr/lib /usr/libexec -name '*_child' -path '*sss*' 2>/dev/null); do ls -ln "$f"; getcap "$f"; done
+  for f in /usr/lib/sssd/sssd/{ldap,krb5}_child; do ls -l "$f"; getcap "$f"; done
   ls -ld /etc/krb5.keytab /etc/sssd /etc/sssd/sssd.conf /var/lib/sss /var/lib/sss/* /var/log/sssd 2>&1
   sed -i 's/^\[domain\/corp.example.test\]$/&\ndebug_level = 6/' /etc/sssd/sssd.conf
   systemctl restart sssd 2>/dev/null; sleep 3
