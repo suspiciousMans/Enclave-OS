@@ -28,10 +28,12 @@ if ! systemctl is-active -q sssd; then
   echo "-- why: sssd isn't running"
   journalctl -u sssd --no-pager -n 40 | grep -iE "module|load|init fn|dlopen" | head -n 6
   pacman -Qi sssd | grep -E "^(Version|Packager)"; pacman -Q samba smbclient ldb 2>&1
-  for f in sssm_ad_init sssm_ad_id_init; do echo "$f in libsss_ad.so: $(grep -ac "$f" /usr/lib/sssd/libsss_ad.so)"; done
-  for so in /usr/lib/sssd/libsss_ad.so /usr/lib/sssd/libsss_ad_common.so /usr/lib/sssd/libsss_idmap.so*; do
-    [[ -e $so ]] && { echo "$so:"; ldd "$so" 2>&1 | grep -E "not found|=> /" | grep -vE "libc\.so|libm\.so" | head -n 40 | grep -E "not found" || echo "  all libraries found"; }
-  done
+  systemctl cat sssd.service | grep -E "^(User|Group|ExecStart|CapabilityBoundingSet)"; id sssd 2>&1
+  ls -ld /etc/krb5.keytab /etc/sssd /etc/sssd/sssd.conf /var/lib/sss /var/lib/sss/* /var/log/sssd 2>&1
+  sed -i 's/^\[domain\/corp.example.test\]$/&\ndebug_level = 6/' /etc/sssd/sssd.conf
+  systemctl restart sssd 2>/dev/null; sleep 3
+  grep -hE "\((0x00[1-4]0)\)" /var/log/sssd/sssd_corp.example.test.log 2>/dev/null | head -n 25
+  journalctl -u sssd --no-pager -n 60 | grep -E "\((0x00[1-4]0)\)" | grep -v monitor | head -n 25
 fi
 check "machine keytab written" 'klist -k /etc/krb5.keytab | grep -qi "enclave"'
 for i in $(seq 1 20); do id alice >/dev/null 2>&1 && break; sleep 3; done
