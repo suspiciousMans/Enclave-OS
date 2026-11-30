@@ -29,12 +29,13 @@ if ! systemctl is-active -q sssd; then
   journalctl -u sssd --no-pager -n 40 | grep -iE "module|load|init fn|dlopen" | head -n 6
   pacman -Qi sssd | grep -E "^(Version|Packager)"; pacman -Q samba smbclient ldb 2>&1
   systemctl show sssd.service -p User -p Group; id sssd 2>&1; getent group sssd
-  ls -ln /usr/libexec/sssd/ | head -n 20; getcap /usr/libexec/sssd/* 2>&1 | head; grep -h sssd /usr/lib/sysusers.d/*.conf 2>/dev/null
+  ls -ln /usr/lib/sssd/ | grep -E "child|proxy" ; getcap /usr/lib/sssd/*child* 2>&1 | head
   ls -ld /etc/krb5.keytab /etc/sssd /etc/sssd/sssd.conf /var/lib/sss /var/lib/sss/* /var/log/sssd 2>&1
   sed -i 's/^\[domain\/corp.example.test\]$/&\ndebug_level = 6/' /etc/sssd/sssd.conf
   systemctl restart sssd 2>/dev/null; sleep 3
   grep -hE "\((0x00[1-4]0)\)" /var/log/sssd/sssd_corp.example.test.log 2>/dev/null | head -n 25
-  journalctl -u sssd --no-pager -n 60 | grep -E "\((0x00[1-4]0)\)" | grep -v monitor | head -n 25
+  journalctl -u sssd --no-pager -n 40 | cut -c1-300
+  tail -n 15 /var/log/sssd/ldap_child.log /var/log/sssd/sssd.log 2>/dev/null | cut -c1-300
 fi
 check "machine keytab written" 'klist -k /etc/krb5.keytab | grep -qi "enclave"'
 for i in $(seq 1 20); do id alice >/dev/null 2>&1 && break; sleep 3; done

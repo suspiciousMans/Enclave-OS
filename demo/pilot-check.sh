@@ -18,7 +18,8 @@ if [[ $phase == boot ]]; then
   step "Local model"
   systemctl restart enclave-hwdetect.service; sleep 10
   for i in $(seq 1 120); do curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1 && break; sleep 5; done
-  code=$(ask local/default internal "Say hello in five words."); echo "HTTP $code $(jq -r '.choices[0].message.content' /tmp/b 2>/dev/null)"
+  # The engine may still be loading the model just after its health check answers.
+  for i in 1 2 3 4 5 6; do code=$(ask local/default internal "Say hello in five words."); [[ $code == 200 ]] && break; sleep 10; done; echo "HTTP $code $(jq -r '.choices[0].message.content' /tmp/b 2>/dev/null)"
   check "local model answers" '[[ $code == 200 ]]'
   step "Model sizing"
   cat /run/enclave/hardware.env; cat /run/enclave/llama.env
