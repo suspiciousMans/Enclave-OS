@@ -1,20 +1,20 @@
-/dev/loop2p1    2048     4095     2048   1M BIOS boot
-/dev/loop2p2    4096  4198399  4194304   2G EFI System
-/dev/loop2p3 4198400 62912511 58714112  28G Linux root (x86-64)
+/dev/loop0p1    2048     4095     2048   1M BIOS boot
+/dev/loop0p2    4096  4198399  4194304   2G EFI System
+/dev/loop0p3 4198400 62912511 58714112  28G Linux root (x86-64)
 
 The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
-Creating root filesystem (ext4) on device /dev/loop2p3 (size=30.1 GB)
-> mkfs.ext4 -U 87a223f2-f5b8-44ed-8306-700019226699 -L root -O verity /dev/loop2p3
+Creating root filesystem (ext4) on device /dev/loop0p3 (size=30.1 GB)
+> mkfs.ext4 -U bcfc1df5-4dd5-45e0-a8a3-37998843cab9 -L root -O verity /dev/loop0p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
-> mkfs.fat /dev/loop2p2 -n EFI-SYSTEM
+> mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Trimming root
-.: 19.6 GiB (21016522752 bytes) trimmed
+.: 20.3 GiB (21788332032 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
