@@ -1,8 +1,8 @@
 {
-  "id": "dev-1311c1ed83bc",
+  "id": "dev-2a7ec8428371",
   "client": "pilot",
   "channel": "stable",
-  "audit_entries": 3,
+  "audit_entries": 4,
   "booted": "localhost/enclave-os-pilot:1",
   "hw": {
     "ENCLAVE_ACCEL": "cpu",

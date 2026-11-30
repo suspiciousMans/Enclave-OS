@@ -28,61 +28,68 @@ User=root
 Group=root
 uid=963(sssd) gid=963(sssd) groups=963(sssd)
 sssd:x:963:
--rwxr-xr-x 1 0 0  30584 Nov 10 22:48 libsss_child.so
--rwxr-xr-x 1 0 0 104392 Nov 10 22:48 libsss_proxy.so
--rw-------  1 root root 1956 Nov 30 02:49 /etc/krb5.keytab
-drwxr-x---  4 root sssd 4096 Nov 30 02:49 /etc/sssd
--rw-r-----  1 root sssd  620 Nov 30 02:49 /etc/sssd/sssd.conf
-drwxrwxr-x 10 sssd sssd 4096 Nov 30 02:46 /var/lib/sss
-drwxrwx---  2 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/db
-drwxrwx--x  2 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/deskprofile
-drwxrwx---  2 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/gpo_cache
-drwxrwx---  2 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/keytabs
-drwxrwxr-x  2 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/mc
-drwxrwxr-x  3 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/pipes
-drwxrwxr-x  3 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/pubconf
-drwxrwx---  2 sssd sssd 4096 Nov 30 02:46 /var/lib/sss/secrets
-drwxrwx---  2 root root 4096 Nov 30 02:46 /var/log/sssd
-Nov 30 02:49:19 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
-Nov 30 02:49:19 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
-Nov 30 02:49:19 enclave systemd[1]: Failed to start System Security Services Daemon.
-Nov 30 02:49:19 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 1.
-Nov 30 02:49:19 enclave systemd[1]: Starting System Security Services Daemon...
-Nov 30 02:49:19 enclave sssd[1798]: SSSD is built with support of 'run under non-root user' feature but started under 'root'. Trying to add process to SSSD supplementary group.
-Nov 30 02:49:19 enclave sssd[1798]: Failed to add process to the sssd supplementary group. Either run under 'sssd' or make sure that run-under-root main SSSD process has CAP_SETGID.
-Nov 30 02:49:19 enclave sssd[1798]: Failed to bootstrap SSSD 'monitor' process.
-Nov 30 02:49:19 enclave sssd[1798]: Failed to bootstrap SSSD 'monitor' process: Operation not permitted
-Nov 30 02:49:19 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
-Nov 30 02:49:19 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
-Nov 30 02:49:19 enclave systemd[1]: Failed to start System Security Services Daemon.
-Nov 30 02:49:19 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 2.
-Nov 30 02:49:19 enclave systemd[1]: Starting System Security Services Daemon...
-Nov 30 02:49:20 enclave sssd[1816]: SSSD is built with support of 'run under non-root user' feature but started under 'root'. Trying to add process to SSSD supplementary group.
-Nov 30 02:49:20 enclave sssd[1816]: Failed to add process to the sssd supplementary group. Either run under 'sssd' or make sure that run-under-root main SSSD process has CAP_SETGID.
-Nov 30 02:49:20 enclave sssd[1816]: Failed to bootstrap SSSD 'monitor' process: Operation not permitted
-Nov 30 02:49:20 enclave sssd[1816]: Failed to bootstrap SSSD 'monitor' process.
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
-Nov 30 02:49:20 enclave systemd[1]: Failed to start System Security Services Daemon.
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 3.
-Nov 30 02:49:20 enclave systemd[1]: Starting System Security Services Daemon...
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Deactivated successfully.
-Nov 30 02:49:20 enclave systemd[1]: Stopped System Security Services Daemon.
-Nov 30 02:49:20 enclave systemd[1]: Starting System Security Services Daemon...
-Nov 30 02:49:20 enclave sssd[1850]: SSSD is built with support of 'run under non-root user' feature but started under 'root'. Trying to add process to SSSD supplementary group.
-Nov 30 02:49:20 enclave sssd[1850]: Failed to add process to the sssd supplementary group. Either run under 'sssd' or make sure that run-under-root main SSSD process has CAP_SETGID.
-Nov 30 02:49:20 enclave sssd[1850]: Failed to bootstrap SSSD 'monitor' process.
-Nov 30 02:49:20 enclave sssd[1850]: Failed to bootstrap SSSD 'monitor' process: Operation not permitted
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
-Nov 30 02:49:20 enclave systemd[1]: Failed to start System Security Services Daemon.
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 1.
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Start request repeated too quickly.
-Nov 30 02:49:20 enclave systemd[1]: sssd.service: Failed with result 'start-limit-hit'.
-Nov 30 02:49:20 enclave systemd[1]: Failed to start System Security Services Daemon.
-Nov 30 02:49:21 enclave systemd[1]: sssd.service: Start request repeated too quickly.
-Nov 30 02:49:21 enclave systemd[1]: sssd.service: Failed with result 'start-limit-hit'.
-Nov 30 02:49:21 enclave systemd[1]: Failed to start System Security Services Daemon.
+-rwxr-xr-x 1 0 0 64720 Nov 10 22:48 /usr/lib/sssd/sssd/gpo_child
+-rwxr-x--- 1 0 0 212264 Nov 10 22:48 /usr/lib/sssd/sssd/krb5_child
+/usr/lib/sssd/sssd/krb5_child cap_dac_read_search,cap_setgid,cap_setuid=p
+-rwxr-x--- 1 0 0 126240 Nov 10 22:48 /usr/lib/sssd/sssd/ldap_child
+/usr/lib/sssd/sssd/ldap_child cap_dac_read_search=p
+-rwxr-xr-x 1 0 0 104776 Nov 10 22:48 /usr/lib/sssd/sssd/oidc_child
+-rwxr-xr-x 1 0 0 104688 Nov 10 22:48 /usr/lib/sssd/sssd/p11_child
+-rwxr-xr-x 1 0 0 55448 Nov 10 22:48 /usr/lib/sssd/sssd/passkey_child
+-rwxr-x--- 1 0 0 26856 Nov 10 22:48 /usr/lib/sssd/sssd/proxy_child
+-rw-------  1 root root 1956 Nov 30 03:10 /etc/krb5.keytab
+drwxr-x---  4 root sssd 4096 Nov 30 03:10 /etc/sssd
+-rw-r-----  1 root sssd  620 Nov 30 03:10 /etc/sssd/sssd.conf
+drwxrwxr-x 10 sssd sssd 4096 Nov 30 03:08 /var/lib/sss
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/db
+drwxrwx--x  2 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/deskprofile
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/gpo_cache
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/keytabs
+drwxrwxr-x  2 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/mc
+drwxrwxr-x  3 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/pipes
+drwxrwxr-x  3 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/pubconf
+drwxrwx---  2 sssd sssd 4096 Nov 30 03:08 /var/lib/sss/secrets
+drwxrwx---  2 root root 4096 Nov 30 03:08 /var/log/sssd
+Nov 30 03:10:34 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
+Nov 30 03:10:34 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 03:10:34 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:10:34 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 1.
+Nov 30 03:10:34 enclave systemd[1]: Starting System Security Services Daemon...
+Nov 30 03:10:34 enclave sssd[1804]: SSSD is built with support of 'run under non-root user' feature but started under 'root'. Trying to add process to SSSD supplementary group.
+Nov 30 03:10:34 enclave sssd[1804]: Failed to add process to the sssd supplementary group. Either run under 'sssd' or make sure that run-under-root main SSSD process has CAP_SETGID.
+Nov 30 03:10:34 enclave sssd[1804]: Failed to bootstrap SSSD 'monitor' process.
+Nov 30 03:10:34 enclave sssd[1804]: Failed to bootstrap SSSD 'monitor' process: Operation not permitted
+Nov 30 03:10:34 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
+Nov 30 03:10:34 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 03:10:34 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 2.
+Nov 30 03:10:35 enclave systemd[1]: Starting System Security Services Daemon...
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Deactivated successfully.
+Nov 30 03:10:35 enclave systemd[1]: Stopped System Security Services Daemon.
+Nov 30 03:10:35 enclave systemd[1]: Starting System Security Services Daemon...
+Nov 30 03:10:35 enclave sssd[1842]: SSSD is built with support of 'run under non-root user' feature but started under 'root'. Trying to add process to SSSD supplementary group.
+Nov 30 03:10:35 enclave sssd[1842]: Failed to add process to the sssd supplementary group. Either run under 'sssd' or make sure that run-under-root main SSSD process has CAP_SETGID.
+Nov 30 03:10:35 enclave sssd[1842]: Failed to bootstrap SSSD 'monitor' process.
+Nov 30 03:10:35 enclave sssd[1842]: Failed to bootstrap SSSD 'monitor' process: Operation not permitted
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 03:10:35 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 1.
+Nov 30 03:10:35 enclave systemd[1]: Starting System Security Services Daemon...
+Nov 30 03:10:35 enclave sssd[1894]: SSSD is built with support of 'run under non-root user' feature but started under 'root'. Trying to add process to SSSD supplementary group.
+Nov 30 03:10:35 enclave sssd[1894]: Failed to add process to the sssd supplementary group. Either run under 'sssd' or make sure that run-under-root main SSSD process has CAP_SETGID.
+Nov 30 03:10:35 enclave sssd[1894]: Failed to bootstrap SSSD 'monitor' process.
+Nov 30 03:10:35 enclave sssd[1894]: Failed to bootstrap SSSD 'monitor' process: Operation not permitted
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Main process exited, code=exited, status=5/NOTINSTALLED
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Failed with result 'exit-code'.
+Nov 30 03:10:35 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Scheduled restart job, restart counter is at 2.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Start request repeated too quickly.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Failed with result 'start-limit-hit'.
+Nov 30 03:10:35 enclave systemd[1]: Failed to start System Security Services Daemon.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Start request repeated too quickly.
+Nov 30 03:10:35 enclave systemd[1]: sssd.service: Failed with result 'start-limit-hit'.
+Nov 30 03:10:35 enclave systemd[1]: Failed to start System Security Services Daemon.
 PASS  machine keytab written
 
 == Directory users and groups
