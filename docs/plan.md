@@ -157,7 +157,8 @@ Hardware we test every release: one NVIDIA box, one AMD (Strix Halo) box, one In
 ### Where the code stands
 
 Implemented and running today — [docs/console.md](console.md) shows it, and
-`demo/console-demo.sh up` runs it:
+`demo/console-demo.sh up` runs it (it needs llama.cpp built and a small GGUF
+model; `up` says so and stops without them):
 
 - base image with bootc, health-check rollback and date-pinned snapshots;
 - `enclave-hwdetect` sizing the model from the real PCI bus and `/proc`;

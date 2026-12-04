@@ -199,7 +199,9 @@ start() {
   local model ctx
   # shellcheck disable=SC1090
   source <(grep -E '^LLAMA_ARG_(MODEL|CTX_SIZE)' "$ROOT/run/enclave/llama.env")
-  model=${LLAMA_ARG_MODEL:-/models/default.gguf}
+  # Name the model the engine is actually launched with, not the one llama.env
+  # proposes, so the console readout cannot describe a different model.
+  model=$MODEL
   ctx=${LLAMA_ARG_CTX_SIZE:-2048}
   # The demo is not a mock: without llama.cpp or a model there is no engine, so
   # say that and stop instead of printing one that never answers.
@@ -427,6 +429,11 @@ reload_demo() {
 }
 
 seed() {
+  # `seed` makes real requests, so without the gateway there is nothing to ask.
+  if ! curl -fsS "http://127.0.0.1:$PORT_GATEWAY/healthz" >/dev/null 2>&1; then
+    say "gateway is not up: run demo/console-demo.sh up first" >&2
+    exit 1
+  fi
   say "making real requests so the log has history"
   ask intake internal local/default "Summarise this morning's intake queue."
   ask analyst local-only local/default "Which patients are overdue for a recall?"

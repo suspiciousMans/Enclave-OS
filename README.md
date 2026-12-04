@@ -90,8 +90,9 @@ come from the local engine.
 
 ## Status
 
-The code is here and every service runs (the console demo runs them in a tree
-under `/tmp`); it is not bootable on real hardware yet. Shipped: the base image
+The code is here and every service builds and runs (the console demo runs them
+in a tree under `/tmp` and needs llama.cpp for the engine); it is not bootable
+on real hardware yet. Shipped: the base image
 and unit files, the gateway with attested egress and an audit chain, the console,
 the Harness bundle install, the policy packs, backups and fleet enrolment.
 Not built yet: the installer ISO on real hardware, Secure Boot keys, AppArmor
