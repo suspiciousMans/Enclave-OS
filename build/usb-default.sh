@@ -9,8 +9,11 @@ img=${1:?usb.img}; want=${2:?live|install}
 dev=$(sudo losetup -fP --show "$img")
 trap 'sudo umount "$mnt" 2>/dev/null || true; sudo losetup -d "$dev"; rmdir "$mnt" 2>/dev/null || true' EXIT
 mnt=$(mktemp -d)
-part=$(lsblk -lnpo NAME,PARTLABEL "$dev" | awk '$2=="ENCLAVE-PAYLOAD"{print $1}')
-[[ -n $part ]] || { echo "no ENCLAVE-PAYLOAD partition in $img" >&2; exit 1; }
+sudo partprobe "$dev" 2>/dev/null || true; sudo udevadm settle 2>/dev/null || true
+# The payload is the last partition; confirm by its filesystem label (read from
+# the device itself, so it doesn't depend on udev having made the by-label links).
+part=$(lsblk -lnpo NAME "$dev" | tail -1)
+[[ $(sudo blkid -s LABEL -o value "$part") == ENCLAVE-PAYLOAD ]] || { echo "no ENCLAVE-PAYLOAD partition in $img" >&2; exit 1; }
 sudo mount "$part" "$mnt"
 jq --arg d "$want" '.default=$d' "$mnt/install.json" | sudo tee "$mnt/install.json.new" >/dev/null
 sudo mv "$mnt/install.json.new" "$mnt/install.json"
