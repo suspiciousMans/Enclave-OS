@@ -25,7 +25,17 @@ jobs:
             set -- $line; n=$#; i=1
             for a in "$@"; do [ $i -lt $n ] && { test -e "${a%/}" || { echo "missing COPY source: $a"; exit 1; }; }; i=$((i+1)); done
           done
-      - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check base/rootfs/usr/libexec/enclave/lockdown base/rootfs/usr/bin/enclave-models base/rootfs/usr/bin/enclave-set-key
+      - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check base/rootfs/usr/libexec/enclave/lockdown base/rootfs/usr/libexec/enclave/installer base/rootfs/usr/bin/enclave-models base/rootfs/usr/bin/enclave-set-key
+      # The installer stick's boot menu: what each answer (or none) decides.
+      - run: |
+          i=base/rootfs/usr/libexec/enclave/installer
+          test "$(bash $i --pick t install)" = live
+          test "$(bash $i --pick Try install)" = live
+          test "$(bash $i --pick i live)" = install
+          test "$(bash $i --pick INSTALL live)" = install
+          test "$(bash $i --pick '' live)" = live
+          test "$(bash $i --pick '' install)" = install
+          test "$(bash $i --pick nonsense live)" = live
       # Parse the firewall as root in check mode, which never applies a rule:
       # the ruleset that keeps :8088 off the network must not be the one
       # thing CI never reads. `unshare -rn` needed unprivileged user

@@ -8,8 +8,26 @@
 # the Secure Boot state, PCR 7); "auto" (default) does that when the machine
 # has a TPM 2.0 and says so loudly when it doesn't; "none" never encrypts.
 #   authorized_keys    optional root SSH keys
+# Boot menu: unless install.json says "menu_timeout": 0 (zero-touch), the stick
+# asks on the console whether to Install or Try. "Try" runs the OS from the stick
+# and never touches another disk: this script exits before it looks at any. If
+# nobody answers within menu_timeout seconds (default 30) the install.json
+# "default" applies: "live" (the safe default usb.sh writes) or "install".
+# The kernel argument enclave.live (a signed boot entry, or a firmware boot
+# editor on an unsealed image) forces Try with no menu.
 set -euo pipefail
 say() { echo "enclave-installer: $*" | tee /dev/console; }
+
+# The menu's decision, with no side effects: pick ANSWER DEFAULT prints live or install.
+pick() {
+  case "${1,,}" in
+    i|install) echo install ;;
+    t|try|l|live) echo live ;;
+    *) case "${2:-live}" in install) echo install ;; *) echo live ;; esac ;;
+  esac
+}
+if [[ ${1:-} == --pick ]]; then pick "${2:-}" "${3:-}"; exit 0; fi
+
 payload=/run/enclave-payload
 mkdir -p "$payload"
 mountpoint -q "$payload" || mount -o ro /dev/disk/by-partlabel/ENCLAVE-PAYLOAD "$payload"
@@ -18,6 +36,24 @@ target=$(jq -r '.target // "auto"' "$cfg")
 imgref=$(jq -r '.target_imgref // empty' "$cfg")
 after=$(jq -r '.after // "poweroff"' "$cfg")
 encrypt=$(jq -r '.encrypt // "auto"' "$cfg")
+default=$(jq -r '.default // "install"' "$cfg")
+menu_timeout=$(jq -r '.menu_timeout // 30' "$cfg")
+
+if grep -qw enclave.live /proc/cmdline; then
+  choice=live
+elif [[ ${menu_timeout} == 0 ]]; then
+  choice=$(pick "" "$default")
+else
+  answer=$(systemd-ask-password --timeout="$menu_timeout" --echo=yes --emoji=no \
+    "Enclave OS: type T then Enter to TRY it from this stick (no disk in this PC is touched), or I to INSTALL it (erases the largest internal disk). Nothing typed in ${menu_timeout}s = ${default}:" 2>/dev/null || true)
+  choice=$(pick "$answer" "$default")
+fi
+if [[ $choice == live ]]; then
+  say "live mode: running Enclave OS from this stick; no other disk in this machine is read or written. Changes are kept on the stick."
+  mkdir -p /run/issue.d
+  printf '\n  ENCLAVE OS LIVE: running from the USB stick. This computer'"'"'s internal disks are untouched.\n  To install instead, restart and choose Install.\n\n' > /run/issue.d/40-enclave-live.issue
+  exit 0
+fi
 
 # The disk we booted from (never a target).
 bootdisk=/dev/$(lsblk -no PKNAME "$(readlink -f /dev/disk/by-partlabel/ENCLAVE-PAYLOAD)")
