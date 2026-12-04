@@ -1,9 +1,12 @@
 # Optional desktop layer: KDE Plasma (CachyOS's flagship desktop).
 ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
 FROM ${BASE_IMAGE}
-RUN pacman -S --noconfirm --needed plasma-meta sddm konsole dolphin flatpak && pacman -Scc --noconfirm \
+RUN pacman -S --noconfirm --needed plasma-meta sddm konsole dolphin flatpak cage chromium && pacman -Scc --noconfirm \
  && systemctl set-default graphical.target && systemctl enable sddm.service
 COPY desktops/kde/rootfs/ /
+# First boot: show the setup wizard on this screen before any login.
+COPY desktops/kiosk/rootfs/ /
+RUN systemd-sysusers && systemctl enable enclave-setup-kiosk.service
 # The look-and-feel package in rootfs sets the wallpaper and a dark scheme for
 # new sessions; ksycoca has to be rebuilt so Plasma sees it before first login.
 RUN kbuildsycoca6 --noincremental >/dev/null 2>&1 || kbuildsycoca5 --noincremental >/dev/null 2>&1 || true

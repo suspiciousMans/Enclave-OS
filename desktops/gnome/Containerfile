@@ -1,9 +1,12 @@
 # Optional desktop layer: GNOME. Headless boxes skip this and use Cockpit.
 ARG BASE_IMAGE=ghcr.io/suspiciousmans/enclave-os:latest
 FROM ${BASE_IMAGE}
-RUN pacman -S --noconfirm --needed gnome gdm flatpak && pacman -Scc --noconfirm \
+RUN pacman -S --noconfirm --needed gnome gdm flatpak cage chromium && pacman -Scc --noconfirm \
  && systemctl set-default graphical.target && systemctl enable gdm.service
 COPY desktops/gnome/rootfs/ /
+# First boot: show the setup wizard on this screen before any login.
+COPY desktops/kiosk/rootfs/ /
+RUN systemd-sysusers && systemctl enable enclave-setup-kiosk.service
 # Build the dconf database from /etc/dconf/db/local.d so the branding applies
 # to every user, not just the one who ran dconf. 
 RUN dconf update
