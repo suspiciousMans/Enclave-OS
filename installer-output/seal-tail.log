@@ -19,42 +19,42 @@ warning: could not isolate the network for "/usr/bin/ldconfig" (Operation not pe
 could not isolate the network (Operation not permitted)
 refusing to run "/usr/share/libalpm/scripts/systemd-hook" with network access; set DisableSandboxNetwork in pacman.conf to override
 error: command failed to execute correctly
---> 757a635a5413
+--> 382c3d0fa1db
 [1/5] STEP 3/3: RUN --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     mkdir -p /out/sdboot  && sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert       --output /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
 Signing Unsigned original image
---> 8487896f909d
+--> 12509ac1b37b
 [2/5] STEP 1/8: FROM localhost/enclave-os:demo AS rootfs
 [2/5] STEP 2/8: COPY --from=tools /out/sdboot/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/
---> 7e11c2dd3870
+--> 09f70d538d8a
 [2/5] STEP 3/8: COPY --from=keys PK.auth /usr/lib/bootc/install/secureboot-keys/auto/PK.auth
---> 80f6e49fcb08
+--> c696200d2d6b
 [2/5] STEP 4/8: COPY --from=keys KEK.auth /usr/lib/bootc/install/secureboot-keys/auto/KEK.auth
---> 9c6ae2b1ce44
+--> ab1e75ffa9bb
 [2/5] STEP 5/8: COPY --from=keys db.auth /usr/lib/bootc/install/secureboot-keys/auto/db.auth
---> 31932d43f681
+--> 9ca9ef50f9a2
 [2/5] STEP 6/8: COPY --from=keys db.crt /usr/share/enclave/secureboot/db.crt
---> d773328e66f2
+--> 05b261328745
 [2/5] STEP 7/8: COPY build/seal/loader.conf /usr/lib/bootc/install/systemd-boot/loader.conf
---> 9db2fa72336f
+--> e51aeae19e4f
 [2/5] STEP 8/8: COPY build/seal/kargs-sealed.toml /usr/lib/bootc/kargs.d/05-sealed.toml
---> 2a6c8d0c8294
-[3/5] STEP 1/2: FROM 2a6c8d0c82941a6ea427536e79c7b22f019d286efd2d154e338ffa820c7bbac8 AS split
+--> 7087057c51cd
+[3/5] STEP 1/2: FROM 7087057c51cd4ea24606c3e8fdc35413f12daf31c2e6d26ddbb682d241ca2575 AS split
 [3/5] STEP 2/2: RUN mkdir /kernel && bootc container split-kernel-and-rootfs --rootfs / --output /kernel
---> d9fac3fd7732
-[4/5] STEP 1/2: FROM 8487896f909d90c45a31a8ca68c027b36a08806fdd368330894a9b9f06cf8184 AS uki
+--> d1853b593419
+[4/5] STEP 1/2: FROM 12509ac1b37b147078379bd608714c1e54586e3b25b5d102e9711d0f36db3e32 AS uki
 [4/5] STEP 2/2: RUN --mount=type=cache,id=enclave-seal-tmp,sharing=locked,target=/var/tmp --mount=type=bind,from=split,target=/target     --mount=type=bind,from=split,source=/kernel,target=/kernel     --mount=type=secret,id=sb_key --mount=type=secret,id=sb_cert     kver=$(ls /kernel) && mkdir -p /out/uki  && bootc container ukify --rootfs /target --kernel-dir "/kernel/$kver" --       --output "/out/uki/$kver.efi" --signtool sbsign       --secureboot-private-key /run/secrets/sb_key --secureboot-certificate /run/secrets/sb_cert  && sbverify --cert /run/secrets/sb_cert "/out/uki/$kver.efi"
 + sbverify --list /kernel/7.3.7-2-cachyos/vmlinuz
 No signature table present
-+ sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert /tmp/uki6zna5vau --output /out/uki/7.3.7-2-cachyos.efi
++ sbsign --key /run/secrets/sb_key --cert /run/secrets/sb_cert /tmp/uki6fqezhuv --output /out/uki/7.3.7-2-cachyos.efi
 Signing Unsigned original image
 Wrote signed /out/uki/7.3.7-2-cachyos.efi
 Signature verification OK
---> 3e5a552621ae
-[5/5] STEP 1/3: FROM d9fac3fd77328f653d4552d7f70387220484428bb32c0daffe09787ef6ae94fa
+--> e600014dfa15
+[5/5] STEP 1/3: FROM d1853b59341914e9fcf8c30c81d172a4f0a414b4de23e307a6e2a649a789829e
 [5/5] STEP 2/3: COPY --from=uki /out/uki/ /boot/EFI/Linux/
---> 8172b7908f16
+--> 2eabff043ab3
 [5/5] STEP 3/3: LABEL org.opencontainers.image.title="Enclave OS (sealed)"
 [5/5] COMMIT localhost/enclave-os:demo-sealed
---> 1082c6d9109d
+--> d0f3e5e90b98
 Successfully tagged localhost/enclave-os:demo-sealed
-1082c6d9109d01d93024e95ad46f446296c05dca363126244e194c9b880ee6b6
+d0f3e5e90b98978c5d630ed7fc589abb06c35ca76e8b6727a8cb9f627555f2d9
