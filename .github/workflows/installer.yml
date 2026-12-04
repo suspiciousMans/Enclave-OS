@@ -99,6 +99,8 @@ jobs:
             -chardev socket,id=chrtpm,path=/tmp/enclave-tpm-live/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
             -netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
             -display none -serial file:"$OUT/live-serial.log" -daemonize -pidfile work/live.pid
+          # QEMU runs as root and may create the log unreadable for us.
+          sleep 3; sudo chmod a+r "$OUT/live-serial.log"; ls -l "$OUT/live-serial.log"
           # Wait for the stick to come up live (the menu waits 30 s, then Try applies).
           for i in $(seq 1 120); do grep -aq 'enclave-installer: live mode' "$OUT/live-serial.log" && break; sleep 5; done
           sleep 60
