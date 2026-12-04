@@ -1,0 +1,13 @@
+   ┌───────────────┐
+   │  ▁▔▔▔▔▔▔▔▁    │   E N C L A V E
+   │  ▕  ◉    ▏    │   operating system
+   │  ▕   ▏   ▏    │
+   │  ▔▔▔▔▔▔▔▔▔    │   \n \s \r  on \m
+   └───────────────┘
+
+   Local models first. Provider calls only where policy allows.
+   Every action is written to the machine's audit log.
+
+   Console:  enclave-ui -print-token   then  http://127.0.0.1:8099
+   Help:     enclave-policy check · enclave-models status · bootc status
+

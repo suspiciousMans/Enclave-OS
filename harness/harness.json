@@ -1,0 +1,7 @@
+{
+  "os_contract": 2,
+  "version": "0.1.0",
+  "publisher": "enclave-reference",
+  "entry": "bin/enclave",
+  "agents": ["harness-intake", "harness-reports"]
+}

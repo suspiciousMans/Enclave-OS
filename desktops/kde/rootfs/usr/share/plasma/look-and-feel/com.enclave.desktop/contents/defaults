@@ -1,0 +1,6 @@
+[kdeglobals][General]
+ColorScheme=BreezeDark
+
+[Wallpaper][org.kde.image][General]
+Image=file:///usr/share/enclave/brand/wallpaper.png
+FillMode=2

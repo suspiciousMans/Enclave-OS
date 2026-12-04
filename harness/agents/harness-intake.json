@@ -1,0 +1,12 @@
+{
+  "name": "harness-intake",
+  "image": "ghcr.io/enclave/harness-intake@sha256:2f9b1c8d7e6a5f40312b8c7d6e5f4a39281706f5e4d3c2b1a09f8e7d6c5b4a39",
+  "command": ["enclave", "run", "intake"],
+  "model": "local/default",
+  "data_class": "internal",
+  "isolation": "gvisor",
+  "tools": ["filesystem"],
+  "triggers": [{ "type": "schedule", "schedule": "Mon..Fri 08:00" }],
+  "approval_required": ["email.send"],
+  "limits": { "cpu": "2", "memory": "4G", "timeout": "20m" }
+}

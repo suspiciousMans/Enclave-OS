@@ -4,4 +4,7 @@ FROM ${BASE_IMAGE}
 RUN pacman -S --noconfirm --needed plasma-meta sddm konsole dolphin flatpak && pacman -Scc --noconfirm \
  && systemctl set-default graphical.target && systemctl enable sddm.service
 COPY desktops/kde/rootfs/ /
+# The look-and-feel package in rootfs sets the wallpaper and a dark scheme for
+# new sessions; ksycoca has to be rebuilt so Plasma sees it before first login.
+RUN kbuildsycoca6 --noincremental >/dev/null 2>&1 || kbuildsycoca5 --noincremental >/dev/null 2>&1 || true
 RUN bootc container lint

@@ -1,0 +1,35 @@
+[Unit]
+Description=Enclave console (the machine's own admin page)
+Documentation=https://github.com/suspiciousMans/enclave-os/blob/main/docs/console.md
+After=network.target enclave-gateway.service
+Wants=enclave-gateway.service
+ConditionPathExists=!/var/lib/enclave/lock
+
+[Service]
+ExecStart=/usr/bin/enclave-ui -config /etc/enclave/ui.json
+StateDirectory=enclave/ui
+Restart=on-failure
+RestartSec=5
+# It reads the audit logs and the policy pack, and writes only its own state.
+# The gateway runs as a DynamicUser and owns its audit log 0600; this single
+# capability lets the console read that log without gaining write access.
+User=root
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+ReadOnlyPaths=/etc/enclave /usr/share/enclave /var/lib/enclave-gateway /var/lib/enclave-fleetd
+
+[Install]
+WantedBy=multi-user.target

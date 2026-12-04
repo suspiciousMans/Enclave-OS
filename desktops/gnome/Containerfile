@@ -4,4 +4,7 @@ FROM ${BASE_IMAGE}
 RUN pacman -S --noconfirm --needed gnome gdm flatpak && pacman -Scc --noconfirm \
  && systemctl set-default graphical.target && systemctl enable gdm.service
 COPY desktops/gnome/rootfs/ /
+# Build the dconf database from /etc/dconf/db/local.d so the branding applies
+# to every user, not just the one who ran dconf. 
+RUN dconf update
 RUN bootc container lint
