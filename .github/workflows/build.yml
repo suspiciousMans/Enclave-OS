@@ -25,6 +25,24 @@ jobs:
       # namespaces, which Ubuntu 24.04 restricts on GitHub's runners.
       - run: sudo apt-get install -y --no-install-recommends nftables >/dev/null && sudo nft -c -f base/rootfs/etc/nftables.conf
 
+  # The desktop layers add the first-boot kiosk (cage + chromium). Their image
+  # build isn't run on pull requests, so check here, in an Arch container, that
+  # the packages exist, the kiosk files install and the unit enables cleanly.
+  kiosk:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm --needed git cage chromium curl systemd >/dev/null
+      - uses: actions/checkout@v4
+      - run: |
+          cp -r desktops/kiosk/rootfs/usr /
+          systemd-sysusers
+          id enclave-kiosk
+          systemctl enable enclave-setup-kiosk.service
+          test -x /usr/bin/cage && test -x /usr/bin/chromium
+          # Missing sibling units (enclave-setup, display-manager) are fine here.
+          systemd-analyze verify /usr/lib/systemd/system/enclave-setup-kiosk.service 2>&1 | grep -v "enclave-setup.service\|display-manager" | tee /dev/stderr | (! grep -i "error\|invalid\|unknown")
+
   image:
     needs: test
     if: github.event_name == 'workflow_dispatch'
