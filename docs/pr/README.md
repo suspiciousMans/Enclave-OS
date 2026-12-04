@@ -1,9 +1,9 @@
 # Merge records
 
 The pull-request bodies for the two branches behind the agent-network,
-console and Harness work. Neither could be opened as a GitHub pull request
-from this workspace (no API credentials), so both were merged into `main`
-directly, and their records live here.
+console and Harness work. Neither was opened as a GitHub pull request from
+this workspace (at merge time it had no API credentials), so both were
+merged into `main` directly, and their records live here.
 
 1. [security-egress-hardening.md](security-egress-hardening.md) — attested
    cloud egress, the data class from the agent manifest, verified Harness
@@ -16,8 +16,10 @@ directly, and their records live here.
 
 The hardening branch landed first; the console builds on it.
 
-Branch state: `main` carries both records. The two merged branches are
-deleted locally and still wait for deletion on the remote; the remote also
-carries two old `claude/*` branches (the default is
-`claude/project-thread-2qo7qv`), and there is no `demo-assets` or `verify/*`
+Branch state: `main` carries both records and is the default branch. The
+two merged branches are deleted locally and on the remote too (from the
+owner's desktop, with the authenticated `gh`; tips `a7f96d0` and `b82da78`,
+both fully merged); the remote keeps two old `claude/*` branches
+(`claude/project-thread-2qo7qv`, `claude/project-thread-8xbwqg`, both fully
+merged and left untouched), and there is no `demo-assets` or `verify/*`
 branch.

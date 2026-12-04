@@ -2,9 +2,10 @@
 
 **Branch:** `security/egress-hardening` → `main`
 
-> **Merged directly (`a8f53b6`).** This workspace has no GitHub API
-> credentials, so the branch was merged into `main` without a pull-request
-> review rather than waiting. The merge needed one thing this body did not list:
+> **Merged directly (`a8f53b6`).** No pull request was opened: at merge
+> time this workspace had no GitHub API credentials, so the branch went into
+> `main` without a review rather than waiting. The merge needed one thing this
+> body did not list:
 > both client images' gateway configs route to `api.anthropic.com` and
 > `api.openai.com`, so they now have an `egress.allow` for those hosts (the
 > follow-up commit `2bf395b`, which also fixes the pilot check's manifest-based
@@ -79,9 +80,9 @@ console's Harness page reports. Its README and `docs/plan.md` say so.
 The two branches had no conflicting files (the merge form of the day,
 `git merge-tree --write-tree --merge-base=main`, exited 0 with no
 `CONFLICT`), so the console could follow immediately. Both branches are
-merged and deleted locally; their remote copies still wait for deletion at
-`https://github.com/suspiciousMans/Enclave-OS/branches` (this workspace has
-no credentials to delete them), so until then they are read by SHA
+merged, and deleted from the remote too (from the owner's desktop with the
+authenticated `gh`; the tips were `b82da78` here and `a7f96d0` for the
+console, both reachable from `main`). Their commits are still read by SHA
 (`b82da78` here, `a7f96d0` for the console).
 
 ## Commits

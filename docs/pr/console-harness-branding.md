@@ -2,8 +2,9 @@
 
 **Branch:** `console/harness-branding` → `main`
 
-> **Merged (`274263f`).** This workspace has no GitHub API credentials, so
-> the branch merged into `main` without a pull-request review. `75285d3` then
+> **Merged (`274263f`).** No pull request was opened: at merge time this
+> workspace had no GitHub API credentials, so the branch merged into `main`
+> without a review. `75285d3` then
 > removed the screenshot scripts it still carried, `f302aa8` removed the
 > `demo-output/` screenshots its CI had committed, and `c37e13b`/`a9e1b94`
 > made the demo fail honestly when llama.cpp or its gateway is missing.
