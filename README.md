@@ -99,7 +99,8 @@ and unit files, the gateway with attested egress and an audit chain, the console
 the Harness bundle install, the policy packs, backups and fleet enrolment.
 Not built yet: the installer ISO on real hardware, Secure Boot keys, AppArmor
 profiles, a live desktop session, vLLM and MCP tools. Nothing above claims
-those.
+those. The merge records for the two branches behind it are in
+[docs/pr/](docs/pr/).
 
 Proven on a running stack (`demo/console-demo.sh up`): local inference, the
 data-class clamp, an attested cloud provider reached end to end through the
