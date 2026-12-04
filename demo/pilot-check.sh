@@ -10,6 +10,17 @@ ask() { # model class prompt
     -H "X-Enclave-Agent: pilot-check" -H "X-Enclave-Data-Class: $2" \
     -d "{\"model\":\"$1\",\"max_tokens\":40,\"messages\":[{\"role\":\"user\",\"content\":\"$3\"}]}"
 }
+# The pilot image ships no provider-capable agent, and the manifest on the box
+# is the authority for an identity and its data class. A check that wants the
+# cloud path (or the Harness CLI's identity) stages a manifest and removes it
+# again; a real client gets these from its Harness bundle.
+demo_agent() { # name class
+  cat > "/etc/enclave/agents/$1.json" <<JSON
+{"name":"$1","image":"ghcr.io/suspiciousmans/enclave-agent-base:latest","data_class":"$2"}
+JSON
+}
+trap 'rm -f /etc/enclave/agents/pilot-check.json /etc/enclave/agents/enclave-harness.json' EXIT
+
 if [[ $phase == boot ]]; then
   step "Client image"
   jq -c '{client, display_name, fleet}' /usr/share/enclave/client.json
@@ -45,10 +56,12 @@ if [[ $phase == boot ]]; then
   check "internal request to a cloud model is kept local" 'grep -qi "x-enclave-rerouted: true" /tmp/h && grep -qi "x-enclave-backend: local" /tmp/h'
   if [[ -x /tmp/enclave ]]; then
     step "Enclave Harness CLI -> OS gateway"
+    demo_agent enclave-harness public
     NO_PROXY=127.0.0.1,gateway.enclave ENCLAVE_BIN=/tmp/enclave bash /tmp/enclave-os-e2e.sh; rc=$?
     check "Harness end to end script" '[[ $rc == 0 ]]'
     check "gateway audit shows the Harness" 'grep -q "\"actor\":\"agent:enclave-harness\"" /var/lib/enclave-gateway/audit.jsonl'
   else echo; echo "SKIP  Harness (no binary provided)"; fi
+  demo_agent pilot-check public
   for p in anthropic openai; do
     [[ -s /tmp/key.$p ]] || { echo "SKIP  $p (no key provided)"; continue; }
     step "Cloud model: $p"

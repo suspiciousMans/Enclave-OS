@@ -298,6 +298,54 @@ func TestAttestRequiresHTTPS(t *testing.T) {
 	}
 }
 
+// TestClientGatewayConfigsAttestTheirProviders is the regression for the
+// fail-closed egress default: a client image that routes to a provider must
+// name that provider in egress.allow, or its cloud path is refused and the
+// client cannot use the keys it was given.
+func TestClientGatewayConfigsAttestTheirProviders(t *testing.T) {
+	paths, err := filepath.Glob("../../clients/*/rootfs/etc/enclave/gateway.json")
+	if err != nil || len(paths) == 0 {
+		t.Fatalf("no client gateway configs found: %v", err)
+	}
+	for _, p := range paths {
+		c, err := LoadConfig(p)
+		if err != nil {
+			t.Fatalf("%s: %v", p, err)
+		}
+		for name, b := range c.Backends {
+			if b.Local {
+				continue
+			}
+			u, err := url.Parse(b.BaseURL)
+			if err != nil {
+				t.Fatalf("%s: backend %s: %v", p, name, err)
+			}
+			if err := c.Attest(u); err != nil {
+				t.Errorf("%s: backend %s is routed but never attested: %v", p, name, err)
+			}
+		}
+		// The request path itself: a public request for a cloud model picks a
+		// provider backend and passes attestation, and a local-only one does not.
+		if d := c.Decide("claude-haiku-5-5", ClassLocalOnly); d.Denied == "" && !d.Backend.Local {
+			t.Errorf("%s: a local-only request was routed to %s", p, d.BackendName)
+		}
+		d := c.Decide("claude-haiku-5-5", ClassPublic)
+		if d.Denied != "" {
+			t.Errorf("%s: a public request was denied: %s", p, d.Denied)
+		}
+		if d.Backend.Local {
+			t.Fatalf("%s: a public request should pick the provider, not local", p)
+		}
+		u, err := url.Parse(d.Backend.BaseURL)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := c.Attest(u); err != nil {
+			t.Errorf("%s: the provider it routes to is not attested: %v", p, err)
+		}
+	}
+}
+
 func mustURL(t *testing.T, s string) *url.URL {
 	t.Helper()
 	u, err := url.Parse(s)

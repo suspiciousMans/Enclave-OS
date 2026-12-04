@@ -21,7 +21,8 @@ instead of using it, because a warning is not a control.
   `:8081` and `:8088` everywhere else. On the bridge only DNS (`:53`) and the
   gateway are reachable: everything else an agent could reach on the host (the
   fleet control plane on `:8443`, the setup wizard, the console's `:8099`) is
-  dropped. The console's `:8099` is safe because it binds loopback only.
+  dropped. The console's `:8099` (added by the console branch) is safe
+  because it binds loopback only.
   The boot health check fails when `nftables.service` is not active or the
   drop rule is missing, so a ruleset that did not load rolls back instead of
   leaving the port open.

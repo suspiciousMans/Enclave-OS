@@ -13,5 +13,6 @@
     { "model": "local/*", "backend": "local" },
     { "model": "claude-*", "backend": "anthropic" },
     { "model": "gpt-*", "backend": "openai" }
-  ]
+  ],
+  "egress": { "allow": ["api.anthropic.com", "api.openai.com"] }
 }
