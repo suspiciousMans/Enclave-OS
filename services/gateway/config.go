@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"path"
 	"slices"
@@ -39,7 +40,30 @@ type Config struct {
 	FallbackModel    string             `json:"fallback_model,omitempty"` // local model used when cloud is refused
 	Backends         map[string]Backend `json:"backends"`
 	Routes           []Route            `json:"routes"`
-	Auth             *Auth              `json:"auth,omitempty"`
+	// Egress is the list of cloud targets this box has been told to trust. A
+	// backend whose host is not on it is refused before a connection is made:
+	// an empty list means no cloud egress at all.
+	Egress *Egress `json:"egress,omitempty"`
+	Auth   *Auth   `json:"auth,omitempty"`
+	// AgentsDir holds the agent manifests that define identity and data class
+	// (the -agents flag). Not read from the config file.
+	AgentsDir string `json:"-"`
+	// HarnessDir and HarnessPub locate the signed Harness bundle and pinned key
+	// that the bundle-declared agent manifests must verify against (the
+	// -harness / -harness-pub flags). Not read from the config file.
+	HarnessDir string `json:"-"`
+	HarnessPub string `json:"-"`
+	// PolicyState is where the last verified agent-class map is persisted, so a
+	// restart can keep enforcing last-known-good if the bundle is gone. Not read
+	// from the config file.
+	PolicyState string `json:"-"`
+}
+
+// Egress is the attested egress list. Entries are host or host:port, matched
+// case-insensitively against a backend's base_url. Nothing is implicit: not
+// loopback, not a name that merely looks internal, and not a redirect.
+type Egress struct {
+	Allow []string `json:"allow"`
 }
 
 // Auth puts single sign-on in front of the gateway: people (e.g. the Harness
@@ -81,7 +105,37 @@ func LoadConfig(p string) (*Config, error) {
 			return nil, fmt.Errorf("route %d: unknown backend %q", i, r.Backend)
 		}
 	}
+	if c.Egress != nil {
+		// Normalise once, here, so the request path is a pair of lookups. A
+		// blank entry is a typo that would silently attest nothing.
+		allow := make([]string, 0, len(c.Egress.Allow))
+		for _, a := range c.Egress.Allow {
+			a = strings.ToLower(strings.TrimSpace(a))
+			if a == "" || strings.Contains(a, "://") || strings.ContainsAny(a, "/ ") {
+				return nil, fmt.Errorf("egress.allow: %q must be host or host:port", a)
+			}
+			if !slices.Contains(allow, a) {
+				allow = append(allow, a)
+			}
+		}
+		c.Egress.Allow = allow
+	}
 	return &c, nil
+}
+
+// Attest reports whether this box may dial target. It is the gate in front of
+// every cloud byte: no entry, no connection, and the refusal is audited. An
+// entry is a host ("api.openai.com", any port) or host:port; nothing is
+// implicit, not loopback and not a name that merely looks internal. Entries are
+// normalised at load (LoadConfig), so matching here is two lookups.
+func (c *Config) Attest(target *url.URL) error {
+	if c.Egress != nil {
+		host, name := strings.ToLower(target.Host), strings.ToLower(target.Hostname())
+		if slices.Contains(c.Egress.Allow, host) || slices.Contains(c.Egress.Allow, name) {
+			return nil
+		}
+	}
+	return fmt.Errorf("egress target %q is not attested in egress.allow", target.Host)
 }
 
 type Decision struct {

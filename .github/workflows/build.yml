@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with: { go-version: "1.24" }
-      - run: cd services && go vet ./... && go test ./...
+      - run: cd services && test -z "$(gofmt -l .)" && go vet ./... && go test ./...
       - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check base/rootfs/usr/libexec/enclave/lockdown base/rootfs/usr/bin/enclave-models base/rootfs/usr/bin/enclave-set-key
 
   ui:

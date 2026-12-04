@@ -3,13 +3,24 @@ package main
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 )
 
 // RunCommand turns a manifest into a transient systemd unit wrapping a
 // locked-down Podman container. The agent reaches models only through the
 // gateway socket and gets no provider keys.
-func RunCommand(m *Manifest, runID string) []string {
+//
+// Two rules are enforced here rather than trusted from the manifest:
+//   - a mount host must resolve (symlinks and all) inside /var/lib/enclave or
+//     /srv, so a symlink planted in the work dir can't mount the host's /;
+//   - an agent may not declare egress, because the agent network has no route
+//     off the box. Declaring egress used to add a label that nothing read,
+//     which looked like a promise and wasn't one.
+func RunCommand(m *Manifest, runID string) ([]string, error) {
+	if len(m.Egress) > 0 {
+		return nil, fmt.Errorf("%s: egress %v is not supported: agents reach only the gateway (see docs/agent-network.md)", m.Name, m.Egress)
+	}
 	unit := fmt.Sprintf("enclave-agent-%s-%s", m.Name, runID)
 	args := []string{
 		"systemd-run", "--unit=" + unit, "--collect", "--quiet", "--wait", "--pipe",
@@ -34,22 +45,52 @@ func RunCommand(m *Manifest, runID string) []string {
 	if m.Isolation == "gvisor" {
 		args = append(args, "--runtime=runsc")
 	}
-	if len(m.Egress) > 0 {
-		args = append(args, "--label=enclave.egress="+strings.Join(m.Egress, ","))
-	}
 	for _, mt := range m.Mounts {
+		host, err := safeMountHost(mt.Host)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", m.Name, err)
+		}
 		opt := "rw"
 		if mt.ReadOnly {
 			opt = "ro"
 		}
-		args = append(args, fmt.Sprintf("--volume=%s:%s:%s,Z", mt.Host, mt.Path, opt))
+		args = append(args, fmt.Sprintf("--volume=%s:%s:%s,Z", host, mt.Path, opt))
 	}
 	args = append(args, m.Image)
-	return append(args, m.Command...)
+	return append(args, m.Command...), nil
 }
 
-// AgentNetwork is the bridge all agent containers share. The gateway port is
-// reachable from it; nftables keeps it closed to the outside network.
+// safeMountHost resolves a manifest mount host and re-checks it, so a symlink
+// under /var/lib/enclave can't point the mount somewhere else.
+func safeMountHost(host string) (string, error) {
+	clean := filepath.Clean(host)
+	if !allowedMount(clean) {
+		return "", fmt.Errorf("mount %q outside /var/lib/enclave or /srv", host)
+	}
+	real, err := filepath.EvalSymlinks(clean)
+	if err != nil {
+		// Not there yet: containers can mount a path that will be created, but
+		// only inside an allowed tree.
+		return clean, nil
+	}
+	if !allowedMount(real) {
+		return "", fmt.Errorf("mount %q resolves to %q, outside /var/lib/enclave or /srv", host, real)
+	}
+	return real, nil
+}
+
+func allowedMount(p string) bool {
+	for _, root := range []string{"/var/lib/enclave", "/srv"} {
+		if p == root || strings.HasPrefix(p, root+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+// AgentNetwork is the bridge all agent containers share. It is created with
+// --internal (see main.go): agents reach the gateway at AgentGatewayIP and
+// nothing else. nftables keeps the gateway port closed to the outside network.
 const (
 	AgentNetwork   = "enclave-agents"
 	AgentSubnet    = "10.89.7.0/24"

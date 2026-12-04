@@ -1,6 +1,7 @@
 // enclave-backup makes and restores encrypted backups of an Enclave box.
 //
 //	enclave-backup init                 make the backup key, print the recovery code once
+//	enclave-backup new-code             print a fresh recovery code without storing a key
 //	enclave-backup create [-to DIR]     back up now (to DIR, or the configured destination)
 //	enclave-backup list [DIR]           list backups (no key needed)
 //	enclave-backup verify FILE          check a backup decrypts end to end
@@ -37,7 +38,16 @@ var (
 	asJSON  = flag.Bool("json", false, "machine-readable output")
 )
 
-const stamp = "/var/lib/enclave/backup/last"
+// defaultStamp is where "the last backup" is recorded unless the config says
+// otherwise (backup.json "stamp").
+const defaultStamp = "/var/lib/enclave/backup/last"
+
+func stampPath(c backup.Config) string {
+	if c.Stamp != "" {
+		return c.Stamp
+	}
+	return defaultStamp
+}
 
 func loadConfig() backup.Config {
 	c := backup.DefaultConfig()
@@ -164,8 +174,9 @@ func create(c backup.Config) {
 	} else {
 		log.Fatalf("unknown destination %q", dest)
 	}
-	os.MkdirAll(filepath.Dir(stamp), 0o700)
-	os.WriteFile(stamp, []byte(where+"\n"), 0o600)
+	st := stampPath(c)
+	os.MkdirAll(filepath.Dir(st), 0o700)
+	os.WriteFile(st, []byte(where+"\n"), 0o600)
 	fmt.Printf("backed up %d files to %s\n", n, where)
 }
 
@@ -312,6 +323,18 @@ func main() {
 	switch cmd {
 	case "init":
 		initKey(c)
+	case "new-code":
+		// A recovery code with no key stored on the box: for provisioning a
+		// fleet, or for a machine with no TPM/systemd-creds to seal a key to.
+		k, err := backup.NewKey()
+		if err != nil {
+			log.Fatal(err)
+		}
+		if *asJSON {
+			json.NewEncoder(os.Stdout).Encode(map[string]string{"recovery_code": k.RecoveryCode(), "key_id": k.ID()})
+			return
+		}
+		fmt.Println(k.RecoveryCode())
 	case "create":
 		create(c)
 	case "list":
