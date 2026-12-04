@@ -109,7 +109,7 @@ jobs:
           check() { if eval "$2"; then echo "PASS  $1" | tee -a "$OUT/live-check.txt"; else echo "FAIL  $1" | tee -a "$OUT/live-check.txt"; touch work/live-failed; fi; }
           check "the stick came up in live mode" "grep -aq 'enclave-installer: live mode' '$OUT/live-serial.log'"
           check "it never started an install" "! grep -aq 'enclave-installer: installing' '$OUT/live-serial.log'"
-          check "it reached the multi-user target" "grep -aq 'Reached target.*Multi-User' '$OUT/live-serial.log'"
+          check "it booted to the login prompt" "grep -aq 'enclave login:' '$OUT/live-serial.log'"
           check "the PC's disk is byte-for-byte unchanged" '[[ $(sha256sum work/pc-disk.img | cut -d" " -f1) == "$before" ]]'
           check "and nothing was allocated on it" '[[ $(stat -c %b work/pc-disk.img) == "$blocks" ]]'
           rm -f work/pc-disk.img work/vars-live.fd
