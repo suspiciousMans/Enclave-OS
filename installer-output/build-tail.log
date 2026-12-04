@@ -1,60 +1,60 @@
-#26 0.261 + echo 'd /var/spool 755 root root -'
-#26 0.261 + read -r d
-#26 0.261 ++ stat -c '%a %U %G' /var/spool/mail
-#26 0.263 + echo 'd /var/spool/mail 1777 root root -'
-#26 0.263 + read -r d
-#26 0.263 ++ stat -c '%a %U %G' /var/spool/samba
-#26 0.264 + echo 'd /var/spool/samba 1777 root root -'
-#26 0.264 + read -r d
-#26 0.264 + rm -rf /boot /home /root /usr/local /srv /opt /mnt /var /usr/lib/sysimage/log /usr/lib/sysimage/cache/pacman/pkg
-#26 0.293 + mkdir -p /sysroot /boot /usr/lib/ostree /var
-#26 0.295 + ln -sT sysroot/ostree /ostree
-#26 0.296 + ln -sT var/roothome /root
-#26 0.297 + ln -sT var/srv /srv
-#26 0.298 + ln -sT var/opt /opt
-#26 0.299 + ln -sT var/mnt /mnt
-#26 0.300 + ln -sT var/home /home
-#26 0.300 + ln -sT ../var/usrlocal /usr/local
-#26 0.301 + for d in opt home srv mnt usrlocal
-#26 0.301 + echo 'd /var/opt 0755 root root -'
-#26 0.301 + for d in opt home srv mnt usrlocal
-#26 0.301 + echo 'd /var/home 0755 root root -'
-#26 0.301 + for d in opt home srv mnt usrlocal
-#26 0.301 + echo 'd /var/srv 0755 root root -'
-#26 0.301 + for d in opt home srv mnt usrlocal
-#26 0.301 + echo 'd /var/mnt 0755 root root -'
-#26 0.301 + for d in opt home srv mnt usrlocal
-#26 0.301 + echo 'd /var/usrlocal 0755 root root -'
-#26 0.302 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
-#26 0.302 + [[ -d /usr/share/enclave/skel-home/enclave ]]
-#26 0.302 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
-#26 0.302 + echo 'Z /var/home/enclave - enclave enclave -'
-#26 0.302 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
-#26 DONE 0.3s
+#10 CACHED
 
-#27 [system 10/10] RUN bootc container lint
-#27 0.545 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
-#27 0.545   /run/cryptsetup
-#27 0.545   /run/faillock
-#27 0.545   /run/lock
-#27 0.545   /run/log
-#27 0.545   /run/sudo
-#27 0.545   ...and 26 more
-#27 0.545 
-#27 0.545 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
-#27 0.545 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
-#27 0.545   enclave
-#27 0.545 Found /etc/group entry without corresponding systemd sysusers.d:
-#27 0.545   enclave
-#27 0.545 
-#27 0.545 Checks passed: 11
-#27 0.545 Checks skipped: 1
-#27 0.545 Warnings: 3
-#27 DONE 0.6s
+#11 [bootc 2/4] WORKDIR /build
+#11 CACHED
 
-#28 exporting to image
-#28 exporting layers
-#28 exporting layers 23.3s done
-#28 writing image sha256:3df61380335f6bb8842ce6805d94b146ed65698dc5e0f24d96acf4d6c614e684 done
-#28 naming to localhost/enclave-os:demo done
-#28 DONE 23.3s
+#12 [bootc 3/4] RUN for p in libsepol libselinux; do       curl -fsSL "https://github.com/SELinuxProject/selinux/releases/download/3.8.1/$p-3.8.1.tar.gz" | tar xz       && make -C "$p-3.8.1" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib CFLAGS="-O2 -fPIC -Wno-error" -j"$(nproc)" install       && make -C "$p-3.8.1" PREFIX=/usr SHLIBDIR=/usr/lib LIBDIR=/usr/lib CFLAGS="-O2 -fPIC -Wno-error" DESTDIR=/output install;     done  && rm -rf /output/usr/share/man /output/usr/include /output/usr/sbin /output/usr/lib/*.a
+#12 CACHED
+
+#13 [system  2/11] RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/10-pacman.sh "latest"
+#13 CACHED
+
+#14 [services 3/4] COPY services/ .
+#14 CACHED
+
+#15 [system  3/11] RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/20-packages.sh "none"
+#15 CACHED
+
+#16 [bootc 1/4] RUN pacman -Syu --noconfirm --needed make rust go-md2man ostree glib2 openssl zstd pkgconf gcc pcre2 clang
+#16 CACHED
+
+#17 [services 2/4] WORKDIR /src
+#17 CACHED
+
+#18 [services 4/4] RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-ui ./enclave-ui  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway  && CGO_ENABLED=0 go build -trimpath -o /out/enclaved ./enclaved  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-hwdetect ./hwdetect  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-fleet-agent ./fleet-agent  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-fleetd ./fleetd  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-backup ./enclave-backup  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-sso ./enclave-sso  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-policy ./enclave-policy  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-setup ./enclave-setup  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-harness ./enclave-harness
+#18 CACHED
+
+#19 [system  5/11] COPY --from=services /out/ /usr/bin/
+#19 CACHED
+
+#20 [system  6/11] COPY assets/brand/wallpaper.png assets/brand/mark.svg /usr/share/enclave/brand/
+#20 ERROR: failed to calculate checksum of ref a42e1cdb-bd4c-447c-8c06-2a08e790069b::iios433owhuc7es4h1eefvjrw: "/assets/brand/mark.svg": not found
+
+#21 [services 1/4] FROM docker.io/library/golang:1.24@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804
+#21 resolve docker.io/library/golang:1.24@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804 0.0s done
+#21 sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804 9.70kB / 9.70kB done
+#21 sha256:46fdd02b6cbcd624a4087ea298e4c8505e5d400c4ee5181e4dd06e2297d647ae 2.32kB / 2.32kB done
+#21 sha256:00925efecb9c93b3208f48a9e8ae8b1d426be1fff78baf2fc9d394d198fe9fc8 3.05kB / 3.05kB done
+#21 CANCELED
+
+#22 [ctx 1/1] COPY base/scripts/ /scripts/
+#22 CANCELED
+
+#23 [cachy 1/1] FROM docker.io/cachyos/cachyos-v3:latest@sha256:5fc2ad24780e20cce88828fe4f15926b59a63cf0fc103fa351ccab99d995a931
+#23 resolve docker.io/cachyos/cachyos-v3:latest@sha256:5fc2ad24780e20cce88828fe4f15926b59a63cf0fc103fa351ccab99d995a931 0.0s done
+#23 sha256:8a8e307fbd328761d7b044a38f14f4cda05ec37f744665c8be1251e40f36e5cd 1.11kB / 1.11kB done
+#23 sha256:5fc2ad24780e20cce88828fe4f15926b59a63cf0fc103fa351ccab99d995a931 855B / 855B done
+#23 sha256:89d4f21f4c8d84120b4e224fd7e3ec7a7698cb36b95d817257f51f849ad483a6 483B / 483B done
+#23 CANCELED
+------
+ > [system  6/11] COPY assets/brand/wallpaper.png assets/brand/mark.svg /usr/share/enclave/brand/:
+------
+Containerfile:65
+--------------------
+  63 |     # Brand assets (wallpaper, mark) live in the repo so desktop layers and the
+  64 |     # installer can use the same files.
+  65 | >>> COPY assets/brand/wallpaper.png assets/brand/mark.svg /usr/share/enclave/brand/
+  66 |     COPY base/rootfs/ /
+  67 |     
+--------------------
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref a42e1cdb-bd4c-447c-8c06-2a08e790069b::iios433owhuc7es4h1eefvjrw: "/assets/brand/mark.svg": not found
