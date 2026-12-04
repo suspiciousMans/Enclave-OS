@@ -488,6 +488,72 @@ func TestAgentPolicyRecordWithoutPinnedKeyPath(t *testing.T) {
 	}
 }
 
+// TestAgentPolicySaysWhereItCameFrom covers the audit provenance: a restart on
+// the persisted map says "record" (not "client"), a verified bundle says
+// "bundle", client manifests say "client", and nothing enforced says
+// "refused" without claiming a last good.
+func TestAgentPolicySaysWhereItCameFrom(t *testing.T) {
+	bundle, pub, _ := signedAgentBundle(t, ClassPublic)
+	agentsDir := t.TempDir()
+	deployAgent(t, bundle, agentsDir, "a")
+	pubPath := pinTestKey(t, pub)
+	statePath := filepath.Join(t.TempDir(), "verified.json")
+
+	p, err := NewAgentPolicy(agentsDir, bundle, pubPath, statePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := p.EnforcedFrom(); got != "bundle" {
+		t.Fatalf("a verified bundle should say bundle: %q", got)
+	}
+
+	// The bundle goes away and the deployed copy is tampered while the gateway
+	// is down: a restart enforces the record and must say so.
+	if err := os.Rename(bundle, bundle+".gone"); err != nil {
+		t.Fatal(err)
+	}
+	writeTestFile(t, filepath.Join(agentsDir, "a.json"), `{"name":"a","data_class":"`+ClassLocalOnly+`"}`)
+	p2, err := NewAgentPolicy(agentsDir, bundle, pubPath, statePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := p2.EnforcedFrom(); got != "record" {
+		t.Fatalf("a restart on the persisted map must say record: %q", got)
+	}
+	if p2.Drift() == nil {
+		t.Fatal("a restart on the record must report the drift")
+	}
+	if r := p2.Resolve("a", "", ClassLocalOnly); r.Class != ClassPublic {
+		t.Fatalf("the record should be enforced: %+v", r)
+	}
+
+	// A box that never verified a bundle keeps client manifests: "client".
+	plain := t.TempDir()
+	writeTestFile(t, filepath.Join(plain, "a.json"), `{"name":"a","data_class":"`+ClassLocalOnly+`"}`)
+	p3, err := NewAgentPolicy(plain, filepath.Join(t.TempDir(), "missing"), "", filepath.Join(t.TempDir(), "none.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := p3.EnforcedFrom(); got != "client" {
+		t.Fatalf("client manifests should say client: %q", got)
+	}
+
+	// A record bound to another key is unusable: nothing is enforced, and the
+	// reason must not claim a last good.
+	bad := filepath.Join(t.TempDir(), "verified.json")
+	writeTestFile(t, bad, `{"key":"0000","agents":{"a":"`+ClassPublic+`"}}`)
+	p4, err := NewAgentPolicy(plain, filepath.Join(t.TempDir(), "missing"), pubPath, bad)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := p4.EnforcedFrom(); got != "refused" {
+		t.Fatalf("an unusable record must refuse: %q", got)
+	}
+	if err := p4.Drift(); err == nil || strings.Contains(err.Error(), "last verified policy") {
+		t.Fatalf("the reason must not claim a last good: %v", err)
+	}
+}
+
 // TestGatewayReloadsAgentsWhileRunning is the end-to-end rule at the request
 // boundary: the same server process serves the old class, reloads after an
 // install, refuses a tampered copy, and records both reload and drift.

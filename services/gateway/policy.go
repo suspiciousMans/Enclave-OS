@@ -97,6 +97,7 @@ func NewAgentPolicy(dir, harnessDir, pubPath, statePath string) (*AgentPolicy, e
 	switch v.kind {
 	case verifyVerified:
 		p.persist(v.pub)
+		p.from = "bundle"
 	case verifyAbsent:
 		switch {
 		case p.harnessDir != "" && v.recordOK:
@@ -104,16 +105,18 @@ func NewAgentPolicy(dir, harnessDir, pubPath, statePath string) (*AgentPolicy, e
 			// it instead of trusting whatever is left in the deployed directory.
 			p.reg = recordRegistry(v.record, dir)
 			p.drift = fmt.Errorf("installed Harness bundle is missing from %s; enforcing %s", p.harnessDir, p.lastGood())
-			p.hadBundle = true
+			p.hadBundle, p.from = true, "record"
 		case p.harnessDir != "" && v.recordPresent:
 			// A record exists but is unusable. Trust no deployed agent manifest:
 			// a box that once verified a bundle must not fall back to the files.
 			p.reg = emptyRegistry(dir)
 			p.drift = fmt.Errorf("%s cannot be used (%v); refusing the agent manifests deployed in %s", p.statePath, v.recordErr, p.dir)
-			p.hadBundle = true
+			p.hadBundle, p.from = true, "refused"
+		default:
+			// No bundle and no record has ever verified here: the deployed
+			// manifests are client policy, not an unverified bundle.
+			p.from = "client"
 		}
-		// No bundle and no record has ever verified here: the deployed manifests
-		// are client policy, not an unverified bundle.
 	case verifyUntrusted:
 		switch {
 		case v.recordOK:
@@ -122,9 +125,11 @@ func NewAgentPolicy(dir, harnessDir, pubPath, statePath string) (*AgentPolicy, e
 			// Untrusted tree and no usable last good: nothing from it is enforced.
 			p.reg = emptyRegistry(dir)
 			p.drift = fmt.Errorf("%v; %s cannot be used (%v), so the deployed agent manifests are refused", v.cause, p.statePath, v.recordErr)
+			p.from = "refused"
 		default:
 			p.reg = emptyRegistry(dir)
 			p.drift = v.cause
+			p.from = "refused"
 		}
 	case verifyDrifted:
 		switch {
@@ -135,19 +140,8 @@ func NewAgentPolicy(dir, harnessDir, pubPath, statePath string) (*AgentPolicy, e
 			// exactly what it declares and keep client agents working.
 			p.reg = withoutDeclared(v.deployed, v.manifest.Agents)
 			p.drift = v.cause
+			p.from = "bundle" // the bundle is good; only the deployed copies were dropped
 		}
-	}
-	switch {
-	case v.kind == verifyVerified:
-		p.from = "bundle"
-	case v.kind == verifyAbsent && v.cause == nil:
-		p.from = "client"
-	case v.kind == verifyDrifted && !v.recordOK:
-		p.from = "bundle" // the bundle is good; only the deployed copies were dropped
-	case v.recordOK:
-		p.from = "record"
-	default:
-		p.from = "refused"
 	}
 	return p, nil
 }
@@ -187,7 +181,9 @@ func (p *AgentPolicy) verify(hadBundle bool) (verification, error) {
 			// The box has verified a bundle before. Its disappearance is not an
 			// invitation to read the deployed agent files as client policy: keep
 			// the last verified set and let the caller report the drift.
-			v.cause = fmt.Errorf("installed Harness bundle disappeared from %s; keeping the last verified policy", p.harnessDir)
+			// What is kept is the caller's decision (record, client files or
+			// nothing), so this says only what happened.
+			v.cause = fmt.Errorf("installed Harness bundle disappeared from %s", p.harnessDir)
 		}
 		return v, nil
 	}
@@ -215,7 +211,7 @@ func (p *AgentPolicy) lastGood() string {
 func (p *AgentPolicy) useRecord(rec policyRecord, dir string, cause error) {
 	p.reg = recordRegistry(rec, dir)
 	p.drift = fmt.Errorf("%v (enforcing %s)", cause, p.lastGood())
-	p.hadBundle = true
+	p.hadBundle, p.from = true, "record"
 }
 
 // EnforcedFrom says where the enforced set came from: "bundle" (verified and
