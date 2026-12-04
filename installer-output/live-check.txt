@@ -1,0 +1,20 @@
+[  OK  ] Reached target Local Encrypted Volumes.
+[  OK  ] Reached target First Boot Complete.
+[  OK  ] Reached target Preparation for Local File Systems.
+[  OK  ] Reached target Host and Network Name Lookups.
+[  OK  ] Reached target System Time Set.
+[  OK  ] Reached target Trusted Platform Module.
+[  OK  ] Reached target Local File Systems.
+[  OK  ] Reached target Virtual Machines and Containers.
+[  OK  ] Reached target System Initialization.
+[  OK  ] Reached target Path Units.
+[  OK  ] Reached target Timer Units.
+[  OK  ] Reached target Basic System.
+[  OK  ] Reached target Preparation for Network.
+enclave login: enclave-installer: live mode: running Enclave OS from this stick; no other disk in this machine is read or written. Changes are kept on the stick.
+[   49.098700] installer[1166]: enclave-installer: live mode: running Enclave OS from this stick; no other disk in this machine is read or written. Changes are kept on the stick.
+PASS  the stick came up in live mode
+PASS  it never started an install
+PASS  it booted to the login prompt
+PASS  the PC's disk is byte-for-byte unchanged
+PASS  and nothing was allocated on it

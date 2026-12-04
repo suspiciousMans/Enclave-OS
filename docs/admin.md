@@ -43,6 +43,19 @@ every agent (enclaved refuses manifests that don't comply). `enclave-policy chec
 The HIPAA-style pack covers technical safeguards only; it says so on the setup page. `enclave-policy check PACK` shows how
 the machine would fare against another pack without changing anything.
 
+## Trying it from the USB stick (live mode)
+
+Booting the installer stick asks on the console: **T** to try Enclave OS from the stick, or **I** to install it onto
+the largest internal disk (erasing it). Nothing typed for 30 seconds means Try, so a stick left in a PC never wipes
+it. Try mode runs the whole OS from the stick; the installer exits before it looks at any other disk, and CI checks
+that a PC disk is byte-for-byte unchanged after a live boot. Your changes stay on the stick.
+
+`install.json` on the stick's payload partition controls the menu: `default` (`live` or `install`) is what happens
+when nobody answers, and `"menu_timeout": 0` skips the menu for zero-touch installs. `build/usb-default.sh <usb.img>
+install` flips a stick's default; `ENCLAVE_USB_DEFAULT=install` does it at build time. The kernel argument
+`enclave.live` forces Try with no menu. Untested on real hardware: if the console shows no menu, wait 30 seconds
+and the stick starts in Try mode.
+
 ## Disk encryption (installer, `enclave-disk`)
 
 The USB installer puts the system on LUKS2 when the machine has a TPM 2.0 (`install.json` `encrypt`: `auto`, the default;

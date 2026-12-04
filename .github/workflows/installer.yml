@@ -80,6 +80,46 @@ jobs:
           build/usb.sh "$SEALED" work/usb.img ghcr.io/suspiciousmans/enclave-os:stable work/key.pub 2>&1 | tail -n 40 | tee "$OUT/usb.log"
           sudo chown "$USER" work/usb.img
 
+      - name: Try path - boot the stick, leave the menu alone, check it runs live and never touches the PC's disk
+        run: |
+          # The shipped stick defaults to Try. snapshot=on keeps usb.img pristine.
+          cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars-live.fd
+          truncate -s 24G work/pc-disk.img
+          printf 'DO-NOT-TOUCH-THIS-PCS-DISK' | dd of=work/pc-disk.img conv=notrunc 2>/dev/null
+          printf 'DO-NOT-TOUCH-THIS-PCS-DISK' | dd of=work/pc-disk.img bs=1M seek=1024 conv=notrunc 2>/dev/null
+          before=$(sha256sum work/pc-disk.img | cut -d' ' -f1); blocks=$(stat -c %b work/pc-disk.img)
+          mkdir -p /tmp/enclave-tpm-live
+          swtpm socket --tpmstate dir=/tmp/enclave-tpm-live --ctrl type=unixio,path=/tmp/enclave-tpm-live/sock --tpm2 --daemon
+          sudo qemu-system-x86_64 -enable-kvm -cpu host -m 8G -smp 4 -machine q35,smm=on \
+            -global driver=cfi.pflash01,property=secure,value=on \
+            -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.secboot.fd \
+            -drive if=pflash,format=raw,file=work/vars-live.fd \
+            -device qemu-xhci -drive if=none,id=usb,format=raw,file=work/usb.img,snapshot=on -device usb-storage,drive=usb,removable=on \
+            -drive file=work/pc-disk.img,format=raw,if=virtio \
+            -chardev socket,id=chrtpm,path=/tmp/enclave-tpm-live/sock -tpmdev emulator,id=tpm0,chardev=chrtpm -device tpm-crb,tpmdev=tpm0 \
+            -netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
+            -display none -serial file:"$OUT/live-serial.log" -daemonize -pidfile work/live.pid
+          # QEMU runs as root and may create the log unreadable for us.
+          sleep 3; sudo chmod a+r "$OUT/live-serial.log"; ls -l "$OUT/live-serial.log"
+          # Wait for the stick to come up live (the menu waits 30 s, then Try applies).
+          for i in $(seq 1 120); do grep -aq 'enclave-installer: live mode' "$OUT/live-serial.log" && break; sleep 5; done
+          sleep 60
+          pid=$(sudo cat work/live.pid); sudo kill "$pid" || true
+          for i in $(seq 1 30); do sudo kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+          sudo kill -9 "$pid" 2>/dev/null || true; sleep 2   # the image must be released before the install boot
+          sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' "$OUT/live-serial.log" | grep -aE 'enclave-installer|Reached target|Multi-User|login:' | tail -n 15 | tee "$OUT/live-check.txt"
+          check() { if eval "$2"; then echo "PASS  $1" | tee -a "$OUT/live-check.txt"; else echo "FAIL  $1" | tee -a "$OUT/live-check.txt"; touch work/live-failed; fi; }
+          check "the stick came up in live mode" "grep -aq 'enclave-installer: live mode' '$OUT/live-serial.log'"
+          check "it never started an install" "! grep -aq 'enclave-installer: installing' '$OUT/live-serial.log'"
+          check "it booted to the login prompt" "grep -aq 'enclave login:' '$OUT/live-serial.log'"
+          check "the PC's disk is byte-for-byte unchanged" '[[ $(sha256sum work/pc-disk.img | cut -d" " -f1) == "$before" ]]'
+          check "and nothing was allocated on it" '[[ $(stat -c %b work/pc-disk.img) == "$blocks" ]]'
+          rm -f work/pc-disk.img work/vars-live.fd
+          test ! -e work/live-failed
+
+      - name: Install path - flip the stick's default to Install and run it
+        run: build/usb-default.sh work/usb.img install
+
       - name: Boot USB with Secure Boot firmware in Setup Mode (enroll keys, install, power off)
         run: |
           cp /usr/share/OVMF/OVMF_VARS_4M.fd work/vars.fd
@@ -138,6 +178,7 @@ jobs:
         id: pkg
         if: success()
         run: |
+          build/usb-default.sh work/usb.img live   # ship it with Try as the default
           zstd -T0 -6 --sparse -o work/enclave-os-installer-demo.img.zst work/usb.img && ls -lh work/*.zst
 
       - uses: actions/upload-artifact@v4

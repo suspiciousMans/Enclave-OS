@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Make a bootable Enclave OS installer USB image.
 #   build/usb.sh <image> <out.img> [target_imgref] [authorized_keys]
-# Write out.img to a USB stick with Rufus, balenaEtcher or dd. Booting it installs
-# <image> to the largest internal disk and powers off. If the firmware is in
+# Write out.img to a USB stick with Rufus, balenaEtcher or dd. Booting it asks:
+# Try (run from the stick, no internal disk touched) or Install (puts <image> on
+# the largest internal disk and powers off); unanswered = Try. If the firmware is in
 # Secure Boot Setup Mode and <image> is sealed, the keys are enrolled first.
 set -euo pipefail
 image=${1:?image}; out=${2:?out.img}; imgref=${3:-}; keys=${4:-}
@@ -33,7 +34,11 @@ part=$(lsblk -lnpo NAME "$dev" | tail -1)
 sudo mkfs.ext4 -q -L ENCLAVE-PAYLOAD "$part"
 mkdir -p "$work/mnt" && sudo mount "$part" "$work/mnt"
 sudo mv "$work/image.oci.tar" "$work/mnt/"
-jq -n --arg r "$imgref" '{target:"auto", target_imgref:$r, after:"poweroff", encrypt:"auto"}' | sudo tee "$work/mnt/install.json" >/dev/null
+# Boot menu on the stick: Install or Try. Nobody answering means Try (a forgotten
+# stick never wipes a PC); set ENCLAVE_USB_DEFAULT=install for zero-touch sticks
+# (with ENCLAVE_USB_MENU_TIMEOUT=0 to skip the menu entirely).
+jq -n --arg r "$imgref" --arg d "${ENCLAVE_USB_DEFAULT:-live}" --argjson t "${ENCLAVE_USB_MENU_TIMEOUT:-30}" \
+  '{target:"auto", target_imgref:$r, after:"poweroff", encrypt:"auto", default:$d, menu_timeout:$t}' | sudo tee "$work/mnt/install.json" >/dev/null
 [[ -n $keys ]] && sudo cp "$keys" "$work/mnt/authorized_keys"
 ls -l "$work/mnt"; sudo umount "$work/mnt"; sudo losetup -d "$dev"
 sudo sgdisk -p "$out"
