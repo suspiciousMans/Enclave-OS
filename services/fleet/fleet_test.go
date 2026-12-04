@@ -80,7 +80,7 @@ func TestEnrollHeartbeatRolloutAudit(t *testing.T) {
 
 	run := &fakeRunner{booted: "reg/enclave:v0"}
 	now := time.Date(2026, 11, 28, 3, 0, 0, 0, time.UTC)
-	a := &Agent{Cfg: AgentConfig{Mode: "hosted", ControlPlane: ts.URL, EnrollTokenFile: tokFile, StateDir: filepath.Join(dir, "agent"), AuditLogs: []string{auditLog}},
+	a := &Agent{Cfg: AgentConfig{Mode: "onprem", ControlPlane: ts.URL, EnrollTokenFile: tokFile, StateDir: filepath.Join(dir, "agent"), AuditLogs: []string{auditLog}},
 		Run: run, HTTP: http.DefaultClient, Now: func() time.Time { return now }, Log: t.Logf}
 
 	// Window 02:00-04:00 and it's 03:00: stage and reboot.

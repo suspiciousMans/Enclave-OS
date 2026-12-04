@@ -1,6 +1,7 @@
 // enclave-fleetd is the Enclave fleet control plane: enrollment, heartbeats,
 // staged rollouts by channel, maintenance windows and audit log collection.
-// We host one for all clients; a client can run its own (fleet.mode=onprem).
+// Every client runs its own (fleet.mode=onprem); Enclave the company does not
+// host one, monitor client machines or receive anything from them.
 package main
 
 import (

@@ -37,7 +37,7 @@ func put(t *testing.T, root, p, s string) {
 
 func newServer(t *testing.T, pack string) (*Server, *rec, string) {
 	root := t.TempDir()
-	put(t, root, "usr/share/enclave/client.json", `{"client":"clinic","display_name":"Northside Clinic","providers":{"anthropic":true},"fleet":{"mode":"hosted"}}`)
+	put(t, root, "usr/share/enclave/client.json", `{"client":"clinic","display_name":"Northside Clinic","providers":{"anthropic":true},"fleet":{"mode":"onprem"}}`)
 	put(t, root, "run/enclave/hardware.env", "ENCLAVE_ACCEL=cuda\nENCLAVE_RAM_GB=64.0\nENCLAVE_VRAM_GB=24.0\nENCLAVE_MODEL_RECOMMENDED=qwen2.5-32b-instruct-q4_k_m.gguf\nENCLAVE_MODEL_MISSING=true\n")
 	put(t, root, "usr/share/zoneinfo/America/Chicago", "x")
 	if pack != "" {

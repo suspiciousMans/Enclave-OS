@@ -58,7 +58,7 @@ var tmpl = template.Must(template.New("s").Funcs(template.FuncMap{"head": ui.Hea
 <label for="g2">Secure LDAP certificate <span class="mute">(Admin console, Apps, LDAP, download certificate: paste the .crt file)</span></label><textarea id="g2" name="g_cert" rows="3" placeholder="-----BEGIN CERTIFICATE-----">{{.A.GoogleCert}}</textarea>
 <label for="g3">Its key <span class="mute">(the .key file)</span></label><textarea id="g3" name="g_key" rows="3" placeholder="{{if .A.GoogleKey}}(already entered){{else}}-----BEGIN PRIVATE KEY-----{{end}}"></textarea></div>
 {{else if eq .Step "fleet"}}
-<h1>Connect to Enclave</h1><p>With a connection, Enclave can keep the machine updated, see that it's healthy, and keep a copy of its audit log. Your documents and prompts are not sent.</p>
+<h1>Connect to your fleet</h1><p>With a connection, your own administrator's fleet server can keep this machine updated, see that it's healthy, and keep a copy of its audit log. It is run by your organisation, not by Enclave. Your documents and prompts are not sent.</p>
 <label for="e">Connection code <span class="mute">({{if .MustFleet}}required by this machine's rules{{else}}optional; you can add it later{{end}})</span></label><input id="e" name="enroll" value="{{.A.EnrollCode}}" autocomplete="off" class="mono">
 {{else if eq .Step "cloud"}}
 <h1>Cloud AI keys <span class="mute" style="font-size:16px">(optional)</span></h1><p>Requests marked public may use these larger cloud models. Everything else stays on this machine whatever you enter here. Keys are sealed to this machine and never shown again.</p>
@@ -66,7 +66,7 @@ var tmpl = template.Must(template.New("s").Funcs(template.FuncMap{"head": ui.Hea
 {{if index .M.Providers "openai"}}<label for="k2">OpenAI API key</label><input id="k2" name="openai" autocomplete="off" class="mono" placeholder="{{if .A.OpenAIKey}}(entered){{else}}sk-…{{end}}">{{end}}
 {{else if eq .Step "backup"}}
 <h1>Backups</h1><p>Every night the machine saves its settings, keys, audit log and people's files, encrypted. Models aren't included; they download again.</p>
-{{if ne .M.FleetMode "airgapped"}}<label><input type="radio" name="dest" value="fleet" style="width:auto" {{if eq .A.BackupDest "fleet"}}checked{{end}}> To Enclave <span class="mute">(we store it but can't open it)</span></label>{{end}}
+{{if ne .M.FleetMode "airgapped"}}<label><input type="radio" name="dest" value="fleet" style="width:auto" {{if eq .A.BackupDest "fleet"}}checked{{end}}> To your fleet server <span class="mute">(it stores the backup but can't open it)</span></label>{{end}}
 <label><input type="radio" name="dest" value="dir" style="width:auto" {{if eq .A.BackupDest "dir"}}checked{{end}}> To a drive or network folder</label><input name="dir" value="{{.A.BackupDir}}" placeholder="/run/media/backup" aria-label="Folder">
 {{if not .MustBackup}}<label><input type="radio" name="dest" value="off" style="width:auto" {{if eq .A.BackupDest "off"}}checked{{end}}> No backups</label>{{end}}
 <h2>Backup recovery code</h2><p>To restore onto a new machine you need this code. Write it down and keep it away from this machine, like a spare key. Nobody, including Enclave, can recover it for you.</p>

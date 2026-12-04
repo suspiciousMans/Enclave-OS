@@ -10,7 +10,7 @@ Design goals, in order:
 1. **Data stays put by default.** Local inference first. Cloud calls only when policy allows, and every call is logged.
 2. **Can't brick, can't drift.** An image-based, read-only root with atomic updates and automatic rollback.
 3. **Agents are contained.** Each agent gets least privilege, its own sandbox, and a human approval gate for risky actions.
-4. **Fleet-managed.** We can update, monitor and audit every client box remotely.
+4. **Client-controlled fleet.** The client updates, monitors and audits their own boxes with a fleet server they run. Enclave (the company) never monitors client computers and hosts no fleet service.
 5. **General-purpose.** Nothing sector-specific in the OS. Per-client logic lives in Enclave Harness.
 
 ## 2. Base and component picks
@@ -91,7 +91,7 @@ _Revised 2026-11-28: James chose an Arch base like CachyOS, with all hardware su
 - Channels: `stable`, `candidate`, `edge`, with each client pinned to a channel or a specific version.
 - `bootc upgrade` pulls a signed image, stages it, and reboots in a maintenance window. enclave-health rolls back on failure.
 - **Fleet agent:** enrollment (a one-time token plus TPM attestation), health and inventory reports, remote config, audit log shipping, and a remote shell gated by client approval.
-- **Control plane:** the client chooses per box (`fleet.mode` in client.json): `hosted` (ours), `onprem` (runs at the client's site), or `airgapped` (no link, signed offline bundles). Decided 2026-11-28. It covers the fleet view, rollouts in waves, alerts, licensing.
+- **Control plane:** the client runs it, never Enclave. `fleet.mode` in client.json is `onprem` (the client's own fleetd) or `airgapped` (no link, signed offline bundles). Revised 2026-12-04: the earlier `hosted` option (Enclave-run) was removed. It covers the fleet view, rollouts in waves, alerts, licensing.
 - **Air-gapped mode:** updates and models arrive on signed USB or offline bundles.
 
 ## 4. Hardware support

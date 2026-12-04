@@ -3,15 +3,15 @@
 Two binaries, both in every image:
 
 - `enclave-fleet-agent` runs on each box (enabled when the client image ships `/etc/enclave/fleet.json`).
-- `enclave-fleetd` is the control plane. We host it for `hosted` clients; `onprem` clients run it
-  themselves (`systemctl enable --now enclave-fleetd`); `airgapped` clients don't run it at all.
+- `enclave-fleetd` is the control plane. The client runs it
+  themselves (`systemctl enable --now enclave-fleetd`); Enclave the company hosts none and never sees a client's machines.
+  `airgapped` clients don't run it at all.
 
 ## Modes (client.json `fleet.mode`)
 
 | Mode | How a box gets updates |
 |---|---|
-| hosted | Agent polls our control plane every 5 min |
-| onprem | Same, against the client's own fleetd |
+| onprem | Agent polls the client's own fleetd every 5 min |
 | airgapped | Agent reads `/var/lib/enclave-fleet/offline/desired.json` (+ an `oci-archive:` image) from USB |
 
 ## What the agent does each cycle
