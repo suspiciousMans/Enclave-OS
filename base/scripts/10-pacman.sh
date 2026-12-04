@@ -12,3 +12,6 @@ if [[ $snapshot != latest ]]; then
   done
 fi
 pacman -Syu --noconfirm
+# Package tarballs are never needed again; left here they ride along in this layer
+# even though a later layer deletes them (the OCI archive keeps every layer).
+rm -rf /usr/lib/sysimage/cache/pacman/pkg/* /var/cache/pacman/pkg/*
