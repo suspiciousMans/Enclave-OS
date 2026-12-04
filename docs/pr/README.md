@@ -21,6 +21,4 @@ directly, and their records live here.
    `c37e13b`/`a9e1b94` made the demo fail honestly when llama.cpp or the
    gateway is missing.
 
-The hardening branch landed first; the console builds on it. The two share
-only `services/harness/` and a byte-identical `docs/harness.md`, so either
-builds alone.
+The hardening branch landed first; the console builds on it.

@@ -2,6 +2,12 @@
 
 **Branch:** `console/harness-branding` → `main`
 
+> **Merged (`274263f`).** This workspace has no GitHub API credentials, so
+> the branch merged into `main` without a pull-request review. `75285d3` then
+> removed the screenshot scripts it still carried, `f302aa8` removed the
+> `demo-output/` screenshots its CI had committed, and `c37e13b`/`a9e1b94`
+> made the demo fail honestly when llama.cpp or its gateway is missing.
+
 ## What this adds
 
 - **`enclave-ui`, the box's own console** on `127.0.0.1:8099`. It shows the
@@ -9,7 +15,8 @@
   and its checks, the agents and their data classes, the hash-chained audit
   log, backups, fleet enrolment and a chat with the local model. Sign-in is a
   token generated on the box (`/var/lib/enclave/ui/admin-token`); there are no
-  accounts. The server refuses non-loopback listens outside SSO.
+  accounts. It binds the configured `listen` address (loopback by default);
+  the server itself does not enforce SSO for a widened listen.
 - **`enclave-harness` + `services/harness`, the Harness bundle format.** A
   bundle is a manifest hashing every file, signed by a pinned ed25519 key, plus
   the declared CLI and agent manifests and their `data_class`. The installer
@@ -29,14 +36,16 @@
   that changes an agent's class while the gateway keeps running.
 - Docs: `docs/console.md`, `docs/harness.md`, `README.md`, `docs/plan.md`.
 
-**Not included, on purpose:** the screenshot evidence (branding/installed
-PNGs), the Playwright video tooling (`demo/video/*.mjs`, `package*.json`,
-`setup-browser.sh`) and the wallpaper render script. Every doc reference to
-those was rewritten to `console-demo.sh up|seed|down`. This branch still
-carried three screenshot scripts of its own — `demo/screenshots.mjs`,
-`demo/ui-screenshots.mjs`, `demo/ui-demo.sh` — and the `build.yml` `ui` job
-that ran them; `main` removed those in `75285d3` right after the merge
-(`274263f`), so the merged tree ships no screenshot tooling.
+**Screenshots and video:** the Playwright video tooling (`demo/video/*.mjs`,
+`package*.json`, `setup-browser.sh`), the branding/installed evidence PNGs
+and the wallpaper render script were not carried over, and every doc
+reference to them was rewritten to `console-demo.sh up|seed|down`. The branch
+did carry three screenshot scripts (`demo/screenshots.mjs`,
+`demo/ui-screenshots.mjs`, `demo/ui-demo.sh`) and the `build.yml` `ui` job,
+and its CI committed `demo-output/` (four Cockpit screenshots and a terminal
+transcript image) into the merge. `75285d3` removed the scripts and the job,
+`f302aa8` removed `demo-output/` and stopped the workflow committing its
+output back; the merged tree ships neither.
 
 ## Dependency and merge order
 
@@ -47,7 +56,7 @@ Harness page needs the gateway's verified-agent enforcement, and
 two branches share only `services/harness/` and `docs/harness.md`, which are
 byte-identical on both so each builds alone and the merge is a no-op for them
 (the doc landed on `main` first, so the bundle code there does not cite a
-missing file); if either changes, change it on both. This merges without
+missing file); if either changes, change it on both. It merged without
 conflicts.
 
 ## Checks

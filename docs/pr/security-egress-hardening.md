@@ -8,7 +8,9 @@
 > both client images' gateway configs route to `api.anthropic.com` and
 > `api.openai.com`, so they now have an `egress.allow` for those hosts (the
 > follow-up commit `2bf395b`, which also fixes the pilot check's manifest-based
-> identity and orders the health check after `nftables.service`).
+> identity and orders the health check after `nftables.service`). `1c22908`
+> then closed the rest of the bridge by source and started the gateway after
+> `nftables.service`.
 
 ## What this changes
 
@@ -45,10 +47,13 @@
   used to accept `:8088` for any source in `10.89.7.0/24` on any interface,
   and separately for any source on a `podman*` interface, while the gateway
   listens on `0.0.0.0:8088`; an outside sender can forge that source. The
-  accept now requires both, and the bridge may reach only DNS and the gateway
-  (so not the fleet control plane on `:8443`). The boot health check and
-  `demo/vm-demo.sh` now fail when the ruleset is not loaded, and CI parses it
-  in a throwaway netns. Nothing of this was in the checkpoint.
+  accept now requires both, the bridge may reach only DNS and the gateway (so
+  not the fleet control plane on `:8443`), and the agent subnet is dropped by
+  source as well, since an interface not named `podman*` escaped that drop.
+  `enclave-gateway.service` now orders after and wants `nftables.service`. The
+  boot health check and `demo/vm-demo.sh` now fail when the ruleset is not
+  loaded, and CI parses it in a throwaway netns. Nothing of this was in the
+  checkpoint.
 - The `tmpfiles` state directories stay with systemd: `enclave-gateway.service`
   and `enclave-fleetd.service` already declare `StateDirectory=` with
   `DynamicUser=yes`, so no `tmpfiles` entry is needed for them.
@@ -62,15 +67,17 @@ this lands, change it on both or the branches will conflict.
 
 ## Merge order
 
-Land this PR first. `console/harness-branding` (the `enclave-ui` console, the
+It landed first. `console/harness-branding` (the `enclave-ui` console, the
 bundle installer, branding and demo runner) depends on the flags and behaviour
 here: `enclave-gateway -agents / -harness / -harness-pub / -policy-state`, the
 data-class enforcement, attested egress, and the verified class map that the
 console's Harness page reports. Its README and `docs/plan.md` say so.
 
-The two branches have no conflicting files (`git merge-tree --write-tree
---merge-base=main` exits 0, no `CONFLICT`), so the console PR can follow
-immediately.
+The two branches had no conflicting files (before the merge,
+`git merge-tree --write-tree --merge-base=main` exited 0 with no `CONFLICT`;
+now that `main` is no longer a common ancestor of the console branch, the
+plain `git merge-tree --write-tree main console/harness-branding` is the form
+that works), so the console could follow immediately.
 
 ## Commits
 
