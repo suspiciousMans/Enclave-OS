@@ -1,7 +1,7 @@
 [Unit]
 Description=Enclave model gateway (local/provider routing, audit)
-After=network-online.target enclave-hwdetect.service
-Wants=network-online.target
+After=network-online.target nftables.service enclave-hwdetect.service
+Wants=network-online.target nftables.service
 
 [Service]
 ExecStart=/usr/bin/enclave-gateway -config /etc/enclave/gateway.json

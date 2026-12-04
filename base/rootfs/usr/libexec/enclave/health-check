@@ -14,6 +14,9 @@ systemctl is-active --quiet enclave-hwdetect.service || ok=0
 # ruleset is a bad boot and rolls back like any other.
 systemctl is-active --quiet nftables.service || ok=0
 nft list chain inet enclave input 2>/dev/null | grep -q 'dport { 8081, 8088 } drop' || ok=0
+# The bridge drop is keyed on the interface name alone, which an agent on any
+# other interface escapes; the source-keyed drop is the one that closes it.
+nft list chain inet enclave input 2>/dev/null | grep -q 'ip saddr 10.89.7.0/24 drop' || ok=0
 
 if [[ $ok == 1 ]]; then
   echo "$booted" > "$state/last-good"; rm -f "$state/failures"; exit 0

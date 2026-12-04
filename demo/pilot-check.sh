@@ -19,7 +19,9 @@ demo_agent() { # name class
 {"name":"$1","image":"ghcr.io/suspiciousmans/enclave-agent-base:latest","data_class":"$2"}
 JSON
 }
-trap 'rm -f /etc/enclave/agents/pilot-check.json /etc/enclave/agents/enclave-harness.json' EXIT
+cleanup_agents() { rm -f /etc/enclave/agents/pilot-check.json /etc/enclave/agents/enclave-harness.json; }
+trap cleanup_agents EXIT
+cleanup_agents  # a killed run may have left a public manifest behind
 
 if [[ $phase == boot ]]; then
   step "Client image"
