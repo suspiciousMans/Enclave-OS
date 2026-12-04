@@ -104,7 +104,7 @@ jobs:
           # Wait for the stick to come up live (the menu waits 30 s, then Try applies).
           for i in $(seq 1 120); do grep -aq 'enclave-installer: live mode' "$OUT/live-serial.log" && break; sleep 5; done
           sleep 60
-          pid=$(cat work/live.pid); sudo kill "$pid" || true
+          pid=$(sudo cat work/live.pid); sudo kill "$pid" || true
           for i in $(seq 1 30); do sudo kill -0 "$pid" 2>/dev/null || break; sleep 1; done
           sudo kill -9 "$pid" 2>/dev/null || true; sleep 2   # the image must be released before the install boot
           sed 's/\x1b\[[0-9;]*[a-zA-Z]//g' "$OUT/live-serial.log" | grep -aE 'enclave-installer|Reached target|Multi-User|login:' | tail -n 15 | tee "$OUT/live-check.txt"
