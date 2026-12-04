@@ -56,8 +56,8 @@ Harness page needs the gateway's verified-agent enforcement, and
 two branches share only `services/harness/` and `docs/harness.md`, which are
 byte-identical on both so each builds alone and the merge is a no-op for them
 (the doc landed on `main` first, so the bundle code there does not cite a
-missing file); if either changes, change it on both. It merged without
-conflicts.
+missing file); while both branches existed, a change there had to be made on
+both. It merged without conflicts.
 
 ## Checks
 

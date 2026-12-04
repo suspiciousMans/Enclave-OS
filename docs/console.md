@@ -2,7 +2,8 @@
 
 `enclave-ui` is the machine's own page: one place that answers *what is this
 box, what may it do, and what has it done*. It runs as a systemd service on
-every image and listens on **loopback only**.
+every image and listens on **loopback only**. The merge record for the branch
+that added it is [pr/console-harness-branding.md](pr/console-harness-branding.md).
 
 ```
 http://127.0.0.1:8099

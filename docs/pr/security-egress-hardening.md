@@ -62,8 +62,8 @@
 
 `services/harness/` (the bundle format: manifest, hashes, pinned-key verify) is
 needed by the gateway to verify the installed bundle and by the console branch's
-installer, so it is **byte-identical on both branches**. If it changes before
-this lands, change it on both or the branches will conflict.
+installer, so it was **byte-identical on both branches** while they were
+separate; a change there had to be made on both or the merge would conflict.
 
 ## Merge order
 
@@ -73,15 +73,16 @@ here: `enclave-gateway -agents / -harness / -harness-pub / -policy-state`, the
 data-class enforcement, attested egress, and the verified class map that the
 console's Harness page reports. Its README and `docs/plan.md` say so.
 
-The two branches had no conflicting files (before the merge,
-`git merge-tree --write-tree --merge-base=main` exited 0 with no `CONFLICT`;
-now that `main` is no longer a common ancestor of the console branch, the
-plain `git merge-tree --write-tree main console/harness-branding` is the form
-that works), so the console could follow immediately.
+The two branches had no conflicting files (the merge form of the day,
+`git merge-tree --write-tree --merge-base=main`, exited 0 with no
+`CONFLICT`), so the console could follow immediately. Both branches are
+merged and deleted now, so neither form can be re-run; read them by SHA
+(`b82da78` here, `a7f96d0` for the console).
 
 ## Commits
 
-Read the branch history: the first commit is the hardening change (plus
+The branch history (reach it by SHA, `git log b82da78`) starts with the
+hardening change (plus
 `services/harness`, shared with the console branch, and the tmpfiles state
 dirs); the commits after it are review repairs — mount resolution including
 dangling links, the `--internal` replacement and the inspect retry, the https

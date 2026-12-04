@@ -156,6 +156,8 @@ Hardware we test every release: one NVIDIA box, one AMD (Strix Halo) box, one In
 
 ### Where the code stands
 
+The two branches behind this are recorded in [docs/pr/](pr/).
+
 Implemented and running today — [docs/console.md](console.md) shows it, and
 `demo/console-demo.sh up` runs it (it needs llama.cpp built and a small GGUF
 model; `up` says so and stops without them):
