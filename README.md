@@ -76,6 +76,11 @@ demo/console-demo.sh seed    # a few real requests so the log has history
 demo/console-demo.sh down    # stop everything
 ```
 
+The demo needs llama.cpp built (`LLAMA=/path/to/llama-server`) and a small GGUF
+model (`MODEL=/path/to/model.gguf`; the default is
+`/tmp/models/qwen2.5-0.5b-instruct-q4_k_m.gguf`). `up` stops with a clear
+message when either is missing, instead of pretending the engine answered.
+
 The demo runs the shipped binaries: `enclave-hwdetect` sizes a model from
 `/proc` and the PCI bus, llama.cpp serves it, `enclave-gateway` routes and
 audits, `enclave-policy` applies and checks a pack, `enclave-backup` makes a
@@ -85,8 +90,13 @@ come from the local engine.
 
 ## Status
 
-Early scaffold (M0). It's not bootable on real hardware yet, but every service
-in the image runs, and the console reports the machine truthfully.
+The code is here and every service runs (the console demo runs them in a tree
+under `/tmp`); it is not bootable on real hardware yet. Shipped: the base image
+and unit files, the gateway with attested egress and an audit chain, the console,
+the Harness bundle install, the policy packs, backups and fleet enrolment.
+Not built yet: the installer ISO on real hardware, Secure Boot keys, AppArmor
+profiles, a live desktop session, vLLM and MCP tools. Nothing above claims
+those.
 
 Proven on a running stack (`demo/console-demo.sh up`): local inference, the
 data-class clamp, an attested cloud provider reached end to end, an unattested

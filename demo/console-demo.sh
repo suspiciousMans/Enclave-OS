@@ -201,6 +201,16 @@ start() {
   source <(grep -E '^LLAMA_ARG_(MODEL|CTX_SIZE)' "$ROOT/run/enclave/llama.env")
   model=${LLAMA_ARG_MODEL:-/models/default.gguf}
   ctx=${LLAMA_ARG_CTX_SIZE:-2048}
+  # The demo is not a mock: without llama.cpp or a model there is no engine, so
+  # say that and stop instead of printing one that never answers.
+  if [[ ! -x $LLAMA ]]; then
+    say "engine not available: build llama.cpp and pass LLAMA=... (this script looked for $LLAMA)" >&2
+    exit 1
+  fi
+  if [[ ! -f $MODEL ]]; then
+    say "model not available: put a GGUF at $MODEL or pass MODEL=..." >&2
+    exit 1
+  fi
   say "engine: llama.cpp on 127.0.0.1:$PORT_ENGINE (${model##*/}, ${ctx} ctx)"
   nohup "$LLAMA" -m "$MODEL" --host 127.0.0.1 --port "$PORT_ENGINE" --alias default \
     -c "$ctx" -t 2 -b 256 --no-warmup > "$ROOT/run/llama.out" 2>&1 &
@@ -257,6 +267,13 @@ JSON
   # Wait for the pieces that make the console truthful.
   for i in $(seq 1 90); do curl -fsS "http://127.0.0.1:$PORT_UI/healthz" >/dev/null 2>&1 && break; sleep 1; done
   for i in $(seq 1 120); do curl -fsS "http://127.0.0.1:$PORT_ENGINE/health" >/dev/null 2>&1 && break; sleep 1; done
+  # The console shows this engine; if it never answered, the demo must fail
+  # rather than exit 0 and let the console report a model nobody can reach.
+  if ! curl -fsS "http://127.0.0.1:$PORT_ENGINE/health" >/dev/null 2>&1; then
+    say "engine did not answer: see $ROOT/run/llama.out" >&2
+    tail -n 5 "$ROOT/run/llama.out" >&2 || true
+    exit 1
+  fi
   for i in $(seq 1 30); do curl -fsS "http://127.0.0.1:$PORT_GATEWAY/healthz" >/dev/null 2>&1 && break; sleep 1; done
   for i in $(seq 1 15); do curl -fsS "http://127.0.0.1:$PORT_PROVIDER/healthz" >/dev/null 2>&1 && break; sleep 1; done
   curl -fsS "http://127.0.0.1:$PORT_UI/healthz" >/dev/null && say "console is up"

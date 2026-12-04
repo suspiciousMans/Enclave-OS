@@ -103,6 +103,11 @@ demo/console-demo.sh seed      # a few real requests so the log has history
 demo/console-demo.sh down      # stop everything
 ```
 
+It needs llama.cpp built (`LLAMA=/path/to/llama-server`) and a small GGUF model
+(`MODEL=/path/to/model.gguf`; the default is
+`/tmp/models/qwen2.5-0.5b-instruct-q4_k_m.gguf`). `up` stops with a clear
+message when either is missing.
+
 The demo is not a mock: `enclave-hwdetect` sizes the model from `/proc` and the
 PCI bus, llama.cpp serves it, the gateway routes and audits, `enclave-policy`
 applies and checks the pack, `enclave-backup` makes a real encrypted archive,
