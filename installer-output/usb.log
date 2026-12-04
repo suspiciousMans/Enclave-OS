@@ -1,17 +1,17 @@
 Calling ioctl() to re-read partition table.
 Syncing disks.
 Creating root filesystem (ext4) on device /dev/loop0p3 (size=10.7 GB)
-> mkfs.ext4 -U 73abe266-62de-45dc-a4fe-9b31c17db76f -L root -O verity /dev/loop0p3
+> mkfs.ext4 -U c518c3b6-1797-4606-81bc-fe4a46ff17e1 -L root -O verity /dev/loop0p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
 > mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
-Wrote Secure Boot key: /tmp/.tmp5AFDhI/boot/loader/keys/auto/KEK.auth
-Wrote Secure Boot key: /tmp/.tmp5AFDhI/boot/loader/keys/auto/PK.auth
-Wrote Secure Boot key: /tmp/.tmp5AFDhI/boot/loader/keys/auto/db.auth
+Wrote Secure Boot key: /tmp/.tmp9ZDUjP/boot/loader/keys/auto/KEK.auth
+Wrote Secure Boot key: /tmp/.tmp9ZDUjP/boot/loader/keys/auto/PK.auth
+Wrote Secure Boot key: /tmp/.tmp9ZDUjP/boot/loader/keys/auto/db.auth
 Trimming root
-.: 4.2 GiB (4501180416 bytes) trimmed
+.: 4.4 GiB (4719218688 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
@@ -20,13 +20,13 @@ The new table will be used at the next reboot or after you
 run partprobe(8) or kpartx(8)
 The operation has completed successfully.
 total 2633916
--rw-r--r-- 1 root root        102 Dec  4 18:42 authorized_keys
--rw-r--r-- 1 root root 2697101312 Dec  4 18:41 image.oci.tar
--rw-r--r-- 1 root root        173 Dec  4 18:42 install.json
-drwx------ 2 root root      16384 Dec  4 18:41 lost+found
+-rw-r--r-- 1 root root        102 Dec  4 19:11 authorized_keys
+-rw-r--r-- 1 root root 2697101312 Dec  4 19:11 image.oci.tar
+-rw-r--r-- 1 root root        173 Dec  4 19:11 install.json
+drwx------ 2 root root      16384 Dec  4 19:11 lost+found
 Disk work/usb.img: 32530432 sectors, 15.5 GiB
 Sector size (logical): 512 bytes
-Disk identifier (GUID): F1B5A57F-4746-4C24-B4F9-BBF2DA55D67D
+Disk identifier (GUID): F9008586-B745-4C70-8859-746AE3C6747C
 Partition table holds up to 128 entries
 Main partition table begins at sector 2 and ends at sector 33
 First usable sector is 2048, last usable sector is 32528384

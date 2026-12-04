@@ -1,60 +1,60 @@
-#27 0.252 + echo 'd /var/spool 755 root root -'
-#27 0.252 + read -r d
-#27 0.253 ++ stat -c '%a %U %G' /var/spool/mail
-#27 0.254 + echo 'd /var/spool/mail 1777 root root -'
-#27 0.254 + read -r d
-#27 0.254 ++ stat -c '%a %U %G' /var/spool/samba
-#27 0.255 + echo 'd /var/spool/samba 1777 root root -'
-#27 0.255 + read -r d
-#27 0.256 + rm -rf /boot /home /root /usr/local /srv /opt /mnt /var /usr/lib/sysimage/log /usr/lib/sysimage/cache/pacman/pkg
-#27 0.270 + mkdir -p /sysroot /boot /usr/lib/ostree /var
-#27 0.271 + ln -sT sysroot/ostree /ostree
-#27 0.272 + ln -sT var/roothome /root
-#27 0.273 + ln -sT var/srv /srv
-#27 0.274 + ln -sT var/opt /opt
-#27 0.275 + ln -sT var/mnt /mnt
-#27 0.276 + ln -sT var/home /home
-#27 0.277 + ln -sT ../var/usrlocal /usr/local
-#27 0.278 + for d in opt home srv mnt usrlocal
-#27 0.278 + echo 'd /var/opt 0755 root root -'
-#27 0.278 + for d in opt home srv mnt usrlocal
-#27 0.278 + echo 'd /var/home 0755 root root -'
-#27 0.278 + for d in opt home srv mnt usrlocal
-#27 0.278 + echo 'd /var/srv 0755 root root -'
-#27 0.278 + for d in opt home srv mnt usrlocal
-#27 0.278 + echo 'd /var/mnt 0755 root root -'
-#27 0.278 + for d in opt home srv mnt usrlocal
-#27 0.278 + echo 'd /var/usrlocal 0755 root root -'
-#27 0.278 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
-#27 0.279 + [[ -d /usr/share/enclave/skel-home/enclave ]]
-#27 0.279 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
-#27 0.279 + echo 'Z /var/home/enclave - enclave enclave -'
-#27 0.279 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
+#27 0.243 + echo 'd /var/spool 755 root root -'
+#27 0.243 + read -r d
+#27 0.243 ++ stat -c '%a %U %G' /var/spool/mail
+#27 0.244 + echo 'd /var/spool/mail 1777 root root -'
+#27 0.244 + read -r d
+#27 0.244 ++ stat -c '%a %U %G' /var/spool/samba
+#27 0.245 + echo 'd /var/spool/samba 1777 root root -'
+#27 0.245 + read -r d
+#27 0.246 + rm -rf /boot /home /root /usr/local /srv /opt /mnt /var /usr/lib/sysimage/log /usr/lib/sysimage/cache/pacman/pkg
+#27 0.259 + mkdir -p /sysroot /boot /usr/lib/ostree /var
+#27 0.260 + ln -sT sysroot/ostree /ostree
+#27 0.261 + ln -sT var/roothome /root
+#27 0.262 + ln -sT var/srv /srv
+#27 0.263 + ln -sT var/opt /opt
+#27 0.264 + ln -sT var/mnt /mnt
+#27 0.265 + ln -sT var/home /home
+#27 0.266 + ln -sT ../var/usrlocal /usr/local
+#27 0.267 + for d in opt home srv mnt usrlocal
+#27 0.267 + echo 'd /var/opt 0755 root root -'
+#27 0.267 + for d in opt home srv mnt usrlocal
+#27 0.267 + echo 'd /var/home 0755 root root -'
+#27 0.267 + for d in opt home srv mnt usrlocal
+#27 0.267 + echo 'd /var/srv 0755 root root -'
+#27 0.267 + for d in opt home srv mnt usrlocal
+#27 0.267 + echo 'd /var/mnt 0755 root root -'
+#27 0.267 + for d in opt home srv mnt usrlocal
+#27 0.267 + echo 'd /var/usrlocal 0755 root root -'
+#27 0.267 + printf 'd /var/roothome 0700 root root -\nd /run/media 0755 root root -\n'
+#27 0.267 + [[ -d /usr/share/enclave/skel-home/enclave ]]
+#27 0.267 + echo 'C /var/home/enclave - - - - /usr/share/enclave/skel-home/enclave'
+#27 0.267 + echo 'Z /var/home/enclave - enclave enclave -'
+#27 0.267 + printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n'
 #27 DONE 0.3s
 
 #28 [system 11/11] RUN bootc container lint
-#28 0.411 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
-#28 0.411   /run/cryptsetup
-#28 0.411   /run/faillock
-#28 0.411   /run/lock
-#28 0.411   /run/log
-#28 0.411   /run/sudo
-#28 0.411   ...and 26 more
-#28 0.411 
-#28 0.411 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
-#28 0.411 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
-#28 0.411   enclave
-#28 0.411 Found /etc/group entry without corresponding systemd sysusers.d:
-#28 0.411   enclave
-#28 0.411 
-#28 0.411 Checks passed: 11
-#28 0.411 Checks skipped: 1
-#28 0.411 Warnings: 3
+#28 0.394 Lint warning: nonempty-run-tmp: Found content in runtime-only directories (/run, /tmp):
+#28 0.394   /run/cryptsetup
+#28 0.394   /run/faillock
+#28 0.394   /run/lock
+#28 0.394   /run/log
+#28 0.394   /run/sudo
+#28 0.394   ...and 26 more
+#28 0.394 
+#28 0.394 Lint warning: runtime-deps: Missing required runtime dependencies: chcon
+#28 0.394 Lint warning: sysusers: Found /etc/passwd entry without corresponding systemd sysusers.d:
+#28 0.394   enclave
+#28 0.394 Found /etc/group entry without corresponding systemd sysusers.d:
+#28 0.394   enclave
+#28 0.394 
+#28 0.394 Checks passed: 11
+#28 0.394 Checks skipped: 1
+#28 0.394 Warnings: 3
 #28 DONE 0.4s
 
 #29 exporting to image
 #29 exporting layers
-#29 exporting layers 13.7s done
-#29 writing image sha256:6407685f14bb9fc34ba073c467e492f1e541ed6ffdc882e8f70604280543af88 done
+#29 exporting layers 13.6s done
+#29 writing image sha256:7dd517741d4a15495968a99d36704e97c7b35fbf9a8ab70f86677b98a1ecdcf6 done
 #29 naming to localhost/enclave-os:demo done
-#29 DONE 13.7s
+#29 DONE 13.6s
