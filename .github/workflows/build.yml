@@ -18,6 +18,13 @@ jobs:
       - uses: actions/setup-go@v5
         with: { go-version: "1.24" }
       - run: cd services && test -z "$(gofmt -l .)" && go vet ./... && go test ./...
+      # Every file the base Containerfile COPYs from the repo must exist: the
+      # image build only runs on manual dispatch, so a missing one went unseen.
+      - run: |
+          grep -hE '^COPY ' base/Containerfile | grep -v -- '--from' | sed 's/^COPY //' | while read -r line; do
+            set -- $line; n=$#; i=1
+            for a in "$@"; do [ $i -lt $n ] && { test -e "${a%/}" || { echo "missing COPY source: $a"; exit 1; }; }; i=$((i+1)); done
+          done
       - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check base/rootfs/usr/libexec/enclave/lockdown base/rootfs/usr/bin/enclave-models base/rootfs/usr/bin/enclave-set-key
       # Parse the firewall as root in check mode, which never applies a rule:
       # the ruleset that keeps :8088 off the network must not be the one

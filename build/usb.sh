@@ -12,7 +12,13 @@ sudo podman save --format oci-archive -o "$work/image.oci.tar" "$image"
 need=$(( $(stat -c %s "$work/image.oci.tar") / 1048576 + 1024 ))   # MiB
 
 # 1. The live system: the same image, installed to the stick.
-rm -f "$out"; truncate -s 20G "$out"
+# The live disk only has to hold the image (unpacked, plus the 2 GiB boot
+# partition and some slack), not a fixed 20 GiB: that is what lets the stick
+# fit a 32 GB card. Floor of 12 GiB.
+unpacked=$(( $(sudo podman image inspect --format '{{.Size}}' "$image") / 1048576 ))   # MiB
+live=$(( unpacked * 3 / 2 + 3072 )); (( live < 12288 )) && live=12288
+echo "image unpacks to ${unpacked} MiB; live disk ${live} MiB"
+rm -f "$out"; truncate -s "${live}M" "$out"
 sudo podman run --rm --privileged --pid=host --security-opt label=type:unconfined_t \
   -v /dev:/dev -v /var/lib/containers:/var/lib/containers -v "$(dirname "$(realpath "$out")"):/data" "$image" \
   bootc install to-disk --composefs-backend --via-loopback --generic-image --filesystem ext4 --wipe \
