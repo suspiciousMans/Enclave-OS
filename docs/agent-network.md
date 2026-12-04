@@ -18,8 +18,13 @@ instead of using it, because a warning is not a control.
   may route it to a provider.
 - **The gateway port is closed to the outside.** nftables accepts `:8088` only
   on a `podman*` interface from `10.89.7.0/24` (and on loopback), and drops
-  `:8081` and `:8088` everywhere else. The console's `:8099` is safe because
-  it binds loopback only.
+  `:8081` and `:8088` everywhere else. On the bridge only DNS (`:53`) and the
+  gateway are reachable: everything else an agent could reach on the host (the
+  fleet control plane on `:8443`, the setup wizard, the console's `:8099`) is
+  dropped. The console's `:8099` is safe because it binds loopback only.
+  The boot health check fails when `nftables.service` is not active or the
+  drop rule is missing, so a ruleset that did not load rolls back instead of
+  leaving the port open.
 - **Cloud egress must be attested.** A cloud backend is dialled only if its
   host (`api.anthropic.com`, or `host:port`) is named in `egress.allow` in
   `/etc/enclave/gateway.json`. There is no default: with no list, no cloud
@@ -28,8 +33,8 @@ instead of using it, because a warning is not a control.
   request headers, and over plain http it would leave the box in cleartext.
   A refusal is added to the same hash-chained audit log as an
   `egress.refused` entry, and the request is refused whether or not that
-  record can be written. If the `model.route` record cannot be written, the
-  request is not sent at all.
+  record can be written. If the `model.route` record cannot be written, a
+  cloud request is not sent at all (a local one is still served).
 - **Mounts stay on the box.** A mount host must resolve (deepest existing
   ancestor and all) inside `/var/lib/enclave` or `/srv`; a symlink, including a
   dangling one, that leaves those trees is refused before Podman runs.

@@ -76,6 +76,8 @@ enclave-gateway -verify-audit /var/lib/enclave/audit.jsonl
 
 step "Gateway port is closed to the outside network"
 nft list table inet enclave | grep -E 'dport' | sed 's/^ */  /'
+nft list table inet enclave | grep -q 'dport { 8081, 8088 } drop' \
+  || { echo "the firewall is not loaded: :8088 and :8081 are open to the network" >&2; exit 1; }
 
 step "Post-boot health check"
 systemctl is-active enclave-health.service >/dev/null 2>&1 || systemctl show -p ActiveState,Result enclave-health.service

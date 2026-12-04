@@ -19,6 +19,9 @@ jobs:
         with: { go-version: "1.24" }
       - run: cd services && test -z "$(gofmt -l .)" && go vet ./... && go test ./...
       - run: bash -n build/*.sh base/scripts/*.sh demo/*.sh base/rootfs/usr/libexec/enclave/health-check base/rootfs/usr/libexec/enclave/lockdown base/rootfs/usr/bin/enclave-models base/rootfs/usr/bin/enclave-set-key
+      # Parse the firewall in a throwaway network namespace: the ruleset that
+      # keeps :8088 off the network must not be the one thing CI never reads.
+      - run: sudo apt-get install -y --no-install-recommends nftables >/dev/null && sudo unshare -rn nft -c -f base/rootfs/etc/nftables.conf
 
   ui:
     needs: test
