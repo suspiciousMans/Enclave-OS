@@ -59,7 +59,9 @@ func NewServer(cfg *Config, a *audit.Log) (*Server, error) {
 	}
 	s.agents = reg
 	if err := reg.Drift(); err != nil {
-		s.audit.Append("gateway", "agents.drift", map[string]any{"reason": err.Error(), "kept": reg.Names(), "startup": true})
+		// source says where the enforced set came from, so a restart on the
+		// persisted map is not read as a reload from the deployed files.
+		s.audit.Append("gateway", "agents.drift", map[string]any{"reason": err.Error(), "kept": reg.Names(), "source": reg.EnforcedFrom(), "startup": true})
 	}
 	return s, nil
 }
@@ -205,9 +207,9 @@ func (s *Server) syncAgents() {
 	}
 	var err error
 	if ev.Drift != nil {
-		_, err = s.audit.Append("gateway", "agents.drift", map[string]any{"reason": ev.Drift.Error(), "kept": s.agents.Names()})
+		_, err = s.audit.Append("gateway", "agents.drift", map[string]any{"reason": ev.Drift.Error(), "kept": s.agents.Names(), "source": s.agents.EnforcedFrom()})
 	} else {
-		_, err = s.audit.Append("gateway", "agents.reload", map[string]any{"agents": s.agents.Classes()})
+		_, err = s.audit.Append("gateway", "agents.reload", map[string]any{"agents": s.agents.Classes(), "source": ev.Source})
 	}
 	if err != nil {
 		log.Printf("agents: could not write the reload record: %v", err)

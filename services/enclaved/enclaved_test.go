@@ -46,17 +46,24 @@ func TestMountEscape(t *testing.T) {
 	if err := os.MkdirAll(work, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	// A symlink planted in the work dir that points at the host root.
+	// Symlinks planted in the work dir: one to the host root, one dangling
+	// that podman would follow to wherever it points by the time it runs.
 	if err := os.Symlink("/", filepath.Join(work, "escape")); err != nil {
+		t.Skipf("symlinks unavailable: %v", err)
+	}
+	if err := os.Symlink("/does-not-exist-enclave-test", filepath.Join(work, "dangling")); err != nil {
 		t.Skipf("symlinks unavailable: %v", err)
 	}
 	m := &Manifest{Name: "m1", Image: "x", Isolation: "gvisor", DataClass: "local-only",
 		Limits: Limits{CPU: "1", Memory: "1G", Timeout: "1m"}}
-	// The linked dir and a leaf under it that does not exist yet: both resolve
-	// out of the tree, so neither may be mounted.
+	// The linked dir, a leaf under it that does not exist yet, and the
+	// dangling link with a leaf under it: all resolve out of the tree (or not
+	// at all), so none may be mounted.
 	for name, host := range map[string]string{
-		"a symlinked dir":         filepath.Join(work, "escape"),
-		"a missing leaf under it": filepath.Join(work, "escape", "tmp"),
+		"a symlinked dir":              filepath.Join(work, "escape"),
+		"a missing leaf under it":      filepath.Join(work, "escape", "tmp"),
+		"a dangling symlink":           filepath.Join(work, "dangling"),
+		"a leaf under a dangling link": filepath.Join(work, "dangling", "leaf"),
 	} {
 		m.Mounts = []Mount{{Host: host, Path: "/data"}}
 		if _, err := RunCommand(m, "r1"); err == nil {
@@ -70,18 +77,20 @@ func TestMountEscape(t *testing.T) {
 	}
 }
 
-func TestEnsureAgentNetwork(t *testing.T) {
+func fakePodman(t *testing.T) (state, logPath string) {
+	t.Helper()
 	dir := t.TempDir()
-	state, logPath := filepath.Join(dir, "state"), filepath.Join(dir, "calls")
+	state, logPath = filepath.Join(dir, "state"), filepath.Join(dir, "calls")
 	if err := os.MkdirAll(state, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	// A stand-in podman that records what it was asked and keeps the bridge in
-	// two marker files. A bridge from before this rule is "exists" without
-	// "internal".
+	// marker files. "exists" without "internal" is a bridge from before this
+	// rule; "inspect-fail" makes inspect fail, as a busy or broken podman does.
 	script := "#!/bin/sh\necho \"$@\" >> '" + logPath + "'\ncase \"$1 $2\" in\n" +
 		"'network exists') [ -f '" + state + "/exists' ] && exit 0 || exit 1 ;;\n" +
-		"'network inspect') [ -f '" + state + "/internal' ] && echo true || echo false ;;\n" +
+		"'network inspect') [ -f '" + state + "/inspect-fail' ] && exit 1\n" +
+		"[ -f '" + state + "/internal' ] && echo true || echo false ;;\n" +
 		"'network rm') rm -f '" + state + "/exists' '" + state + "/internal' ;;\n" +
 		"'network create') touch '" + state + "/exists' '" + state + "/internal' ;;\n" +
 		"esac\n"
@@ -89,6 +98,12 @@ func TestEnsureAgentNetwork(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+	return state, logPath
+}
+
+func TestEnsureAgentNetwork(t *testing.T) {
+	state, logPath := fakePodman(t)
+	// A bridge from before this rule is replaced, not used as-is.
 	if err := os.WriteFile(filepath.Join(state, "exists"), nil, 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -109,6 +124,21 @@ func TestEnsureAgentNetwork(t *testing.T) {
 	calls, _ = os.ReadFile(logPath)
 	if strings.Contains(string(calls), "network rm") || strings.Contains(string(calls), "network create") {
 		t.Fatalf("an internal bridge must be kept, got:\n%s", calls)
+	}
+}
+
+func TestEnsureAgentNetworkRefusesUnclearInspect(t *testing.T) {
+	state, logPath := fakePodman(t)
+	for _, marker := range []string{"exists", "internal", "inspect-fail"} {
+		if err := os.WriteFile(filepath.Join(state, marker), nil, 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := EnsureAgentNetwork(); err == nil {
+		t.Fatal("a bridge that cannot be inspected must not be replaced blindly")
+	}
+	if calls, _ := os.ReadFile(logPath); strings.Contains(string(calls), "network rm") {
+		t.Fatalf("a flaky inspect must not delete a bridge:\n%s", calls)
 	}
 }
 

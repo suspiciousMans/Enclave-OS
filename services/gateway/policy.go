@@ -18,8 +18,9 @@ import (
 
 // PolicyEvent is what one Sync saw on disk.
 type PolicyEvent struct {
-	Reloaded bool  // the new set verified and is now enforced
-	Drift    error // the new set did not verify; the last good set stayed
+	Reloaded bool   // the new set verified and is now enforced
+	Source   string // where the enforced set came from: "bundle" or "client"
+	Drift    error  // the new set did not verify; the last good set stayed
 }
 
 // policyRecord is the last verified name -> data class map. It is written only
@@ -75,7 +76,8 @@ type AgentPolicy struct {
 	reg       *AgentRegistry
 	fp        string
 	drift     error
-	hadBundle bool // a bundle has been present; its disappearance is drift
+	from      string // where the enforced set came from: bundle, client, record or refused
+	hadBundle bool   // a bundle has been present; its disappearance is drift
 }
 
 // NewAgentPolicy loads the manifests and verifies them against the installed
@@ -134,6 +136,18 @@ func NewAgentPolicy(dir, harnessDir, pubPath, statePath string) (*AgentPolicy, e
 			p.reg = withoutDeclared(v.deployed, v.manifest.Agents)
 			p.drift = v.cause
 		}
+	}
+	switch {
+	case v.kind == verifyVerified:
+		p.from = "bundle"
+	case v.kind == verifyAbsent && v.cause == nil:
+		p.from = "client"
+	case v.kind == verifyDrifted && !v.recordOK:
+		p.from = "bundle" // the bundle is good; only the deployed copies were dropped
+	case v.recordOK:
+		p.from = "record"
+	default:
+		p.from = "refused"
 	}
 	return p, nil
 }
@@ -204,6 +218,16 @@ func (p *AgentPolicy) useRecord(rec policyRecord, dir string, cause error) {
 	p.hadBundle = true
 }
 
+// EnforcedFrom says where the enforced set came from: "bundle" (verified and
+// deployed), "client" (no bundle has ever verified here), "record" (the
+// persisted last-known-good, because the bundle is gone or does not verify) or
+// "refused" (no agent manifest is enforced at all).
+func (p *AgentPolicy) EnforcedFrom() string {
+	p.mu.RLock()
+	defer p.mu.RUnlock()
+	return p.from
+}
+
 // Drift is the last failed verification, or nil.
 func (p *AgentPolicy) Drift() error {
 	p.mu.RLock()
@@ -239,16 +263,16 @@ func (p *AgentPolicy) Sync() *PolicyEvent {
 	switch v.kind {
 	case verifyVerified:
 		p.reg, p.fp, p.drift = v.deployed, fp, nil
-		p.hadBundle = true
+		p.hadBundle, p.from = true, "bundle"
 		p.persist(v.pub)
-		return &PolicyEvent{Reloaded: true}
+		return &PolicyEvent{Reloaded: true, Source: "bundle"}
 	case verifyAbsent:
 		if v.cause == nil {
 			// No bundle has ever verified here: the deployed files are client
 			// policy, and changing them is an ordinary reload.
 			p.reg, p.fp, p.drift = v.deployed, fp, nil
-			p.hadBundle = false
-			return &PolicyEvent{Reloaded: true}
+			p.hadBundle, p.from = false, "client"
+			return &PolicyEvent{Reloaded: true, Source: "client"}
 		}
 	}
 	p.fp, p.drift = fp, v.cause

@@ -91,6 +91,12 @@ func safeMountHost(host string) (string, error) {
 		if !os.IsNotExist(err) {
 			return "", fmt.Errorf("mount %q: %w", host, err)
 		}
+		// A component that exists but does not resolve is a dangling symlink:
+		// podman would follow it later, so refuse it. Only a name that is
+		// really absent (and will be created) can be walked past.
+		if _, lerr := os.Lstat(existing); lerr == nil || !os.IsNotExist(lerr) {
+			return "", fmt.Errorf("mount %q: %q does not resolve", host, existing)
+		}
 		parent := filepath.Dir(existing)
 		if parent == existing {
 			return "", fmt.Errorf("mount %q: no existing ancestor inside %s", host, strings.Join(mountRoots, ", "))
@@ -115,9 +121,14 @@ func allowedMount(p string) bool {
 // it would give agents a route off the box, and a warning is not a control.
 func EnsureAgentNetwork() error {
 	if exec.Command("podman", "network", "exists", AgentNetwork).Run() == nil {
-		internal := false
-		if b, err := exec.Command("podman", "network", "inspect", "--format", "{{.Internal}}", AgentNetwork).Output(); err == nil {
-			internal = strings.TrimSpace(string(b)) == "true"
+		internal, err := networkInternal()
+		if err != nil {
+			// A flaky inspect is not evidence that the bridge is wrong: retry
+			// once, then refuse and leave it alone rather than deleting a
+			// bridge that agents may be running on.
+			if internal, err = networkInternal(); err != nil {
+				return fmt.Errorf("network %s: cannot tell whether it is internal, refusing to replace it: %w", AgentNetwork, err)
+			}
 		}
 		if internal {
 			return nil
@@ -130,6 +141,15 @@ func EnsureAgentNetwork() error {
 		return fmt.Errorf("create network: %v: %s", err, b)
 	}
 	return nil
+}
+
+// networkInternal reports whether the agent bridge exists with --internal.
+func networkInternal() (bool, error) {
+	b, err := exec.Command("podman", "network", "inspect", "--format", "{{.Internal}}", AgentNetwork).Output()
+	if err != nil {
+		return false, err
+	}
+	return strings.TrimSpace(string(b)) == "true", nil
 }
 
 // AgentNetwork is the bridge all agent containers share. It is created with
