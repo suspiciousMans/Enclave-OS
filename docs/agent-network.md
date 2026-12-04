@@ -13,9 +13,18 @@ not a control.
 - **No egress declarations.** An agent manifest may not declare `egress`:
   there is no egress proxy for it to use, and a label nothing reads is worse
   than a refusal. A request's data class still decides whether the gateway
-  may route it to a provider (see [harness.md](harness.md)).
-- **The gateway port is closed to the outside.** nftables keeps `:8088` and the
-  console's `:8099` off the network; the bridge is the only path in.
+  may route it to a provider.
+- **The gateway port is closed to the outside.** nftables drops `:8081` and
+  `:8088` from the outside network; the console's `:8099` is safe because it
+  binds loopback only. The bridge is the only path in.
+- **Cloud egress must be attested.** A cloud backend is dialled only if its
+  host (`api.anthropic.com`, or `host:port`) is named in `egress.allow` in
+  `/etc/enclave/gateway.json`. There is no default: with no list, no cloud
+  backend is reachable, so an upgrade that needs providers must add the entry.
+  A non-loopback target must also be `https` — the provider key is in the
+  request headers, and over plain http it would leave the box in cleartext.
+  Every refusal is an `egress.refused` entry in the same hash-chained audit
+  log, and if that entry cannot be written, the data does not leave.
 - **Mounts stay on the box.** A mount host must resolve (deepest existing
   ancestor and all) inside `/var/lib/enclave` or `/srv`; a symlink, including a
   dangling one, that leaves those trees is refused before Podman runs.

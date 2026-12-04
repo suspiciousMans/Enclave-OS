@@ -178,11 +178,9 @@ func (p *AgentPolicy) verify(hadBundle bool) (verification, error) {
 	if !v.present {
 		v.kind = verifyAbsent
 		if hadBundle {
-			// The box has verified a bundle before. Its disappearance is not an
-			// invitation to read the deployed agent files as client policy: keep
-			// the last verified set and let the caller report the drift.
-			// What is kept is the caller's decision (record, client files or
-			// nothing), so this says only what happened.
+			// The box has verified a bundle before. What is kept (the record,
+			// the client files, or nothing) is the caller's decision, so this
+			// cause says only what happened.
 			v.cause = fmt.Errorf("installed Harness bundle disappeared from %s", p.harnessDir)
 		}
 		return v, nil
