@@ -16,10 +16,11 @@ merged into `main` directly, and their records live here.
 
 The hardening branch landed first; the console builds on it.
 
-Branch state: `main` carries both records and is the default branch. The
-two merged branches are deleted locally and on the remote too (from the
-owner's desktop, with the authenticated `gh`; tips `a7f96d0` and `b82da78`,
-both fully merged); the remote keeps two old `claude/*` branches
-(`claude/project-thread-2qo7qv`, `claude/project-thread-8xbwqg`, both fully
-merged and left untouched), and there is no `demo-assets` or `verify/*`
-branch.
+Branch state: `main` carries both records, is the default branch, and is the
+only branch left. The two merged branches were deleted locally and on the
+remote (from the owner's desktop, with the authenticated `gh`; tips
+`a7f96d0` and `b82da78`, both fully merged), and the two old `claude/*`
+branches (`claude/project-thread-2qo7qv`, `claude/project-thread-8xbwqg`,
+both fully merged) were then deleted the same way; their closed pull
+requests #1 and #2 remain readable, but their head branch is gone. There
+is no `demo-assets` or `verify/*` branch.
