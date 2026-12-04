@@ -1,17 +1,17 @@
 Calling ioctl() to re-read partition table.
 Syncing disks.
-Creating root filesystem (ext4) on device /dev/loop2p3 (size=10.7 GB)
-> mkfs.ext4 -U 88502aca-875e-450e-8b4b-67e47d098833 -L root -O verity /dev/loop2p3
+Creating root filesystem (ext4) on device /dev/loop0p3 (size=10.7 GB)
+> mkfs.ext4 -U 573dc046-c410-468d-8fb7-cb22b1ed6322 -L root -O verity /dev/loop0p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
-> mkfs.fat /dev/loop2p2 -n EFI-SYSTEM
+> mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
-Wrote Secure Boot key: /tmp/.tmpOyEIXK/boot/loader/keys/auto/KEK.auth
-Wrote Secure Boot key: /tmp/.tmpOyEIXK/boot/loader/keys/auto/PK.auth
-Wrote Secure Boot key: /tmp/.tmpOyEIXK/boot/loader/keys/auto/db.auth
+Wrote Secure Boot key: /tmp/.tmpQEfduq/boot/loader/keys/auto/KEK.auth
+Wrote Secure Boot key: /tmp/.tmpQEfduq/boot/loader/keys/auto/PK.auth
+Wrote Secure Boot key: /tmp/.tmpQEfduq/boot/loader/keys/auto/db.auth
 Trimming root
-.: 4.1 GiB (4380569600 bytes) trimmed
+.: 3.8 GiB (4068872192 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
@@ -19,17 +19,17 @@ Warning: The kernel is still using the old partition table.
 The new table will be used at the next reboot or after you
 run partprobe(8) or kpartx(8)
 The operation has completed successfully.
-total 2633868
--rw-r--r-- 1 root root        104 Dec  4 05:00 authorized_keys
--rw-r--r-- 1 root root 2697051136 Dec  4 04:59 image.oci.tar
--rw-r--r-- 1 root root        130 Dec  4 05:00 install.json
-drwx------ 2 root root      16384 Dec  4 05:00 lost+found
-Disk work/usb.img: 32530432 sectors, 15.5 GiB
+total 2633728
+-rw-r--r-- 1 root root        102 Dec  4 05:22 authorized_keys
+-rw-r--r-- 1 root root 2696907264 Dec  4 05:20 image.oci.tar
+-rw-r--r-- 1 root root        130 Dec  4 05:22 install.json
+drwx------ 2 root root      16384 Dec  4 05:22 lost+found
+Disk work/usb.img: 32528384 sectors, 15.5 GiB
 Sector size (logical): 512 bytes
-Disk identifier (GUID): 54962017-7289-4031-AB31-4200CD32E12A
+Disk identifier (GUID): C1F29DB6-90D2-422E-ACAE-9215CD4EF0CC
 Partition table holds up to 128 entries
 Main partition table begins at sector 2 and ends at sector 33
-First usable sector is 2048, last usable sector is 32528384
+First usable sector is 2048, last usable sector is 32526336
 Partitions will be aligned on 2048-sector boundaries
 Total free space is 0 sectors (0 bytes)
 
@@ -37,4 +37,4 @@ Number  Start (sector)    End (sector)  Size       Code  Name
    1            2048            4095   1024.0 KiB  EF02  BIOS-BOOT
    2            4096         4198399   2.0 GiB     EF00  EFI-SYSTEM
    3         4198400        25163775   10.0 GiB    8304  root
-   4        25163776        32528384   3.5 GiB     8300  ENCLAVE-PAYLOAD
+   4        25163776        32526336   3.5 GiB     8300  ENCLAVE-PAYLOAD

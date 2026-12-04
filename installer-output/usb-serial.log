@@ -4,9 +4,9 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [1m[37m[40m[0m[37m[40mCustom Secure Boot keys successfully enrolled, rebooting the system now!
 [1m[37m[40m[0m[37m[40m[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
 BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)
- [1m[37m[40m[0m[37m[40m[2J[01;01H[15;33H[1m[30m[47m[0m[30m[47m             Arch Linux             [16;33H[1m[37m[40m[0m[37m[40m   Reboot Into Firmware Interface   [18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 3s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 2s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 1s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[1m[37m[40m[0m[37m[40m[2J[01;01H[    0.129000] virt/tdx: TDX not supported by the host platform
+ [1m[37m[40m[0m[37m[40m[2J[01;01H[15;33H[1m[30m[47m[0m[30m[47m             Arch Linux             [16;33H[1m[37m[40m[0m[37m[40m   Reboot Into Firmware Interface   [18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 3s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 2s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[18;01H[1m[37m[40m[0m[37m[40m                                            Boot in 1s.                                            [17;30H[1m[37m[40m[0m[37m[40m──────────────────────────────────────────[1m[37m[40m[0m[37m[40m[2J[01;01H[    0.117098] virt/tdx: TDX not supported by the host platform
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[0;1;39mBooting initrd of [0m[38;2;23;147;209mCachyOS dracut-112 (Initramfs)[0m[0;1;39m.[0m
-]3008;start=7c811e7af70f49a49c0631efa8504f37;user=root;hostname=cachyos;machineid=e26537e050dc448ab91f91841e8fb03c;bootid=af820437b2374fd09f50a4d95bf62182;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
+]3008;start=8e39867c67cb4038b0593ad25d409669;user=root;hostname=cachyos;machineid=27112b4aa5e94fd5be3ade2e2e7d1812;bootid=190a23de1a4546418d21752475a6c541;pid=1;pidfdid=1;comm=systemd;type=boot\[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-validatefs[0m.
 [[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
          Expecting device [0;1;39m/dev/gpt-auto-root[0m...
 [[0;32m  OK  [0m] Reached target [0;1;39mInitrd /usr File System[0m.
@@ -28,45 +28,45 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
          Starting [0;1;39mTPM PCR Barrier (initrd)[0m...
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
-[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
-         Starting [0;1;39mdracut cmdline hook[0m...
          Starting [0;1;39mApply Kernel Variables[0m...
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+         Starting [0;1;39mdracut cmdline hook[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mTPM PCR Barrier (initrd)[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
          Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mTPM PCR Barrier (initrd)[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mTPM PCR OS Separator[0m.
+         Starting [0;1;39mEarly TPM SRK Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
          Starting [0;1;39mCreate System Files and Directories[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mTPM PCR OS Separator[0m.
-         Starting [0;1;39mEarly TPM SRK Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mdracut cmdline hook[0m.
          Starting [0;1;39mdracut pre-udev hook[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mEarly TPM SRK Setup[0m.
          Starting [0;1;39mTPM PCR NvPCR Initialization Separator[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut pre-udev hook[0m.
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mTPM PCR NvPCR Initialization Separator[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
 [[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
          Starting [0;1;39mdracut pre-trigger hook[0m...
          Starting [0;1;39mNetwork Management[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut pre-trigger hook[0m.
          Starting [0;1;39mColdplug All udev Devices[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
-         Expecting device [0;1;39m/dev/tpm0[0m...
-[[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
          Starting [0;1;39mdracut initqueue hook[0m...
+         Expecting device [0;1;39m/dev/tpm0[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mdracut initqueue hook[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Remote File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mRemote Encrypted Volumes[0m.
@@ -75,6 +75,8 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
          Stopping [0;1;39mVirtual Console Setup[0m...
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
          Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
          Mounting [0;1;39mKernel Configuration File System[0m...
@@ -131,7 +133,6 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Stopped [0;1;39mColdplug All udev Devices[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-trigger hook[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mCleaning Up and Shutting Down Daemons[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
@@ -139,8 +140,9 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Stopped [0;1;39mApply Kernel Variables[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mLoad Kernel Modules[0m.
          Stopping [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mRule-based Manager for Device Events and Files[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mCleaning Up and Shutting Down Daemons[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mTPM PCR Barrier (initrd)[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRule-based Manager for Device Events and Files[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mTrusted Platform Module[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mudev Varlink Socket[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mdracut pre-udev hook[0m.
@@ -156,9 +158,9 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
 [0;1;39mWelcome to [0m[38;2;23;147;209mCachyOS[0m[0;1;39m![0m
 
-]3008;start=76566ef94c834636871091feaf3aa6d4;user=root;hostname=enclave;machineid=3528c074cd1c4a4c84bf75eed981d4b4;bootid=af820437b2374fd09f50a4d95bf62182;pid=1;pidfdid=1;comm=systemd;type=boot\[    6.095756] systemd-imds-generator[473]: Failed to open hwdb: No such file or directory
-[    6.245226] (generato[460]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
-[[0;1;31m SKIP [0m] Ordering cycle found, skipping [0;1;39mSocket Units[0m
+]3008;start=b258cbcab5cc497b8f16d3141052aa35;user=root;hostname=enclave;machineid=5395ce35583f4aba88f86bce906d4f4a;bootid=190a23de1a4546418d21752475a6c541;pid=1;pidfdid=1;comm=systemd;type=boot\[    6.832822] systemd-imds-generator[469]: Failed to open hwdb: No such file or directory
+[    6.977255] (generato[456]: '/usr/lib/systemd/system-generators/systemd-imds-generator' failed with exit status 1.
+[[0;1;31m SKIP [0m] Ordering cycle found, skipping [0;1;39mCockpit Web Service Socket[0m
 [[0;32m  OK  [0m] Stopped [0;1;39mSwitch Root[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
@@ -245,23 +247,23 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Mounted [0;1;39mFUSE Control File System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
          Starting [0;1;39mApply Kernel Variables[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
 [[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate List of Static Device Nodes[0m.
          Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
          Starting [0;1;39mCreate /var/lib/systemd for early boot services[0m...
          Starting [0;1;39mRebuild Hardware Database[0m...
          Starting [0;1;39mFlush Journal to Persistent Storage[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mTPM NvPCR Product ID Measurement[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mTPM PCR Machine ID Measurement[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
          Starting [0;1;39mTPM PCR Root File System Measurement[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mTPM NvPCR Product ID Measurement[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mTPM PCR Root File System Measurement[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
          Starting [0;1;39mWait for udev To Complete Device Initialization[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mTPM PCR Root File System Measurement[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
          Starting [0;1;39mUser Database Manager[0m...
 [[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
          Starting [0;1;39mLoad Kernel Module tun[0m...
@@ -290,23 +292,6 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
 [[0;32m  OK  [0m] Set up automount [0;1;39mEFI System Partition Automount[0m.
-         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
-         Starting [0;1;39mNetwork Time Synchronization[0m...
-[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
-[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
-         Expecting device [0;1;39m/dev/tpm0[0m...
-[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
-[[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
-         Starting [0;1;39mVirtual Console Setup[0m...
-[   10.441459] erofs (device 0:40): failed to read inode meta block (nid: 290011): -5
-[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
-         Starting [0;1;39mVirtual Console Setup[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mVirtual Machines and Containers[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader Control Service Socket[0m.
@@ -318,17 +303,20 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
          Starting [0;1;39mAutomatic Boot Loader Update[0m...
          Starting [0;1;39mSave Transient machine-id to Disk[0m...
          Starting [0;1;39mCreate System Files and Directories[0m...
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
          Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
          Starting [0;1;39mListen Kernel Core Dump Socket[0m...
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Name Resolution[0m.
 [[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/systemd-fsck[0m.
-         Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/4-part2[0m...
+         Expecting device [0;1;39m/dev/disk/by-diskseq/4-part2[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mHost and Network Name Lookups[0m.
+         Starting [0;1;39mNetwork Time Synchronization[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
 [[0;32m  OK  [0m] Started [0;1;39mListen Kernel Core Dump Socket[0m.
          Starting [0;1;39mKernel Core Pattern Register[0m...
-[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/4-part2[0m.
-         Mounting [0;1;39mEFI System Partition Automount[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mKernel Core Pattern Register[0m.
-[[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
          Starting [0;1;39mSecurity Audit Logging Service[0m...
          Starting [0;1;39mRebuild Dynamic Linker Cache[0m...
@@ -337,13 +325,28 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
          Starting [0;1;39mLoad Audit Rules[0m...
          Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRebuild Journal Catalog[0m.
+[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
+         Expecting device [0;1;39m/dev/tpm0[0m...
+[[0;32m  OK  [0m] Found device [0;1;39m/dev/tpm0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTrusted Platform Module[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
+         Starting [0;1;39mVirtual Console Setup[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mVirtual Console Setup[0m.
+         Starting [0;1;39mVirtual Console Setup[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mLoad Audit Rules[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mVirtual Console Setup[0m.
+         Starting [0;1;39mFile System Check on /dev/disk/by-diskseq/4-part2[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mWait for udev To Complete Device Initialization[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mFile System Check on /dev/disk/by-diskseq/4-part2[0m.
+         Mounting [0;1;39mEFI System Partition Automount[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mSave Transient machine-id to Disk[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
-         Starting [0;1;39mUpdate is Completed[0m...
+[[0;32m  OK  [0m] Mounted [0;1;39mEFI System Partition Automount[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mUpdate Boot Loader Random Seed[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mAutomatic Boot Loader Update[0m.
+[[0m[0;31m*     [0m] A start job is running for Rebuild …amic Linker Cache (11s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mRebuild Dynamic Linker Cache[0m.
+[K         Starting [0;1;39mUpdate is Completed[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mUpdate is Completed[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
 [[0;32m  OK  [0m] Started [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
@@ -365,6 +368,7 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Listening on [0;1;39mOpenSSH Server Socket…temd-ssh-generator, AF_UNIX Local)[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mUser Login Management Varlink Socket[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mVirtual Machine and C…tainer Registration Service Socket[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
          Starting [0;1;39mD-Bus System Message Bus[0m...
          Starting [0;1;39mTPM PCR Barrier (Initialization)[0m...
 [[0;32m  OK  [0m] Finished [0;1;39mTPM PCR Barrier (Initialization)[0m.
@@ -372,7 +376,6 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mRestore /run/initramfs on shutdown[0m.
          Starting [0;1;39mEnclave OS installer (only on an installer USB)[0m...
-         Starting [0;1;39mCockpit Web Service Socket[0m...
          Starting [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m...
          Starting [0;1;39mNetfilter Tables[0m...
          Starting [0;1;39mSSH Key Generation[0m...
@@ -387,15 +390,14 @@ BdsDxe: starting Boot0001 "UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1" from P
 [[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Network[0m.
 [[0;32m  OK  [0m] Listening on [0;1;39mNetwork Management Resolve Hook Socket[0m.
          Starting [0;1;39mNetwork Management[0m...
-[[0;32m  OK  [0m] Listening on [0;1;39mCockpit Web Service Socket[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
-enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
-[   14.827187] installer[908]: enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
 [[0;32m  OK  [0m] Finished [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
-[   14.830620] installer[912]: enclave-installer: the disk will be encrypted and unlocked by this machine's TPM
+[   21.535161] installer[903]: enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
+enclave-installer: installing Enclave OS to /dev/vda (all data on it will be erased)
 enclave-installer: the disk will be encrypted and unlocked by this machine's TPM
+[   21.542555] installer[905]: enclave-installer: the disk will be encrypted and unlocked by this machine's TPM
 enclave-installer: power off within 15 seconds to cancel
-[   14.841070] installer[915]: enclave-installer: power off within 15 seconds to cancel
+[   21.549525] installer[907]: enclave-installer: power off within 15 seconds to cancel
+[[0;32m  OK  [0m] Finished [0;1;39mSSH Key Generation[0m.
 [[0;32m  OK  [0m] Started [0;1;39mNetwork Management[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork[0m.
          Starting [0;1;39mOpenSSH Daemon[0m...
@@ -406,21 +408,21 @@ enclave-installer: power off within 15 seconds to cancel
 [[0;32m  OK  [0m] Started [0;1;39mGetty on tty1[0m.
 [[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttyS0[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
+[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mWait for Network to be Online[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mNetwork is Online[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
          Starting [0;1;39mCockpit issue updater service[0m...
          Starting [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
          Starting [0;1;39mLocal inference engine (l…U). Started by enclave-hwdetect.[0m...
-[[0;32m  OK  [0m] Started [0;1;39mOpenSSH Daemon[0m.
-[[0;32m  OK  [0m] Reached target [0;1;39mSSH Access Available[0m.
-[[0;32m  OK  [0m] Finished [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mCockpit issue updater service[0m.
 [[0;32m  OK  [0m] Started [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
          Starting [0;1;39mPost-update health check;…to the previous image on failure[0m...
 [[0;32m  OK  [0m] Started [0;1;39mEnclave console (the machine's own admin page)[0m.
 [[0;1;31mFAILED[0m] Failed to start [0;1;39mPost-update health…k to the previous image on failure[0m.
 See 'systemctl status enclave-health.service' for details.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=8ce4047f13874ae4b1da6cb367584a56;user=root;hostname=enclave;machineid=3528c074cd1c4a4c84bf75eed981d4b4;bootid=af820437b2374fd09f50a4d95bf62182;pid=925;pidfdid=8413;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=ffde06d320d94277951bd563adb68eee;type=service\P+q6E616D65\
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=d8466d64d78345ea88978219b2c296ed;user=root;hostname=enclave;machineid=5395ce35583f4aba88f86bce906d4f4a;bootid=190a23de1a4546418d21752475a6c541;pid=918;pidfdid=8479;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a7a56481f89843f2884d1ba73350cdf3;type=service\P+q6E616D65\
 CachyOS 7.3.7-2-cachyos (ttyS0)
 
    ┌───────────────┐
@@ -436,25 +438,25 @@ CachyOS 7.3.7-2-cachyos (ttyS0)
    Console:  enclave-ui -print-token   then  http://127.0.0.1:8099
    Help:     enclave-policy check · enclave-models status · bootc status
 
-Web console: https://localhost:9090/ or https://10.0.2.15:9090/
+Activate the web console with: systemctl enable --now cockpit.socket
 
 DEMO BUILD: login enclave / enclave-demo
 enclave login: Installing image: docker://ghcr.io/suspiciousmans/enclave-os:stable
-[   29.865974] installer[1104]: Installing image: docker://ghcr.io/suspiciousmans/enclave-os:stable
+[   36.608405] installer[1097]: Installing image: docker://ghcr.io/suspiciousmans/enclave-os:stable
 Wiping /dev/vda
 Wiping device /dev/vda
-[   29.875247] installer[1104]: Wiping /dev/vda
-[   29.876486] installer[1104]: Wiping device /dev/vda
+[   36.622737] installer[1097]: Wiping /dev/vda
+[   36.623707] installer[1097]: Wiping device /dev/vda
 Block setup: tpm2-luks
        Size: 25769803776
      Serial: <unknown>
       Model: <unknown>
  Partitions: Discoverable
-[   29.892801] installer[1104]: Block setup: tpm2-luks
-[   29.899284] installer[1104]:        Size: 25769803776
-[   29.899322] installer[1104]:      Serial: <unknown>
-[   29.899335] installer[1104]:       Model: <unknown>
-[   29.899346] installer[1104]:  Partitions: Discoverable
+[   36.639653] installer[1097]: Block setup: tpm2-luks
+[   36.640096] installer[1097]:        Size: 25769803776
+[   36.640344] installer[1097]:      Serial: <unknown>
+[   36.640747] installer[1097]:       Model: <unknown>
+[   36.641219] installer[1097]:  Partitions: Discoverable
 Checking that no-one is using this disk right now ... OK
 
 Disk /dev/vda: 24 GiB, 25769803776 bytes, 50331648 sectors
@@ -464,7 +466,7 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 
 >>> Script header accepted.
 >>> Script header accepted.
->>> Created a new GPT disklabel (GUID: A73713D2-88C3-4B4F-BAD9-175E8302D34C).
+>>> Created a new GPT disklabel (GUID: E800C5D5-B927-43C6-8536-2EC50DB0ACAA).
 /dev/vda1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
 /dev/vda2: Created a new partition 2 of type 'EFI System' and of size 2 GiB.
 /dev/vda3: Created a new partition 3 of type 'Linux filesystem' and of size 510 MiB.
@@ -473,7 +475,7 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 
 New situation:
 Disklabel type: gpt
-Disk identifier: A73713D2-88C3-4B4F-BAD9-175E8302D34C
+Disk identifier: E800C5D5-B927-43C6-8536-2EC50DB0ACAA
 
 Device       Start      End  Sectors  Size Type
 /dev/vda1     2048     4095     2048    1M BIOS boot
@@ -484,92 +486,92 @@ Device       Start      End  Sectors  Size Type
 The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
-[   36.790538] installer[1104]: Checking that no-one is using this disk right now ... OK
-[   36.792772] installer[1104]: Disk /dev/vda: 24 GiB, 25769803776 bytes, 50331648 sectors
-[   36.793055] installer[1104]: Units: sectors of 1 * 512 = 512 bytes
-[   36.793351] installer[1104]: Sector size (logical/physical): 512 bytes / 512 bytes
-[   36.793362] installer[1104]: I/O size (minimum/optimal): 512 bytes / 512 bytes
-[   36.793669] installer[1104]: >>> Script header accepted.
-[   36.793976] installer[1104]: >>> Script header accepted.
-[   36.793986] installer[1104]: >>> Created a new GPT disklabel (GUID: A73713D2-88C3-4B4F-BAD9-175E8302D34C).
-[   36.794324] installer[1104]: /dev/vda1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
-[   36.794625] installer[1104]: /dev/vda2: Created a new partition 2 of type 'EFI System' and of size 2 GiB.
-[   36.794636] installer[1104]: /dev/vda3: Created a new partition 3 of type 'Linux filesystem' and of size 510 MiB.
-[   36.794935] installer[1104]: /dev/vda4: Created a new partition 4 of type 'Linux root (x86-64)' and of size 21.5 GiB.
-[   36.794946] installer[1104]: /dev/vda5: Done.
-[   36.795273] installer[1104]: New situation:
-[   36.795574] installer[1104]: Disklabel type: gpt
-[   36.795586] installer[1104]: Disk identifier: A73713D2-88C3-4B4F-BAD9-175E8302D34C
-[   36.795882] installer[1104]: Device       Start      End  Sectors  Size Type
-[   36.795893] installer[1104]: /dev/vda1     2048     4095     2048    1M BIOS boot
-[   36.796527] installer[1104]: /dev/vda2     4096  4198399  4194304    2G EFI System
-[   36.796836] installer[1104]: /dev/vda3  4198400  5242879  1044480  510M Linux filesystem
-[   36.796846] installer[1104]: /dev/vda4  5242880 50329599 45086720 21.5G Linux root (x86-64)
-[   36.797174] installer[1104]: The partition table has been altered.
-[   36.797474] installer[1104]: Calling ioctl() to re-read partition table.
-[   36.797485] installer[1104]: Syncing disks.
+[   44.018882] installer[1097]: Checking that no-one is using this disk right now ... OK
+[   44.021113] installer[1097]: Disk /dev/vda: 24 GiB, 25769803776 bytes, 50331648 sectors
+[   44.021218] installer[1097]: Units: sectors of 1 * 512 = 512 bytes
+[   44.021487] installer[1097]: Sector size (logical/physical): 512 bytes / 512 bytes
+[   44.021746] installer[1097]: I/O size (minimum/optimal): 512 bytes / 512 bytes
+[   44.022278] installer[1097]: >>> Script header accepted.
+[   44.022560] installer[1097]: >>> Script header accepted.
+[   44.022821] installer[1097]: >>> Created a new GPT disklabel (GUID: E800C5D5-B927-43C6-8536-2EC50DB0ACAA).
+[   44.023362] installer[1097]: /dev/vda1: Created a new partition 1 of type 'BIOS boot' and of size 1 MiB.
+[   44.023652] installer[1097]: /dev/vda2: Created a new partition 2 of type 'EFI System' and of size 2 GiB.
+[   44.023909] installer[1097]: /dev/vda3: Created a new partition 3 of type 'Linux filesystem' and of size 510 MiB.
+[   44.024461] installer[1097]: /dev/vda4: Created a new partition 4 of type 'Linux root (x86-64)' and of size 21.5 GiB.
+[   44.024712] installer[1097]: /dev/vda5: Done.
+[   44.024978] installer[1097]: New situation:
+[   44.025520] installer[1097]: Disklabel type: gpt
+[   44.025784] installer[1097]: Disk identifier: E800C5D5-B927-43C6-8536-2EC50DB0ACAA
+[   44.026310] installer[1097]: Device       Start      End  Sectors  Size Type
+[   44.026592] installer[1097]: /dev/vda1     2048     4095     2048    1M BIOS boot
+[   44.026854] installer[1097]: /dev/vda2     4096  4198399  4194304    2G EFI System
+[   44.027382] installer[1097]: /dev/vda3  4198400  5242879  1044480  510M Linux filesystem
+[   44.027665] installer[1097]: /dev/vda4  5242880 50329599 45086720 21.5G Linux root (x86-64)
+[   44.027927] installer[1097]: The partition table has been altered.
+[   44.028458] installer[1097]: Calling ioctl() to re-read partition table.
+[   44.028722] installer[1097]: Syncing disks.
 Initializing LUKS for root
-[   37.019037] installer[1104]: Initializing LUKS for root
+[   44.334211] installer[1097]: Initializing LUKS for root
 Enrolling root device with TPM
-> systemd-cryptenroll --wipe-slot=all --tpm2-device=auto --unlock-key-file /tmp/.tmpDUVjsv /dev/vda4
-[   42.859217] installer[1104]: Enrolling root device with TPM
-[   42.859610] installer[1104]: > systemd-cryptenroll --wipe-slot=all --tpm2-device=auto --unlock-key-file /tmp/.tmpDUVjsv /dev/vda4
+> systemd-cryptenroll --wipe-slot=all --tpm2-device=auto --unlock-key-file /tmp/.tmptApEY5 /dev/vda4
+[   50.445320] installer[1097]: Enrolling root device with TPM
+[   50.445406] installer[1097]: > systemd-cryptenroll --wipe-slot=all --tpm2-device=auto --unlock-key-file /tmp/.tmptApEY5 /dev/vda4
 New TPM2 token enrolled as key slot 1.
-[   44.917725] installer[1104]: New TPM2 token enrolled as key slot 1.
+[   52.615453] installer[1097]: New TPM2 token enrolled as key slot 1.
 Wiped slot 0.
-[   44.928938] installer[1104]: Wiped slot 0.
+[   52.632468] installer[1097]: Wiped slot 0.
 Opening root LUKS device
-[   44.930799] installer[1104]: Opening root LUKS device
+[   52.636597] installer[1097]: Opening root LUKS device
 Key slot 1 unlocked.
 Command successful.
-[   45.205030] installer[1104]: Key slot 1 unlocked.
-[   45.206538] installer[1104]: Command successful.
+[   52.923365] installer[1097]: Key slot 1 unlocked.
+[   52.923694] installer[1097]: Command successful.
 Creating boot filesystem (ext4) on device /dev/vda3 (size=534.8 MB)
-> mkfs.ext4 -U c9a10035-279a-466a-b47e-ad6662e9d632 -L boot /dev/vda3
-[   45.210902] installer[1104]: Creating boot filesystem (ext4) on device /dev/vda3 (size=534.8 MB)
-[   45.215151] installer[1104]: > mkfs.ext4 -U c9a10035-279a-466a-b47e-ad6662e9d632 -L boot /dev/vda3
+> mkfs.ext4 -U bd125209-eaf8-457d-b2c4-17ea05c03eb2 -L boot /dev/vda3
+[   52.930754] installer[1097]: Creating boot filesystem (ext4) on device /dev/vda3 (size=534.8 MB)
+[   52.930839] installer[1097]: > mkfs.ext4 -U bd125209-eaf8-457d-b2c4-17ea05c03eb2 -L boot /dev/vda3
 mke2fs 1.47.4 (6-Mar-2025)
-[   45.223544] installer[1104]: mke2fs 1.47.4 (6-Mar-2025)
+[   52.942611] installer[1097]: mke2fs 1.47.4 (6-Mar-2025)
 Creating root filesystem (ext4) on device /dev/mapper/root (size=23.1 GB)
-> mkfs.ext4 -U eb37b0bc-6a5c-48ed-bacd-599d2167479e -L root -O verity /dev/mapper/root
-[   45.241597] installer[1104]: Creating root filesystem (ext4) on device /dev/mapper/root (size=23.1 GB)
-[   45.241655] installer[1104]: > mkfs.ext4 -U eb37b0bc-6a5c-48ed-bacd-599d2167479e -L root -O verity /dev/mapper/root
+> mkfs.ext4 -U 42b99242-5bde-42d2-9508-085104804d76 -L root -O verity /dev/mapper/root
+[   52.977876] installer[1097]: Creating root filesystem (ext4) on device /dev/mapper/root (size=23.1 GB)
+[   52.978540] installer[1097]: > mkfs.ext4 -U 42b99242-5bde-42d2-9508-085104804d76 -L root -O verity /dev/mapper/root
 mke2fs 1.47.4 (6-Mar-2025)
-[   45.250724] installer[1104]: mke2fs 1.47.4 (6-Mar-2025)
+[   52.986939] installer[1097]: mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
 > mkfs.fat /dev/vda2 -n EFI-SYSTEM
-[   45.385974] installer[1104]: Creating ESP filesystem
-[   45.387626] installer[1104]: > mkfs.fat /dev/vda2 -n EFI-SYSTEM
+[   53.756440] installer[1097]: Creating ESP filesystem
+[   53.759812] installer[1097]: > mkfs.fat /dev/vda2 -n EFI-SYSTEM
 Bootloader: systemd
-[   92.295995] installer[1104]: Bootloader: systemd
+[  137.011645] installer[1097]: Bootloader: systemd
 Installing bootloader via systemd-boot
-[   92.314816] installer[1104]: Installing bootloader via systemd-boot
-Wrote Secure Boot key: /tmp/.tmptgzBnS/boot/loader/keys/auto/KEK.auth
-Wrote Secure Boot key: /tmp/.tmptgzBnS/boot/loader/keys/auto/PK.auth
-Wrote Secure Boot key: /tmp/.tmptgzBnS/boot/loader/keys/auto/db.auth
-[   92.325954] installer[1104]: Wrote Secure Boot key: /tmp/.tmptgzBnS/boot/loader/keys/auto/KEK.auth
-[   92.326650] installer[1104]: Wrote Secure Boot key: /tmp/.tmptgzBnS/boot/loader/keys/auto/PK.auth
-[   92.327035] installer[1104]: Wrote Secure Boot key: /tmp/.tmptgzBnS/boot/loader/keys/auto/db.auth
+[  137.035749] installer[1097]: Installing bootloader via systemd-boot
+Wrote Secure Boot key: /tmp/.tmpF7cTl9/boot/loader/keys/auto/KEK.auth
+Wrote Secure Boot key: /tmp/.tmpF7cTl9/boot/loader/keys/auto/PK.auth
+Wrote Secure Boot key: /tmp/.tmpF7cTl9/boot/loader/keys/auto/db.auth
+[  137.050804] installer[1097]: Wrote Secure Boot key: /tmp/.tmpF7cTl9/boot/loader/keys/auto/KEK.auth
+[  137.056290] installer[1097]: Wrote Secure Boot key: /tmp/.tmpF7cTl9/boot/loader/keys/auto/PK.auth
+[  137.056651] installer[1097]: Wrote Secure Boot key: /tmp/.tmpF7cTl9/boot/loader/keys/auto/db.auth
 Injected: etc/tmpfiles.d/bootc-root-ssh.conf
-[   93.234258] installer[1104]: Injected: etc/tmpfiles.d/bootc-root-ssh.conf
+[  139.743660] installer[1097]: Injected: etc/tmpfiles.d/bootc-root-ssh.conf
 Trimming root
-[   93.241551] installer[1104]: Trimming root
+[  139.749608] installer[1097]: Trimming root
 Finalizing filesystem root
-[   93.249980] installer[1104]: Finalizing filesystem root
+[  139.757200] installer[1097]: Finalizing filesystem root
 Trimming boot
-[   93.312398] installer[1104]: Trimming boot
+[  139.888841] installer[1097]: Trimming boot
 boot: 467.2 MiB (489886720 bytes) trimmed
+[  139.895057] installer[1097]: boot: 467.2 MiB (489886720 bytes) trimmed
+[  139.896204] installer[1097]: Finalizing filesystem boot
 Finalizing filesystem boot
-[   93.318822] installer[1104]: boot: 467.2 MiB (489886720 bytes) trimmed
-[   93.320574] installer[1104]: Finalizing filesystem boot
 Unmounting filesystems
-[   93.334599] installer[1104]: Unmounting filesystems
+[  139.912256] installer[1097]: Unmounting filesystems
 Closing root LUKS device
-[   93.637792] installer[1104]: Closing root LUKS device
+[  140.398321] installer[1097]: Closing root LUKS device
 Installation complete!
-[   93.702641] installer[1104]: Installation complete!
+[  140.859158] installer[1097]: Installation complete!
 enclave-installer: done; poweroffing
-[   93.711357] installer[2120]: enclave-installer: done; poweroffing
+[  140.865108] installer[2470]: enclave-installer: done; poweroffing
 [[0;32m  OK  [0m] Stopped [0;1;39mEnclave OS installer (only on an installer USB)[0m.
 [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/modprobe[0m.
 [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/systemd-validatefs[0m.
@@ -581,13 +583,43 @@ enclave-installer: done; poweroffing
 [[0;32m  OK  [0m] Stopped target [0;1;39mSSH Access Available[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mTimer Units[0m.
 [[0;32m  OK  [0m] Stopped [0;1;39mRefresh existing PGP keys of archlinux-keyring regularly[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mNightly Enclave backup[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mHourly policy pack check[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mPodman auto-update timer[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDaily verification of password and group files[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDaily Cleanup of Temporary Directories[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSystem Time Set[0m.
-         Stopping [0;1;39mCockpit Web Service Socket[0m...
+[[0;32m  OK  [0m] Stoppe[[0;32m  OK  [0m] Stopped target [0;1;39mFirst Boot Complete[0m.
+         Stopping [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad udev Rules from Credentials[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mUser Login Management[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mOpenSSH Daemon[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mGetty on tty1[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mSerial Getty on ttyS0[0m.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=d8466d64d78345ea88978219b2c296ed\[[0;32m  OK  [0m] Stopped [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mRestore /run/initramfs on shutdown[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/getty[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/serial-getty[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork is Online[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mWait for Network to be Online[0m.
+         Stopping [0;1;39mPermit User Sessions[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork[0m.
+         Stopping [0;1;39mHome Area Activation[0m...
+         Stopping [0;1;39mNetwork Management[0m...
+         Stopping [0;1;39mTPM PCR Barrier (User)[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Activation[0m.
+         Stopping [0;1;39mHome Area Manager[0m...
+[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Manager[0m.
+[[0;32m  OK  [0m] Stopped [0;1;39mTPM PCR Barrier (User)[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mPath Units[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Encrypted Volumes[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSlice Units[0m.
+[[0;32m  OK  [0m] Removed slice [0;1;39mUser and Session Slice[0m.
+[[0;32m  OK  [0m] Stopped target [0;1;39mSocket Units[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mGnuPG network certificate m…ent daemon for /etc/pacman.d/gnupg[0m.
 [[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/dirmngr[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mGnuPG cryptographic agent a… browsers) for /etc/pacman.d/gnupg[0m.
@@ -604,64 +636,19 @@ enclave-installer: done; poweroffing
 [[0;32m  OK  [0m] Closed [0;1;39mOpenSSH Server Socket (systemd-ssh-generator, AF_UNIX Local)[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mHostname Service Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mDisk Image Download Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mUser Login Management Varlink Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mVirtual Machine and Container Registration Service Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mDDI File System Mounter Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mConsole Output Muting Service Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Metrics Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Varlink Socket[0m.
+[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Netlink Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mDisk Repartitioning Service Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mCGroup Report Varlink Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mReport Files Metrics Socket[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mReport Signing Socket (Local Software Key)[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mReport Signing Socket (TPM2)[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mLoad/Save RF Kill Switch Status /dev/rfkill Watch[0m.
 [[0;32m  OK  [0m] Closed [0;1;39mSystem Install Tool[0m.
-         Stopping [0;1;39mRestore /run/initramfs on shutdown[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mLocal inference engine (ll…CPU). Started by enclave-hwdetect.[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mEnclave console (the machine's own admin page)[0m.
-         Stopping [0;1;39mEnclave model gateway (local/provider routing, audit)[0m...
-         Stopping [0;1;39mGetty on tty1[0m...
-         Stopping [0;1;39mSerial Getty on ttyS0[0m...
-         Stopping [0;1;39mOpenSSH Daemon[0m...
-         Stopping [0;1;39mUser Login Management[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mS         Stopping [0;1;39mEnable Persistent Storage in systemd-networkd[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad udev Rules from Credentials[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mUser Login Management[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mOpenSSH Daemon[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mGetty on tty1[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mSerial Getty on ttyS0[0m.
-[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;end=8ce4047f13874ae4b1da6[[0;32m  OK  [0m] Stopped [0;1;39mEnclave model gateway (local/provider routing, audit)[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mCockpit Web Service Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mRestore /run/initramfs on shutdown[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/getty[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mSlice /system/serial-getty[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork is Online[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mUser Login Management Varlink Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mDetect GPUs/NPUs and start the matching inference engine[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mWait for Network to be Online[0m.
-         Stopping [0;1;39mPermit User Sessions[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mEnable Persistent Storage in systemd-networkd[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mPermit User Sessions[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mNetwork[0m.
-         Stopping [0;1;39mHome Area Activation[0m...
-         Stopping [0;1;39mNetwork Management[0m...
-         Stopping [0;1;39mTPM PCR Barrier (User)[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mLoad JSON user/group Records from Credentials[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mNetwork Management[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Resolve Hook Socket[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPreparation for Network[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Metrics Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Varlink Socket[0m.
-[[0;32m  OK  [0m] Closed [0;1;39mNetwork Management Netlink Socket[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mGenerate Network Units from Kernel Command Line[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Activation[0m.
-         Stopping [0;1;39mHome Area Manager[0m...
-[[0;32m  OK  [0m] Stopped [0;1;39mTPM PCR Barrier (User)[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote Encrypted Volumes[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mRemote File Systems[0m.
-[[0;32m  OK  [0m] Stopped [0;1;39mHome Area Manager[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mBasic System[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mPath Units[0m.
-[[0;32m  OK  [0m] Stopped target [0;1;39mSlice Units[0m.
-[[0;32m  OK  [0m] Removed slice [0;1;39mUser and Session Slice[0m.
          Stopping [0;1;39mD-Bus System Message Bus[0m...
          Stopping [0;1;39mTPM PCR Barrier (Initialization)[0m...
 [[0;32m  OK  [0m] Stopped [0;1;39mD-Bus System Message Bus[0m.
@@ -720,8 +707,8 @@ enclave-installer: done; poweroffing
 [[0;32m  OK  [0m] Unmounted [0;1;39m/sysroot[0m.
 [[0;32m  OK  [0m] Unmounted [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Unmounted [0;1;39m/run/enclave-payload[0m.
-[[0;1;31mFAILED[0m] Failed unmounting [0;1;39m/var[0m.
 [[0;32m  OK  [0m] Unmounted [0;1;39mTemporary Directory /tmp[0m.
+[[0;1;31mFAILED[0m] Failed unmounting [0;1;39m/var[0m.
 [[0;32m  OK  [0m] Unset automount [0;1;39mEFI System Partition Automount[0m.
 [[0;32m  OK  [0m] Stopped target [0;1;39mSwaps[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mUnmount All Filesystems[0m.
@@ -737,6 +724,6 @@ enclave-installer: done; poweroffing
 [[0;32m  OK  [0m] Reached target [0;1;39mLate Shutdown Services[0m.
 [[0;32m  OK  [0m] Finished [0;1;39mSystem Power Off[0m.
 [[0;32m  OK  [0m] Reached target [0;1;39mSystem Power Off[0m.
-]3008;end=76566ef94c834636871091feaf3aa6d4\[   95.011543] (sd-umount)[2194]: Failed to unmount /run/shutdown/mounts/4ba69c3088dc93cf: Device or resource busy
-[   95.058371] systemd-shutdown[1]: Unable to finalize remaining file systems, ignoring.
-[   95.075631] reboot: Power down
+]3008;end=b258cbcab5cc497b8f16d3141052aa35\[  142.367147] (sd-umount)[2544]: Failed to unmount /run/shutdown/mounts/e0ff4dc8ce504f1e: Device or resource busy
+[  142.421692] systemd-shutdown[1]: Unable to finalize remaining file systems, ignoring.
+[  142.441129] reboot: Power down
