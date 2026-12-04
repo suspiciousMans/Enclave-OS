@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"net"
 	"net/url"
 	"os"
 	"path"
@@ -128,14 +129,31 @@ func LoadConfig(p string) (*Config, error) {
 // entry is a host ("api.openai.com", any port) or host:port; nothing is
 // implicit, not loopback and not a name that merely looks internal. Entries are
 // normalised at load (LoadConfig), so matching here is two lookups.
+//
+// A cloud target must be https unless it is loopback: the provider key is in the
+// request headers, and over plain http it would leave the box in cleartext. The
+// loopback exception is the demo's provider stand-in on one machine.
 func (c *Config) Attest(target *url.URL) error {
-	if c.Egress != nil {
-		host, name := strings.ToLower(target.Host), strings.ToLower(target.Hostname())
-		if slices.Contains(c.Egress.Allow, host) || slices.Contains(c.Egress.Allow, name) {
-			return nil
-		}
+	if target == nil {
+		return fmt.Errorf("egress target is nil")
 	}
-	return fmt.Errorf("egress target %q is not attested in egress.allow", target.Host)
+	host, name := strings.ToLower(target.Host), strings.ToLower(target.Hostname())
+	if c.Egress == nil || (!slices.Contains(c.Egress.Allow, host) && !slices.Contains(c.Egress.Allow, name)) {
+		return fmt.Errorf("egress target %q is not attested in egress.allow", target.Host)
+	}
+	if target.Scheme != "https" && !loopbackHost(target.Hostname()) {
+		return fmt.Errorf("egress target %q must be https: the provider key would leave in cleartext", target.Host)
+	}
+	return nil
+}
+
+// loopbackHost reports whether host is the loopback interface or localhost.
+func loopbackHost(host string) bool {
+	if host == "localhost" {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 type Decision struct {

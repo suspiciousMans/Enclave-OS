@@ -38,9 +38,11 @@ func TestEgressIsRefusedNotIgnored(t *testing.T) {
 	}
 }
 
-func TestMountCannotEscapeThroughSymlink(t *testing.T) {
+func TestMountEscape(t *testing.T) {
 	dir := t.TempDir()
-	work := filepath.Join(dir, "var/lib/enclave/work")
+	mountRoots = []string{dir}
+	t.Cleanup(func() { mountRoots = []string{"/var/lib/enclave", "/srv"} })
+	work := filepath.Join(dir, "work")
 	if err := os.MkdirAll(work, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -50,9 +52,63 @@ func TestMountCannotEscapeThroughSymlink(t *testing.T) {
 	}
 	m := &Manifest{Name: "m1", Image: "x", Isolation: "gvisor", DataClass: "local-only",
 		Limits: Limits{CPU: "1", Memory: "1G", Timeout: "1m"}}
-	m.Mounts = []Mount{{Host: filepath.Join(work, "escape"), Path: "/data"}}
-	if _, err := safeMountHost(m.Mounts[0].Host); err == nil {
-		t.Fatal("a symlink out of the work dir must not be mountable")
+	// The linked dir and a leaf under it that does not exist yet: both resolve
+	// out of the tree, so neither may be mounted.
+	for name, host := range map[string]string{
+		"a symlinked dir":         filepath.Join(work, "escape"),
+		"a missing leaf under it": filepath.Join(work, "escape", "tmp"),
+	} {
+		m.Mounts = []Mount{{Host: host, Path: "/data"}}
+		if _, err := RunCommand(m, "r1"); err == nil {
+			t.Errorf("%s must not be mountable", name)
+		}
+	}
+	// A leaf that does not exist yet, inside the tree, is fine.
+	m.Mounts = []Mount{{Host: filepath.Join(work, "new"), Path: "/data"}}
+	if _, err := RunCommand(m, "r1"); err != nil {
+		t.Fatalf("a new leaf inside the tree should be allowed: %v", err)
+	}
+}
+
+func TestEnsureAgentNetwork(t *testing.T) {
+	dir := t.TempDir()
+	state, logPath := filepath.Join(dir, "state"), filepath.Join(dir, "calls")
+	if err := os.MkdirAll(state, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	// A stand-in podman that records what it was asked and keeps the bridge in
+	// two marker files. A bridge from before this rule is "exists" without
+	// "internal".
+	script := "#!/bin/sh\necho \"$@\" >> '" + logPath + "'\ncase \"$1 $2\" in\n" +
+		"'network exists') [ -f '" + state + "/exists' ] && exit 0 || exit 1 ;;\n" +
+		"'network inspect') [ -f '" + state + "/internal' ] && echo true || echo false ;;\n" +
+		"'network rm') rm -f '" + state + "/exists' '" + state + "/internal' ;;\n" +
+		"'network create') touch '" + state + "/exists' '" + state + "/internal' ;;\n" +
+		"esac\n"
+	if err := os.WriteFile(filepath.Join(dir, "podman"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
+	if err := os.WriteFile(filepath.Join(state, "exists"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := EnsureAgentNetwork(); err != nil {
+		t.Fatalf("a bridge without --internal should be replaced: %v", err)
+	}
+	calls, _ := os.ReadFile(logPath)
+	if !strings.Contains(string(calls), "network rm "+AgentNetwork) || !strings.Contains(string(calls), "network create --internal") {
+		t.Fatalf("expected rm then create --internal, got:\n%s", calls)
+	}
+	// Now it is internal: kept as-is, not recreated.
+	if err := os.WriteFile(logPath, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := EnsureAgentNetwork(); err != nil {
+		t.Fatal(err)
+	}
+	calls, _ = os.ReadFile(logPath)
+	if strings.Contains(string(calls), "network rm") || strings.Contains(string(calls), "network create") {
+		t.Fatalf("an internal bridge must be kept, got:\n%s", calls)
 	}
 }
 

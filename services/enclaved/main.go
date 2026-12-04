@@ -63,13 +63,10 @@ func main() {
 		}
 		defer a.Close()
 		// --internal: no NAT, no route off the box. The agent reaches the gateway
-		// on the host side of the bridge and nothing else.
-		if exec.Command("podman", "network", "exists", AgentNetwork).Run() != nil {
-			if b, err := exec.Command("podman", "network", "create", "--internal", "--subnet", AgentSubnet, "--gateway", AgentGatewayIP, AgentNetwork).CombinedOutput(); err != nil {
-				log.Fatalf("create network: %v: %s", err, b)
-			}
-		} else if b, err := exec.Command("podman", "network", "inspect", "--format", "{{.Internal}}", AgentNetwork).Output(); err == nil && strings.TrimSpace(string(b)) != "true" {
-			log.Printf("WARNING: network %s already exists without --internal, so agents have internet access; delete it (podman network rm %s) to fix", AgentNetwork, AgentNetwork)
+		// on the host side of the bridge and nothing else. A bridge from an older
+		// build is replaced, not used (see EnsureAgentNetwork).
+		if err := EnsureAgentNetwork(); err != nil {
+			log.Fatal(err)
 		}
 		a.Append("enclaved", "agent.start", map[string]any{"agent": m.Name, "run": runID, "isolation": m.Isolation})
 		c := exec.Command(cmd[0], cmd[1:]...)

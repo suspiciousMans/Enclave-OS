@@ -282,6 +282,22 @@ func TestAttestedEgress(t *testing.T) {
 	}
 }
 
+func TestAttestRequiresHTTPS(t *testing.T) {
+	c := &Config{Egress: &Egress{Allow: []string{"api.example.com", "127.0.0.1:8082"}}}
+	if err := c.Attest(mustURL(t, "https://api.example.com/v1")); err != nil {
+		t.Fatalf("https to an allowed host must pass: %v", err)
+	}
+	if err := c.Attest(mustURL(t, "http://api.example.com/v1")); err == nil || !strings.Contains(err.Error(), "https") {
+		t.Fatalf("plain http to a remote host must be refused: %v", err)
+	}
+	if err := c.Attest(mustURL(t, "http://127.0.0.1:8082/v1")); err != nil {
+		t.Fatalf("loopback http (the demo stand-in) must pass: %v", err)
+	}
+	if err := c.Attest(nil); err == nil {
+		t.Fatal("a nil target must be refused")
+	}
+}
+
 func mustURL(t *testing.T, s string) *url.URL {
 	t.Helper()
 	u, err := url.Parse(s)

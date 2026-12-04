@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 )
@@ -12,8 +13,10 @@ import (
 // gateway socket and gets no provider keys.
 //
 // Two rules are enforced here rather than trusted from the manifest:
-//   - a mount host must resolve (symlinks and all) inside /var/lib/enclave or
-//     /srv, so a symlink planted in the work dir can't mount the host's /;
+//   - a mount host must resolve (its deepest existing ancestor, symlinks and
+//     all) inside /var/lib/enclave or /srv, so a symlink planted in the work
+//     dir can't mount the host's /, not even through a leaf that doesn't exist
+//     yet;
 //   - an agent may not declare egress, because the agent network has no route
 //     off the box. Declaring egress used to add a label that nothing read,
 //     which looked like a promise and wasn't one.
@@ -60,32 +63,73 @@ func RunCommand(m *Manifest, runID string) ([]string, error) {
 	return append(args, m.Command...), nil
 }
 
-// safeMountHost resolves a manifest mount host and re-checks it, so a symlink
-// under /var/lib/enclave can't point the mount somewhere else.
+// mountRoots are the trees an agent may mount from. Only tests replace this,
+// and only with a temporary tree.
+var mountRoots = []string{"/var/lib/enclave", "/srv"}
+
+// safeMountHost resolves a manifest mount host and re-checks the resolved path,
+// so a symlink under /var/lib/enclave can't point the mount somewhere else.
+//
+// The deepest part that exists is what gets resolved, then the rest is put back
+// on top: a container may mount a leaf that will be created, but not under a
+// parent that resolves outside an allowed tree.
 func safeMountHost(host string) (string, error) {
 	clean := filepath.Clean(host)
 	if !allowedMount(clean) {
-		return "", fmt.Errorf("mount %q outside /var/lib/enclave or /srv", host)
+		return "", fmt.Errorf("mount %q outside %s", host, strings.Join(mountRoots, ", "))
 	}
-	real, err := filepath.EvalSymlinks(clean)
-	if err != nil {
-		// Not there yet: containers can mount a path that will be created, but
-		// only inside an allowed tree.
-		return clean, nil
+	existing, rest := clean, ""
+	for {
+		real, err := filepath.EvalSymlinks(existing)
+		if err == nil {
+			resolved := filepath.Join(real, rest)
+			if !allowedMount(resolved) {
+				return "", fmt.Errorf("mount %q resolves to %q, outside %s", host, resolved, strings.Join(mountRoots, ", "))
+			}
+			return resolved, nil
+		}
+		if !os.IsNotExist(err) {
+			return "", fmt.Errorf("mount %q: %w", host, err)
+		}
+		parent := filepath.Dir(existing)
+		if parent == existing {
+			return "", fmt.Errorf("mount %q: no existing ancestor inside %s", host, strings.Join(mountRoots, ", "))
+		}
+		rest = filepath.Join(filepath.Base(existing), rest)
+		existing = parent
 	}
-	if !allowedMount(real) {
-		return "", fmt.Errorf("mount %q resolves to %q, outside /var/lib/enclave or /srv", host, real)
-	}
-	return real, nil
 }
 
 func allowedMount(p string) bool {
-	for _, root := range []string{"/var/lib/enclave", "/srv"} {
+	for _, root := range mountRoots {
 		if p == root || strings.HasPrefix(p, root+"/") {
 			return true
 		}
 	}
 	return false
+}
+
+// EnsureAgentNetwork makes the shared agent bridge exist with --internal, so an
+// agent reaches the gateway and nothing else. A bridge left over without
+// --internal (from before this rule, or created by hand) is replaced: keeping
+// it would give agents a route off the box, and a warning is not a control.
+func EnsureAgentNetwork() error {
+	if exec.Command("podman", "network", "exists", AgentNetwork).Run() == nil {
+		internal := false
+		if b, err := exec.Command("podman", "network", "inspect", "--format", "{{.Internal}}", AgentNetwork).Output(); err == nil {
+			internal = strings.TrimSpace(string(b)) == "true"
+		}
+		if internal {
+			return nil
+		}
+		if b, err := exec.Command("podman", "network", "rm", AgentNetwork).CombinedOutput(); err != nil {
+			return fmt.Errorf("network %s exists without --internal and could not be replaced: %v: %s", AgentNetwork, err, b)
+		}
+	}
+	if b, err := exec.Command("podman", "network", "create", "--internal", "--subnet", AgentSubnet, "--gateway", AgentGatewayIP, AgentNetwork).CombinedOutput(); err != nil {
+		return fmt.Errorf("create network: %v: %s", err, b)
+	}
+	return nil
 }
 
 // AgentNetwork is the bridge all agent containers share. It is created with
