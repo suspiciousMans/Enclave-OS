@@ -13,9 +13,8 @@ Finishing writes `/var/lib/enclave/setup.json` and the service never starts agai
 Secrets go to commands on stdin, never on the command line, and are dropped from memory after finishing.
 Try it without changing anything: `enclave-setup -dry-run -root <dir>`.
 
-Not yet: desktop (GNOME/KDE) boxes have no user to log in as before setup, so for now set them up from another
-computer with the PIN. A kiosk session on first boot is the follow-up. The page is plain HTTP on the local network
-during setup only.
+Desktop (GNOME/KDE) boxes show the wizard full-screen on the box itself at first boot (`enclave-setup-kiosk`, a locked-down browser with no login), then switch to the normal login screen once setup is finished. Untested on real display hardware so far; if the screen stays blank, set the box up from another computer with the PIN.
+The page is plain HTTP on the local network during setup only.
 
 ## Staff sign-in (`enclave-sso`, `/etc/enclave/sso.json`)
 

@@ -1,0 +1,29 @@
+[Unit]
+Description=Enclave first-boot setup wizard on this machine's own screen (desktop boxes)
+# Same conditions as enclave-setup.service: not once setup is done, not when
+# locked, not on an installer USB. The login screen waits behind it.
+ConditionPathExists=!/var/lib/enclave/setup.json
+ConditionPathExists=!/var/lib/enclave/lock
+ConditionPathExists=!/dev/disk/by-partlabel/ENCLAVE-PAYLOAD
+BindsTo=enclave-setup.service
+After=enclave-setup.service systemd-user-sessions.service getty@tty1.service
+Conflicts=getty@tty1.service
+Before=display-manager.service
+
+[Service]
+User=enclave-kiosk
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty-fail
+StandardOutput=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+# The wizard opens without a PIN on this machine's own screen (loopback).
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do curl -fs -o /dev/null http://127.0.0.1:8090/ && exit 0; sleep 1; done; exit 1'
+ExecStart=/usr/bin/cage -s -- /usr/bin/chromium --kiosk --no-first-run --disable-translate --user-data-dir=/tmp/enclave-kiosk --ozone-platform=wayland http://127.0.0.1:8090/
+# When the wizard finishes (enclave-setup exits, setup.json exists) hand the
+# screen to the normal login. The display manager's own condition decides.
+ExecStopPost=+-/usr/bin/systemctl start --no-block display-manager.service
+
+[Install]
+WantedBy=graphical.target
