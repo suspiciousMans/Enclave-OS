@@ -116,7 +116,7 @@ func (s *Server) buildSteps() []step {
 		{ID: "fleet", Title: "Connect", Show: func() bool { return s.Mach.FleetMode != "airgapped" }, Save: func(r *http.Request) error {
 			a.EnrollCode = field(r, "enroll")
 			if a.EnrollCode == "" && s.mustFleet() {
-				return errors.New("This machine's policy needs it connected. Ask your Enclave contact for the code")
+				return errors.New("This machine's policy needs it connected. Ask your fleet administrator for the code")
 			}
 			if a.EnrollCode != "" && !regexp.MustCompile(`^[0-9a-f]{48}$`).MatchString(a.EnrollCode) {
 				return errors.New("That code doesn't look right: it is 48 letters and numbers")
@@ -149,7 +149,7 @@ func (s *Server) buildSteps() []step {
 				return nil
 			case "fleet":
 				if a.EnrollCode == "" {
-					return errors.New("Backing up to Enclave needs the machine connected (previous step)")
+					return errors.New("Backing up to your fleet server needs the machine connected (previous step)")
 				}
 			case "dir":
 				if !strings.HasPrefix(a.BackupDir, "/") || strings.Contains(a.BackupDir, "..") {
@@ -213,7 +213,7 @@ func (s *Server) summary() [][2]string {
 		out = append(out, [2]string{"Staff sign-in", "Accounts on this machine"})
 	}
 	if s.Mach.FleetMode != "airgapped" {
-		out = append(out, [2]string{"Connected to Enclave", map[bool]string{true: "yes", false: "no"}[a.EnrollCode != ""]})
+		out = append(out, [2]string{"Connected to your fleet", map[bool]string{true: "yes", false: "no"}[a.EnrollCode != ""]})
 	}
 	if s.cloudOK() {
 		k := []string{}
@@ -228,7 +228,7 @@ func (s *Server) summary() [][2]string {
 		}
 		out = append(out, [2]string{"Cloud keys", strings.Join(k, ", ")})
 	}
-	b := map[string]string{"off": "off", "fleet": "nightly, to Enclave (encrypted)", "dir": "nightly, to " + a.BackupDir + " (encrypted)"}[a.BackupDest]
+	b := map[string]string{"off": "off", "fleet": "nightly, to your fleet server (encrypted)", "dir": "nightly, to " + a.BackupDir + " (encrypted)"}[a.BackupDest]
 	out = append(out, [2]string{"Backups", b})
 	out = append(out, [2]string{"Disk", map[bool]string{true: "encrypted, opens with this machine's security chip; recovery key written down", false: "not encrypted"}[s.Mach.Disk.Encrypted]})
 	m := "use what is on the machine"

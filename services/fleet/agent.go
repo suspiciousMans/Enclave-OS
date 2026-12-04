@@ -18,7 +18,7 @@ import (
 
 // AgentConfig is /etc/enclave/fleet.json, written from client.json's fleet block.
 type AgentConfig struct {
-	Mode            string   `json:"mode"` // hosted | onprem | airgapped
+	Mode            string   `json:"mode"` // onprem | airgapped (the client runs the control plane; Enclave hosts none)
 	ControlPlane    string   `json:"control_plane"`
 	EnrollTokenFile string   `json:"enroll_token_file"`
 	StateDir        string   `json:"state_dir"`

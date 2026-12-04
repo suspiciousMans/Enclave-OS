@@ -18,7 +18,7 @@
   "fleet": {
     "mode": "onprem",
     "control_plane": "http://fleet.pilot.internal:8443",
-    "_modes": "hosted | onprem | airgapped",
+    "_modes": "onprem (the client runs its own fleet server) | airgapped",
     "offline_lock_days": 0
   },
   "sso": null,

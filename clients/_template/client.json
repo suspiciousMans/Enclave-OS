@@ -16,9 +16,9 @@
   "_policy_packs": "baseline | hipaa-lockdown | airgapped (see /usr/share/enclave/policy-packs)",
   "harness_bundle": null,
   "fleet": {
-    "mode": "hosted",
-    "control_plane": "https://fleet.enclave.example",
-    "_modes": "hosted | onprem | airgapped",
+    "mode": "onprem",
+    "control_plane": "https://fleet.example.internal",
+    "_modes": "onprem (the client runs its own fleet server) | airgapped",
     "offline_lock_days": 0
   },
   "sso": null,

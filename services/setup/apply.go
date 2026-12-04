@@ -89,7 +89,7 @@ func (s *Server) Finish() []Result {
 	}
 
 	if a.EnrollCode != "" {
-		do("Connect to Enclave", func() error {
+		do("Connect to your fleet", func() error {
 			if err := s.write("var/lib/enclave-fleet/enroll-token", a.EnrollCode+"\n", 0o600); err != nil {
 				return err
 			}

@@ -92,7 +92,7 @@ func TestRemoteCommands(t *testing.T) {
 	os.WriteFile(tokFile, []byte(tok), 0o600)
 	root := fakeRoot(t)
 	run := &fakeRunner{booted: "reg/x:1"}
-	a := &Agent{Cfg: AgentConfig{Mode: "hosted", ControlPlane: ts.URL, EnrollTokenFile: tokFile, StateDir: filepath.Join(dir, "agent"), Root: root, Lockdown: "lockdown"},
+	a := &Agent{Cfg: AgentConfig{Mode: "onprem", ControlPlane: ts.URL, EnrollTokenFile: tokFile, StateDir: filepath.Join(dir, "agent"), Root: root, Lockdown: "lockdown"},
 		Run: run, HTTP: http.DefaultClient, Now: time.Now, Log: t.Logf}
 	if _, err := a.Once(); err != nil {
 		t.Fatal(err)
@@ -170,7 +170,7 @@ func TestOfflineLock(t *testing.T) {
 	dir := t.TempDir()
 	run := &fakeRunner{}
 	now := time.Now()
-	a := &Agent{Cfg: AgentConfig{Mode: "hosted", ControlPlane: "http://127.0.0.1:1", StateDir: dir, Root: fakeRoot(t), OfflineLockDays: 7, Lockdown: "lockdown", EnrollTokenFile: filepath.Join(dir, "none")},
+	a := &Agent{Cfg: AgentConfig{Mode: "onprem", ControlPlane: "http://127.0.0.1:1", StateDir: dir, Root: fakeRoot(t), OfflineLockDays: 7, Lockdown: "lockdown", EnrollTokenFile: filepath.Join(dir, "none")},
 		Run: run, HTTP: &http.Client{Timeout: time.Second}, Now: func() time.Time { return now }, Log: t.Logf}
 	os.WriteFile(filepath.Join(dir, "device.json"), []byte(`{"device_id":"dev-000000000000","secret":"x"}`), 0o600)
 	a.saveJSON("state.json", agentState{LastContact: now.Add(-3 * 24 * time.Hour)})
