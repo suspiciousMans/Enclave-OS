@@ -106,8 +106,10 @@ nftables accept bound to both bridge and subnet, and the agent-network doc.
   under a dangling link refused; a new leaf inside allowed), the two
   `TestEnsureAgentNetwork` cases, `TestAttestRequiresHTTPS`, and the restored
   policy reload/persistence suite (all PASS, none skipped).
-- `sudo unshare -rn nft -c -f base/rootfs/etc/nftables.conf` — parses and
-  loads the ruleset in a throwaway network namespace (also run in CI now).
+- `sudo unshare -rn nft -c -f base/rootfs/etc/nftables.conf` — parsed the
+  ruleset in a throwaway network namespace on the local box; `nft -c` is
+  check mode, so nothing was loaded. CI runs the check-mode form as root
+  (`sudo nft -c -f`, `3e275a4`).
 - Not run: the bootc image build, Secure Boot signing, a live kernel's live
   firewall, or a real GPU box. The ruleset was never applied to a running
   kernel, and `demo/console-demo.sh` needs the console branch as well, so it
