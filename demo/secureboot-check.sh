@@ -44,5 +44,11 @@ step "Services"
 systemctl is-active enclave-gateway enclave-hwdetect sshd
 systemctl --failed --no-legend
 check "No failed units" '[[ -z $(systemctl --failed --no-legend) ]]'
+if [[ -n $(systemctl --failed --no-legend) ]]; then
+  step "Why: failed units"
+  for u in $(systemctl --failed --no-legend --plain | awk '{print $1}'); do journalctl -u "$u" --no-pager -n 30 2>&1 | tail -30; done
+  systemctl is-active nftables.service
+  nft list chain inet enclave input 2>&1
+fi
 echo
 [[ $fail == 0 ]] && echo "RESULT: PASS" || echo "RESULT: FAIL"
