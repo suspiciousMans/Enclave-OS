@@ -186,9 +186,10 @@ ends at
 `enclave-provider-stub`, a loopback stand-in, so a real hosted provider is
 still unproven.
 
-Gateway enforcement and attested egress land with `security/egress-hardening`
-first; `demo/console-demo.sh` passes that PR's gateway flags too, so the demo
-runs once both branches are in.
+Gateway enforcement and attested egress landed with
+`security/egress-hardening` on `main` (the merge also gave both client images
+the `egress.allow` their routes need); `demo/console-demo.sh` passes that
+PR's gateway flags too, so the demo runs once this branch is in.
 
 Not built yet: the installer ISO on real hardware, `sbctl` keys, AppArmor
 profiles, vLLM, MCP tools, the approval UI, Tetragon, spend caps, SIEM export,

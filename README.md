@@ -103,9 +103,10 @@ that verified class map is persisted so a restart with the bundle gone still
 enforces it rather than trusting the deployed files.
 
 The cloud-path, data-class and Harness-verification results above need the
-gateway hardening in `security/egress-hardening`, which lands first; this
-branch alone builds and serves the console, but `demo/console-demo.sh` passes
-that PR's new gateway flags and needs it too.
+gateway hardening in `security/egress-hardening`, which landed on `main`
+first; this branch adds the console on top, and `demo/console-demo.sh` passes
+that PR's new gateway flags. The hardening also needed `egress.allow` in both
+client images, which the merge added.
 
 Not proven, and not claimed: booting on real hardware, Secure Boot keys,
 AppArmor profiles, a live Plasma/GNOME session with the wallpaper, real fleet
