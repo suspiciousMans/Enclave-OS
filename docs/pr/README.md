@@ -15,9 +15,11 @@ directly, and their records live here.
 2. [console-harness-branding.md](console-harness-branding.md) — the box
    console, the Harness bundle format and installer, the provider stub,
    branding/desktops, the console demo and its docs. Merged as `274263f`;
-   `75285d3` then removed the screenshot tooling the branch still
-   carried, and `c37e13b`/`a9e1b94` made the demo fail honestly when
-   llama.cpp or the gateway is missing.
+   `75285d3` then removed the screenshot tooling the branch still carried,
+   `f302aa8` dropped the committed `demo-output/` cockpit screenshots and
+   stopped CI committing demo output back to the branch, and
+   `c37e13b`/`a9e1b94` made the demo fail honestly when llama.cpp or the
+   gateway is missing.
 
 The hardening branch landed first; the console builds on it. The two share
 only `services/harness/` and a byte-identical `docs/harness.md`, so either
