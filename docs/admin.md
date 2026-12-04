@@ -11,7 +11,7 @@ Workspace), connection code for the fleet, cloud keys (only if the client and po
 backups with the recovery code, and the model download. Steps the policy pack requires can't be skipped.
 Finishing writes `/var/lib/enclave/setup.json` and the service never starts again.
 Secrets go to commands on stdin, never on the command line, and are dropped from memory after finishing.
-Try it without changing anything: `enclave-setup -dry-run -root <dir>` (see `demo/ui-demo.sh`).
+Try it without changing anything: `enclave-setup -dry-run -root <dir>`.
 
 Not yet: desktop (GNOME/KDE) boxes have no user to log in as before setup, so for now set them up from another
 computer with the PIN. A kiosk session on first boot is the follow-up. The page is plain HTTP on the local network

@@ -1,7 +1,7 @@
 name: demo
 
 # Builds the Enclave OS image, installs it to a disk, boots it in QEMU/KVM,
-# runs demo/vm-demo.sh inside, and commits screenshots + logs to demo-output/.
+# runs demo/vm-demo.sh inside, and commits its transcript and logs to demo-output/.
 on:
   workflow_dispatch:
 
@@ -94,15 +94,6 @@ jobs:
         run: |
           SSH="ssh -i work/key -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@localhost"
           $SSH bash /tmp/vm-demo.sh 2>&1 | tee "$OUT/transcript.txt"
-
-      - name: Screenshots
-        if: always()
-        run: |
-          echo "screendump $PWD/work/console.ppm" | sudo socat - UNIX-CONNECT:work/mon.sock || true
-          sleep 2; [ -f work/console.ppm ] && convert work/console.ppm "$OUT/vm-console.png" || true
-          npm i --silent --no-save playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
-          node demo/screenshots.mjs "$OUT" || true
-          ls -la "$OUT"
 
       - name: Export VM disk for Windows (Hyper-V VHDX, VirtualBox/VMware VMDK)
         id: export
