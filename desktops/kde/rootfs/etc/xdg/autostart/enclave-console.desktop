@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Enclave console
+Comment=Open this machine's console on login
+Exec=sh -c 'sleep 3; command -v xdg-open >/dev/null && xdg-open http://127.0.0.1:8099'
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

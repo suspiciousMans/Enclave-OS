@@ -14,7 +14,8 @@ COPY base/scripts/ /scripts/
 FROM docker.io/library/golang:1.24 AS services
 WORKDIR /src
 COPY services/ .
-RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
+RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-ui ./enclave-ui \
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclaved ./enclaved \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-hwdetect ./hwdetect \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-fleet-agent ./fleet-agent \
@@ -22,7 +23,10 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/enclave-gateway ./gateway \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-backup ./enclave-backup \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-sso ./enclave-sso \
  && CGO_ENABLED=0 go build -trimpath -o /out/enclave-policy ./enclave-policy \
- && CGO_ENABLED=0 go build -trimpath -o /out/enclave-setup ./enclave-setup
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-setup ./enclave-setup \
+ && CGO_ENABLED=0 go build -trimpath -o /out/enclave-harness ./enclave-harness
+# enclave-provider-stub is deliberately not built into the image: it is a local
+# stand-in for a hosted provider, used only by the demo.
 
 FROM ${CACHY_IMAGE} AS cachy
 
@@ -56,6 +60,9 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/20-packages.sh 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/30-extras.sh
 
 COPY --from=services /out/ /usr/bin/
+# Brand assets (wallpaper, mark) live in the repo so desktop layers and the
+# installer can use the same files.
+COPY assets/brand/wallpaper.png assets/brand/mark.svg /usr/share/enclave/brand/
 COPY base/rootfs/ /
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx /ctx/scripts/40-configure.sh "${DEMO}"

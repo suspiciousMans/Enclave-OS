@@ -1,0 +1,21 @@
+{
+  "_doc": "Enclave console (services/enclave-ui). Listens on loopback only: on a desktop box the session opens it, on a headless box use an SSH tunnel or a client overlay that widens `listen`. The sign-in token is made at first start and kept at /var/lib/enclave/ui/admin-token (0600).",
+  "listen": "127.0.0.1:8099",
+  "gateway": "http://127.0.0.1:8088",
+  "fleet": "http://127.0.0.1:8443",
+  "agents_dir": "/etc/enclave/agents",
+  "models_dir": "/var/lib/enclave/models",
+  "hardware_env": "/run/enclave/hardware.env",
+  "audit_logs": ["/var/lib/enclave-gateway/audit.jsonl", "/var/lib/enclave/audit.jsonl"],
+  "policy_root": "/",
+  "packs_dir": "/usr/share/enclave/policy-packs",
+  "backup_stamp": "/var/lib/enclave/backup/last",
+  "client_json": "/usr/share/enclave/client.json",
+  "harness_dir": "/usr/share/enclave/harness",
+  "harness_key": "/etc/enclave/harness.pub",
+  "allow_hosts": ["gateway.enclave", "fleet.enclave"],
+  "admin_token_file": "/var/lib/enclave/ui/admin-token",
+  "session_key_file": "/var/lib/enclave/ui/session-key",
+  "fleet_admin_token_file": "/var/lib/enclave-fleetd/admin-token",
+  "boot_image_cmd": "bootc"
+}

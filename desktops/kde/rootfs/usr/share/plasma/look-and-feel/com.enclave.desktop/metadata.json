@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Id": "com.enclave.desktop",
+    "Name": "Enclave",
+    "Description": "Enclave OS defaults: dark Plasma, the Enclave wallpaper.",
+    "Version": "1.0",
+    "License": "MIT",
+    "Authors": [{ "Name": "Enclave" }]
+  },
+  "X-Plasma-APIVersion": "2"
+}

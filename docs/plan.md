@@ -154,10 +154,53 @@ Hardware we test every release: one NVIDIA box, one AMD (Strix Halo) box, one In
 26. Fine-tuning / LoRA jobs on-box
 27. Long-term snapshot track (slower promotion) for cautious clients
 
+### Where the code stands
+
+Implemented and running today — [docs/console.md](console.md) shows it, and
+`demo/console-demo.sh up` runs it:
+
+- base image with bootc, health-check rollback and date-pinned snapshots;
+- `enclave-hwdetect` sizing the model from the real PCI bus and `/proc`;
+- llama.cpp serving `local/default`; the gateway routing local vs provider by a
+data class taken **from the agent manifest** — a request may narrow it, never
+widen it, and a refused widening is logged as `class.widen-refused`; cloud
+egress fails closed if the audit entry can't be written;
+- `enclaved`: manifests → sandboxed runs, on an `--internal` network, with
+`egress` declarations refused and symlink-safe mount checks;
+- policy packs and `enclave-policy check`, the hash-chained audit log, encrypted
+backups with a printed recovery code, fleet agent and control plane, setup
+wizard, staff SSO, and the console (item 8);
+- **attested egress**: a cloud backend is only dialled if its host is named in
+  the gateway's `egress.allow`, and the three outcomes — served, clamped,
+  refused — are three different, verifiable entries in the chain;
+- **Harness bundles**: `enclave-harness` hashes every bundle file into a
+  manifest signed by a pinned ed25519 key, refuses any tree that does not match
+  it, installs only the declared CLI and agents, and the console checks the
+  result (9/9 on an installed machine, 6/9 on a bare VM); the gateway verifies
+  the deployed agents and
+  reloads them on change without a restart, keeping last-known-good on drift;
+- the brand: wallpaper, mark, and the console itself.
+
+Exercised on a running stack by `demo/console-demo.sh`. The cloud path there
+ends at
+`enclave-provider-stub`, a loopback stand-in, so a real hosted provider is
+still unproven.
+
+Gateway enforcement and attested egress land with `security/egress-hardening`
+first; `demo/console-demo.sh` passes that PR's gateway flags too, so the demo
+runs once both branches are in.
+
+Not built yet: the installer ISO on real hardware, `sbctl` keys, AppArmor
+profiles, vLLM, MCP tools, the approval UI, Tetragon, spend caps, SIEM export,
+ARM64, and the desktop agent assistant. The wallpaper has not been seen on a
+live Plasma/GNOME session. Nothing above claims those.
+
 ## 7. Interface with Enclave Harness
 The Harness is the per-client layer (tools, workflows, skills, connectors). The OS is the platform it runs on. The contract between them:
 - **Agent API:** submit, update, start and stop agent manifests, and stream run events.
 - **Model API:** the gateway endpoints. The Harness never sees provider keys.
+- **Data classes:** the manifest decides, not the request. The full contract is
+  [docs/harness.md](harness.md), and the console checks a box against it.
 - **Tool registry:** the Harness ships its connectors as signed MCP servers (OCI images), and the OS runs and confines them.
 - **Policy/Audit API:** the Harness declares the permissions it needs, the OS enforces them, and both read the same audit log.
 - **Packaging:** a Harness release is a signed bundle (OCI artifact) that the fleet agent installs. It never modifies the OS image.

@@ -1,0 +1,4 @@
+# New Plasma users start on the Enclave look, not the distributor default.
+[KDE]
+LookAndFeelPackage=com.enclave.desktop
+SingleClick=false

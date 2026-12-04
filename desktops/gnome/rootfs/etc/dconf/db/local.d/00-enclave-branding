@@ -1,0 +1,9 @@
+# Enclave OS desktop defaults: the wallpaper and a dark shell.
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/enclave/brand/wallpaper.png'
+picture-uri-dark='file:///usr/share/enclave/brand/wallpaper.png'
+picture-options='zoom'
+primary-color='#0a0f16'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
