@@ -52,8 +52,11 @@
   source as well, since an interface not named `podman*` escaped that drop.
   `enclave-gateway.service` now orders after and wants `nftables.service`. The
   boot health check and `demo/vm-demo.sh` now fail when the ruleset is not
-  loaded, and CI parses it in a throwaway netns. Nothing of this was in the
-  checkpoint.
+  loaded, and CI parses it in check mode as root (`sudo nft -c -f`,
+  `3e275a4`). The namespace form (`sudo unshare -rn`) needed unprivileged
+  user namespaces, which Ubuntu 24.04 restricts on GitHub's runners, so the
+  step was red from the merge (`a8f53b6`) until `3e275a4`; run `47254751837`
+  is the first green build. Nothing of this was in the checkpoint.
 - The `tmpfiles` state directories stay with systemd: `enclave-gateway.service`
   and `enclave-fleetd.service` already declare `StateDirectory=` with
   `DynamicUser=yes`, so no `tmpfiles` entry is needed for them.
@@ -76,7 +79,9 @@ console's Harness page reports. Its README and `docs/plan.md` say so.
 The two branches had no conflicting files (the merge form of the day,
 `git merge-tree --write-tree --merge-base=main`, exited 0 with no
 `CONFLICT`), so the console could follow immediately. Both branches are
-merged and deleted now, so neither form can be re-run; read them by SHA
+merged and deleted locally; their remote copies still wait for deletion at
+`https://github.com/suspiciousMans/Enclave-OS/branches` (this workspace has
+no credentials to delete them), so until then they are read by SHA
 (`b82da78` here, `a7f96d0` for the console).
 
 ## Commits
@@ -92,7 +97,8 @@ nftables accept bound to both bridge and subnet, and the agent-network doc.
 ## Checks
 
 - `cd services && go vet ./...` — clean.
-- `gofmt -l .` — clean (`.github/workflows/build.yml` now enforces this).
+- `gofmt -l .` — clean (`.github/workflows/build.yml` now enforces this and
+  the rest of these checks; run `47254751837` is green).
 - `go test ./...` — all packages pass.
 - `go test -race ./gateway ./enclaved ./harness` — pass, including the new
   `TestMountEscape` (symlinked dir, missing leaf under it, dangling link, leaf
