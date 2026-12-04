@@ -49,7 +49,10 @@ func main() {
 			log.Fatalf("no agent %q", flag.Arg(1))
 		}
 		runID := time.Now().UTC().Format("20060102t150405")
-		cmd := RunCommand(m, runID)
+		cmd, err := RunCommand(m, runID)
+		if err != nil {
+			log.Fatal(err)
+		}
 		if *dry {
 			fmt.Println(strings.Join(cmd, " "))
 			return
@@ -59,10 +62,11 @@ func main() {
 			log.Fatal(err)
 		}
 		defer a.Close()
-		if exec.Command("podman", "network", "exists", AgentNetwork).Run() != nil {
-			if b, err := exec.Command("podman", "network", "create", "--subnet", AgentSubnet, "--gateway", AgentGatewayIP, AgentNetwork).CombinedOutput(); err != nil {
-				log.Fatalf("create network: %v: %s", err, b)
-			}
+		// --internal: no NAT, no route off the box. The agent reaches the gateway
+		// on the host side of the bridge and nothing else. A bridge from an older
+		// build is replaced, not used (see EnsureAgentNetwork).
+		if err := EnsureAgentNetwork(); err != nil {
+			log.Fatal(err)
 		}
 		a.Append("enclaved", "agent.start", map[string]any{"agent": m.Name, "run": runID, "isolation": m.Isolation})
 		c := exec.Command(cmd[0], cmd[1:]...)

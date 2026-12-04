@@ -13,5 +13,7 @@
     { "model": "local/*", "backend": "local" },
     { "model": "claude-*", "backend": "anthropic" },
     { "model": "gpt-*", "backend": "openai" }
-  ]
+  ],
+  "_egress_doc": "The only cloud hosts this box may dial. A backend pointed anywhere else is refused before a connection is made, whatever the data class says. An empty list means no cloud egress at all.",
+  "egress": { "allow": ["api.anthropic.com", "api.openai.com"] }
 }

@@ -20,6 +20,9 @@ type Config struct {
 	Destination string   `json:"destination"` // "dir:/path" | "fleet" | "off"
 	Keep        int      `json:"keep"`        // backups kept at the destination
 	KeyCred     string   `json:"key_credential"`
+	// Stamp is the file whose mtime is "the last backup" (the policy pack
+	// checks it, the console shows it). Default: /var/lib/enclave/backup/last.
+	Stamp string `json:"stamp,omitempty"`
 }
 
 // DefaultConfig is what a box backs up unless the client overlay says otherwise:
@@ -33,6 +36,7 @@ func DefaultConfig() Config {
 		Destination: "off",
 		Keep:        7,
 		KeyCred:     "/etc/credstore.encrypted/enclave.backup-key",
+		Stamp:       "/var/lib/enclave/backup/last",
 	}
 }
 
