@@ -3,3 +3,4 @@
 *.qcow2
 /services/bin/
 demo/node_modules/
+/demo-output/

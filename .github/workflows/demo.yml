@@ -124,15 +124,6 @@ jobs:
           retention-days: 30
           compression-level: 0
 
-      - name: Commit demo output
-        if: always()
-        run: |
-          sudo chown -R "$USER" "$OUT"
-          git config user.name "enclave-demo-bot"; git config user.email "actions@users.noreply.github.com"
-          git add -f "$OUT"
-          git commit -m "Demo output from run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull --rebase -X theirs -q origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 5; done
-
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: demo-output, path: demo-output }

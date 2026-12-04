@@ -85,8 +85,10 @@ The demo runs the shipped binaries: `enclave-hwdetect` sizes a model from
 `/proc` and the PCI bus, llama.cpp serves it, `enclave-gateway` routes and
 audits, `enclave-policy` applies and checks a pack, `enclave-backup` makes a
 real encrypted archive, `enclave-fleetd` serves the device list, and the
-console reads all of it. Nothing in the demo is mocked; the model answers
-come from the local engine.
+console reads all of it. Nothing in the demo is mocked except
+`enclave-provider-stub`, a loopback stand-in for a hosted provider that says
+so in every answer (see [docs/console.md](docs/console.md)); the model answers
+come from the local llama.cpp engine.
 
 ## Status
 
@@ -100,8 +102,8 @@ profiles, a live desktop session, vLLM and MCP tools. Nothing above claims
 those.
 
 Proven on a running stack (`demo/console-demo.sh up`): local inference, the
-data-class clamp, an attested cloud provider reached end to end, an unattested
-target refused before the socket, and a Harness bundle whose every file — plus
+data-class clamp, an attested cloud provider reached end to end through the
+loopback stand-in, an unattested target refused before the socket, and a Harness bundle whose every file — plus
 the deployed CLI and agent manifests — is hash-pinned by a pinned key, installed
 through `enclave-harness install` (a tampered copy is refused) so the console's
 Harness page reads 9/9 on an installed machine (with the Harness CLI on
