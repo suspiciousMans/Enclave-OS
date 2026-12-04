@@ -11,8 +11,10 @@ for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8088/healthz >/dev/null && b
 systemctl is-active --quiet enclave-hwdetect.service || ok=0
 # A firewall that failed to load leaves :8088 and :8081 open to the network,
 # so the drop rule is part of "the core services came up", not a nicety: a bad
-# ruleset is a bad boot and rolls back like any other.
-systemctl is-active --quiet nftables.service || ok=0
+# ruleset is a bad boot and rolls back like any other. The loaded rules are the
+# thing to check, not the unit's state: nftables.service is a oneshot that is
+# "inactive (dead)" once it has loaded them, so is-active read a good boot as a
+# failed one.
 nft list chain inet enclave input 2>/dev/null | grep -q 'dport { 8081, 8088 } drop' || ok=0
 # The bridge drop is keyed on the interface name alone, which an agent on any
 # other interface escapes; the source-keyed drop is the one that closes it.
