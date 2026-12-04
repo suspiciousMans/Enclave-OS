@@ -1,17 +1,17 @@
 Calling ioctl() to re-read partition table.
 Syncing disks.
-Creating root filesystem (ext4) on device /dev/loop0p3 (size=10.7 GB)
-> mkfs.ext4 -U fb53e5bf-6f9a-4522-8c3f-293537fef6b4 -L root -O verity /dev/loop0p3
+Creating root filesystem (ext4) on device /dev/loop2p3 (size=10.7 GB)
+> mkfs.ext4 -U e208f333-8fd1-409c-b99b-ec04e2781c00 -L root -O verity /dev/loop2p3
 mke2fs 1.47.4 (6-Mar-2025)
 Creating ESP filesystem
-> mkfs.fat /dev/loop0p2 -n EFI-SYSTEM
+> mkfs.fat /dev/loop2p2 -n EFI-SYSTEM
 Bootloader: systemd
 Installing bootloader via systemd-boot
-Wrote Secure Boot key: /tmp/.tmpfpwqWz/boot/loader/keys/auto/KEK.auth
-Wrote Secure Boot key: /tmp/.tmpfpwqWz/boot/loader/keys/auto/PK.auth
-Wrote Secure Boot key: /tmp/.tmpfpwqWz/boot/loader/keys/auto/db.auth
+Wrote Secure Boot key: /tmp/.tmpzOZm9n/boot/loader/keys/auto/KEK.auth
+Wrote Secure Boot key: /tmp/.tmpzOZm9n/boot/loader/keys/auto/PK.auth
+Wrote Secure Boot key: /tmp/.tmpzOZm9n/boot/loader/keys/auto/db.auth
 Trimming root
-.: 3.8 GiB (4112134144 bytes) trimmed
+.: 4 GiB (4323024896 bytes) trimmed
 Finalizing filesystem root
 Unmounting filesystems
 Installation complete!
@@ -19,14 +19,14 @@ Warning: The kernel is still using the old partition table.
 The new table will be used at the next reboot or after you
 run partprobe(8) or kpartx(8)
 The operation has completed successfully.
-total 2633916
--rw-r--r-- 1 root root        102 Dec  4 19:31 authorized_keys
--rw-r--r-- 1 root root 2697099776 Dec  4 19:29 image.oci.tar
--rw-r--r-- 1 root root        173 Dec  4 19:31 install.json
-drwx------ 2 root root      16384 Dec  4 19:31 lost+found
+total 2633992
+-rw-r--r-- 1 root root        104 Dec  4 19:50 authorized_keys
+-rw-r--r-- 1 root root 2697176064 Dec  4 19:49 image.oci.tar
+-rw-r--r-- 1 root root        173 Dec  4 19:50 install.json
+drwx------ 2 root root      16384 Dec  4 19:50 lost+found
 Disk work/usb.img: 32530432 sectors, 15.5 GiB
 Sector size (logical): 512 bytes
-Disk identifier (GUID): 5269C2A8-220C-4B82-AC43-7D57F9CAD3BA
+Disk identifier (GUID): A8400490-2610-458F-8690-623E4D468666
 Partition table holds up to 128 entries
 Main partition table begins at sector 2 and ends at sector 33
 First usable sector is 2048, last usable sector is 32528384
